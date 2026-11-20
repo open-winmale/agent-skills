@@ -47,6 +47,17 @@
         "authentication": "REQUIRED"
       },
       "category": "productivity"
+    },
+    {
+      "name": "winmale-income",
+      "source": {
+        "path": "./plugins/winmale-income"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "REQUIRED"
+      },
+      "category": "productivity"
     }
   ]
 }
