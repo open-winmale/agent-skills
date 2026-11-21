@@ -1,7 +1,7 @@
 ---
 name: wm-income
 display_name: "收息佬 Dividend Income"
-version: 1.0.1
+version: 1.0.2
 description: 收息流投研闭环（A股）：全市场股息排行（四维评分+档位+股息分排序，行业/档位/息率过滤）、单票收息诊断（评分逐项解释+静态收益下限双腿复原+10年分红史+逐笔分红方案）、分红日历（按日期窗查全市场分红事件：公告/登记/除息/到账）、N年持有收益拆解（总收益=价格贡献+股息贡献，后复权差值口径）。执行依赖 WinMale 开放平台凭证（open.winmale.com 免费注册），须先安装 wm-skillhub 管家技能。Use when the user asks: 哪些股票适合收息、高股息排行、股息可持续性诊断、分红除息日历、持有多年总收益中股息贡献拆解。
 ---
 
@@ -22,7 +22,7 @@ description: 收息流投研闭环（A股）：全市场股息排行（四维评
 - 单票股息率/分红质量快照、symbols 批量体检 → `wm-dividend-quality`
 - 红利**指数**估值/定投回测 → `wm-index`
 - 自定义条件选股（股息+估值组合条件）→ `wm-screen-index`
-- 港股/美股收息面 → 如实告知 v1 仅 A 股（诊断域有 hk 脚本，排行侧 CN-only）
+- 港股/美股收息面 → 如实告知 v1 仅 A 股（排行/诊断/日历/拆解四 action 全部 CN-only）
 
 ## 调用
 
@@ -65,7 +65,7 @@ $RUN wm-income '{"action":"help"}' --result
 - `rating`：cron 每交易日 16:50 物化（bonus 索引 16:10 EOD 后）、19:40 补跑、周六全量；`COLD_CACHE` = 未就绪，**如实告知稍后重试，勿自行重算全市场榜单**
 - `missing_slices` 非空 = 当日部分分片未就绪，行数可能偏少，如实说明
 - `calendar`：airflow `pipeline.cn.dividend_calendar` 每日清洗；预告行（无确定除息日）不入库
-- `decomp`：单票实时算（月 K 双序列），次新股覆盖不足返回 `ok:false` 勿编数
+- `decomp`：单票或 ≤10 票批量实时算（月 K 双序列），次新股覆盖不足返回 `ok:false` 勿编数
 
 ## 禁止
 

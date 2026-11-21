@@ -1,6 +1,6 @@
 {
   "name": "winmale-income",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "收息流投研闭环：全市场股息排行（四维评分+档位）、单票收息诊断、分红日历、N年持有收益拆解（A 股）。需先装 winmale-skillhub 管家配置平台凭证。",
   "author": "WinMale",
   "skills": "./skills/"

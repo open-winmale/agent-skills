@@ -1,7 +1,7 @@
 {
   "name": "收息佬",
   "source": "skillhub",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "slug": "wm-income",
   "description_zh": "收息流投研闭环：全市场股息排行（四维评分+档位+股息分排序，grade/industry/min_yield 过滤）、单票收息诊断（评分逐项解释+静态下限双腿复原+10年分红史+逐笔方案）、分红日历（按日期窗查全市场分红事件）、N年持有收益拆解（总收益=价格+股息贡献）。单票分红质量快照走 wm-dividend-quality；红利指数/定投走 wm-index。"
 }

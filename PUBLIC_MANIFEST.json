@@ -7,15 +7,15 @@
     },
     {
       "path": ".claude-plugin/marketplace.json",
-      "sha256": "f92af027ded9da5bfe2c1c889a0506ff46863933d8c2410dc1b630adde0766a3"
+      "sha256": "d3e17e5024fdb459a74986152090083c71885d3ac6a8573330314eeb95afa840"
     },
     {
       "path": ".codebuddy-plugin/marketplace.json",
-      "sha256": "6afaf41c11d6a06a739941f6292701be04c1e15182f72145b141b5e5bad70b35"
+      "sha256": "45e5fb8922e2909c9b683ec8ecec17a57e44db8b183f1158ad278e2ef072e886"
     },
     {
       "path": ".cursor-plugin/marketplace.json",
-      "sha256": "3af58a2dbafee05bf41741e045ee22446ca82315396230cfe9c34148b23d75d3"
+      "sha256": "b770d3e93cfb92adef3872e5e25217a1eee23c5de46f7f6a9ae350fe4a3aa451"
     },
     {
       "path": ".gitignore",
@@ -43,27 +43,27 @@
     },
     {
       "path": "plugins/winmale-income/.claude-plugin/plugin.json",
-      "sha256": "3b3897d0c75d304b1b51262106de34e786559884d641fd1a8a16051a0dd2e6d6"
+      "sha256": "6a7a7bf11d70ac4cc5b62430d4963b45ce788391e7b33f5d8b04ec79ed594c4f"
     },
     {
       "path": "plugins/winmale-income/.codebuddy-plugin/plugin.json",
-      "sha256": "7799c29e5d93de39fee040e6037c32c6c5eb2f3d914f6ab40ac14d1cc25d3ee2"
+      "sha256": "f62c958a441e5ca5ca766c98696f3ade968433eb4950f7a4962e57fedf38b2bb"
     },
     {
       "path": "plugins/winmale-income/.codex-plugin/plugin.json",
-      "sha256": "8aeeff20d910bf78c0b3c13754ce3e148e898eed91b9933129edcd0bcf30fe06"
+      "sha256": "7a63fc4026ef3911d019f859413ea5bf60135ff0866eca9e952a43b0c3be85dd"
     },
     {
       "path": "plugins/winmale-income/.cursor-plugin/plugin.json",
-      "sha256": "41e52528dc95d5fc367e0b1a58823b041261a7e46b84450cc32e5bc598d4b528"
+      "sha256": "5cc7ce26d158f82bd907c8e46b4570ae1ff139f65c27971a7068627e3d6c01ca"
     },
     {
       "path": "plugins/winmale-income/skills/wm-income/SKILL.md",
-      "sha256": "2560f1e3ddcc0112af80e36a148b79b482c39caf45b0da1b69c425a50c4b0010"
+      "sha256": "ca826c978c0b52a3d3005d2ac91eebe2d79054b44fdb859ce61a916219f6286d"
     },
     {
       "path": "plugins/winmale-income/skills/wm-income/_skillhub_meta.json",
-      "sha256": "3114969867064778e2f709211c17b4538f303be8439c701658082aec571a3193"
+      "sha256": "23f6eec53ca10bcd531ec7b1e2d964c1272c822b8f0d31150f7c8eee9971e8f5"
     },
     {
       "path": "plugins/winmale-income/skills/wm-income/agents/openai.yaml",
@@ -959,11 +959,11 @@
     },
     {
       "path": "skills/wm-income/SKILL.md",
-      "sha256": "2560f1e3ddcc0112af80e36a148b79b482c39caf45b0da1b69c425a50c4b0010"
+      "sha256": "ca826c978c0b52a3d3005d2ac91eebe2d79054b44fdb859ce61a916219f6286d"
     },
     {
       "path": "skills/wm-income/_skillhub_meta.json",
-      "sha256": "3114969867064778e2f709211c17b4538f303be8439c701658082aec571a3193"
+      "sha256": "23f6eec53ca10bcd531ec7b1e2d964c1272c822b8f0d31150f7c8eee9971e8f5"
     },
     {
       "path": "skills/wm-income/agents/openai.yaml",
