@@ -79,6 +79,23 @@
         "annual-report",
         "provenance"
       ]
+    },
+    {
+      "id": "winmale-income",
+      "name": "WinMale 收息佬",
+      "description": "收息流投研闭环：全市场股息排行（四维评分+档位）、单票收息诊断、分红日历、N年持有收益拆解（A 股）。需先装 winmale-skillhub 管家配置平台凭证。",
+      "category": "productivity",
+      "skills": [
+        "wm-income"
+      ],
+      "keywords": [
+        "winmale",
+        "dividend",
+        "income",
+        "high-yield",
+        "finance",
+        "equity-research"
+      ]
     }
   ]
 }

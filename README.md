@@ -7,9 +7,7 @@
 
 | | |
 |---|---|
-| GitHub 维护主源 | https://github.com/JerryZhou/agent-skills |
-| GitHub 发现镜像 | https://github.com/open-winmale/agent-skills（skills.sh / marketplace 安装仍可用此地址） |
-| GitLab 镜像（内网 / CI） | `git@code.yepless.cn:end/open/agent-skills.git` |
+| 公开仓库 | https://github.com/open-winmale/agent-skills |
 | 开放平台 / 申请 Key | https://open.winmale.com |
 
 ## 快速安装（国内客户端优先）
@@ -83,11 +81,7 @@ Cursor Team：Dashboard → Plugins → Import `https://github.com/open-winmale/
 |------|------|
 | [skills.sh](https://skills.sh) | `npx skills add open-winmale/agent-skills`（安装遥测上榜） |
 | [SkillsMP](https://skillsmp.com) | 索引公开 GitHub `SKILL.md` |
-| [ClawHub](https://clawhub.ai) | OpenClaw 注册中心；发布步骤见 [`docs/CLAWHUB.md`](./docs/CLAWHUB.md) |
-
-更多渠道与投稿状态：[`docs/MARKETPLACES.md`](./docs/MARKETPLACES.md)。
-
-国内 SkillHub.cn 发布见 [`docs/SKILLHUB_CN.md`](./docs/SKILLHUB_CN.md)（脚本 `scripts/publish-skillhub-cn.sh`；勿提交 `.env.skillhub.cn`）。
+| [ClawHub](https://clawhub.ai) | OpenClaw 注册中心；`winmale-report-extract` 已发布 |
 
 ## 第一批插件
 
@@ -113,31 +107,11 @@ Cursor Team：Dashboard → Plugins → Import `https://github.com/open-winmale/
 ## 仓库结构
 
 ```text
-plugins/          # 三个垂直插件（含 skills）
+plugins/          # 垂直插件（每个插件下带 skills/）
 skills/           # 扁平索引，供 npx skills / 多客户端发现
-.claude-plugin/ .cursor-plugin/ .agents/plugins/   # 可选 marketplace
-plugins.json
-scripts/sync-from-skillhub.py
-```
-
-从内源同步：
-
-```bash
-SKILLHUB_ROOT=/path/to/skillhub python3 scripts/sync-from-skillhub.py
-```
-
-## 多源发布
-
-- **origin（JerryZhou）**：日常维护与推送主源  
-- **open-winmale**：对外发现镜像（skills.sh / marketplace；安装命令可继续用此地址）  
-- **GitLab（code.yepless.cn）**：内网镜像与 CI  
-
-```bash
-git remote -v
-# origin         → git@github.com:JerryZhou/agent-skills.git
-# open-winmale   → git@github.com:open-winmale/agent-skills.git
-# gitlab         → git@code.yepless.cn:end/open/agent-skills.git
-bash scripts/push-both.sh
+.claude-plugin/ .cursor-plugin/ .codebuddy-plugin/ .agents/   # 可选 marketplace
+plugins.json      # 插件与技能清单
+PUBLIC_MANIFEST.json   # 本仓文件清单与 sha256（校验用）
 ```
 
 ## 许可与免责

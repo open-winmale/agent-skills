@@ -31,6 +31,12 @@
       "source": "./plugins/winmale-report-extract",
       "version": "0.8.1",
       "description": "财报 PDF（年报/半年报/季报，A 股 + 港股 IFRS）核心信息提取。默认全量核心包，点名则按需定位。每个数值带页码与原文；本地 --pdf-url 无需 API Key。"
+    },
+    {
+      "name": "winmale-income",
+      "source": "./plugins/winmale-income",
+      "version": "1.0.2",
+      "description": "收息流投研闭环：全市场股息排行（四维评分+档位）、单票收息诊断、分红日历、N年持有收益拆解（A 股）。需先装 winmale-skillhub 管家配置平台凭证。"
     }
   ]
 }

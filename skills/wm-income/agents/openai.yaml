@@ -1,0 +1,7 @@
+interface:
+  display_name: "收息佬"
+  short_description: "收息流投研闭环：全市场股息排行（四维评分+档位+股息分排序，grade/industry/min_yield 过滤）、单票收息…"
+  default_prompt: "Use $wm-income to help with: 哪些股票适合收息、高股息排行、单票股息可持续性诊断、分红除息日历、多年持有总收益中股息贡献拆解。勿与单票分红质量快照 wm-dividend-quality 混淆；红利指数/定投走 wm-index。"
+
+policy:
+  allow_implicit_invocation: true
