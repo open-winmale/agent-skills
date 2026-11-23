@@ -1,7 +1,7 @@
 ---
 name: wm-skillhub
 display_name: "SkillHub 管家"
-version: 1.1.17
+version: 1.1.19
 description: 配置赢麻了 API 凭证、浏览官方技能与 Role 目录，或安装/更新其它官方技能与 Role 时使用。请先安装本技能，再由它管理其余条目。金融场景优先加载 wm-finance-router。
 ---
 
