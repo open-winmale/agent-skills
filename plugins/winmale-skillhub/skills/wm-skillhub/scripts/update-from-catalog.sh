@@ -88,7 +88,7 @@ fi
 
 curl -fsSL "$CATALOG_URL" -o "$TMP_DIR/catalog.json"
 
-python3 - "$TMP_DIR/catalog.json" "$SKILLS_ROOT" "$TMP_DIR" "$only_id" "$hub_only" "$OPEN_BASE" "$installed_only" "$dry_run" "$BACKUP_ROOT" <<'PY'
+python3 - "$TMP_DIR/catalog.json" "$SKILLS_ROOT" "$TMP_DIR" "$only_id" "$hub_only" "$OPEN_BASE" "$installed_only" "$dry_run" "$BACKUP_ROOT" "$SCRIPT_DIR" <<'PY'
 import json, os, shutil, subprocess, sys, urllib.request
 from pathlib import Path
 
@@ -102,7 +102,10 @@ from pathlib import Path
     installed_only,
     dry_run,
     backup_root,
-) = sys.argv[1:10]
+    script_dir,
+) = sys.argv[1:11]
+sys.path.insert(0, script_dir)
+from pack_acceptance import needs_local_refs
 hub_only = hub_only == "true"
 installed_only = installed_only == "true"
 dry_run = dry_run == "true"
@@ -338,12 +341,7 @@ for e, action, local, remote in targets_sorted:
     if not sidecar.is_file():
         raise SystemExit(f"acceptance failed: {eid} missing _skillhub_meta.json")
     skill_text = skill.read_text(encoding="utf-8")
-    import re as _re
-
-    needs_local_refs = bool(_re.search(r"\]\(references/", skill_text)) or bool(
-        _re.search(r"`references/[^`]*`", skill_text)
-    )
-    if needs_local_refs:
+    if needs_local_refs(skill_text):
         refs = Path(skills_root) / eid / "references"
         md_refs = list(refs.glob("**/*.md")) if refs.is_dir() else []
         if not md_refs:
