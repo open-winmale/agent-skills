@@ -6,9 +6,15 @@
 
 | 用途 | action |
 |------|--------|
-| 列出提醒 | `list` → `reminder.list` |
+| 列出提醒 | `list` → `reminder.list`，并标 `product_kind` |
+| 产品目录 | `products` |
+| 产品开关 | `product_enable` / `product_disable` / `product_status` |
+| 公告 | `notice_enable` / `notice_disable` |
+| 分组买卖点 | `alert_enable` / `alert_disable`（`group_id`） |
+| 深解三块新帖 | `board_enable` / `board_disable` / `board_status` → `channel.keep` |
 | 创建提醒 | `create` → `reminder.create`（产品 type + xs） |
 | 详情 / 更新 / 启停 | `get` / `update` / `enable` / `cancel` |
+| 自选公告订阅 | `notice_enable` / `notice_disable`（与 `wm-watchlist` 同一 `skhub.notice_*`） |
 
 ## 高频 host API
 
@@ -33,3 +39,5 @@
 ## 超出时
 
 查 runs / delete / 确认后的 `trigger` → 经确认用 eval 调 host（须 scope）；菜谱见 [recipes.md](recipes.md)。**禁止**默认 `trigger`。
+
+公司讨论板块的新帖提醒走 `wm-watchlist` 的 `board_enable` / `board_disable`（`channel.keep`，这个 uid 的 SetKeep）。员工阅读钟是 `wm-cron`，关心档次是 `wm-channel`。

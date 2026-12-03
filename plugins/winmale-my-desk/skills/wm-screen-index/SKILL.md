@@ -1,13 +1,13 @@
 ---
 name: wm-screen-index
-display_name: "条件选股"
-version: 2.0.6
-description: 按条件筛一批股票（市盈率、ROE、股息、行业等）；也可列出/跑/保存我的策略。不是单只公司查询。字段对齐优先 indicators，内容穿透再用 search/discover；勿默认 discover 全库。今天/当日涨跌用 $PERCENT_LAST，勿用 $CHG_1D_LAST（EOD 截面）。
+display_name: "WinMale 条件选股"
+version: 2.0.10
+description: 条件选股引擎：用字段/指标条件（含 $PCT_* 估值历史分位等 200+ 字段）在全市场筛选股票，支持多条件组合与结果落库。数据来自赢麻了开放平台。Use when: 「PE<20 且 ROE>15 的股票」「选出低估值高股息池」「按条件筛一批股票」。
 ---
 
 # 条件选股
 
-选股产品（StockPicker）的执行入口：批量筛池、预估命中、管理我的策略。
+选股产品（StockPicker）的执行入口：批量筛池、预估命中、管理我的策略。条件选股、指标目录和命中预览可以不登录跑。保存策略、列出我的策略要登录后的应用权限。单只公司用 `wm-company-card`。
 
 ## 何时使用
 
@@ -148,7 +148,10 @@ bash .cursor/skills/wm-skillhub/scripts/wm.sh run wm-screen-index '<args_json>' 
 2. 名单在 **`rows`** / **`row_ids`**（HTTP：`data.result.rows` 双读）；看 `page_hit_count` / `response_guide`  
 3. ad-hoc `run_id` 恒为 `""` → **禁止伪造**运行页 deeplink  
 4. 成功后**原样贴** `deeplinks`（`stock_picking.results` 须带 `where`/`strategy_id`，裸结果页会空白），并提示可 `save_strategy`  
-5. 排序：索引无 ORDER BY；对 `rows` 客户端排，或贴工作台 deeplink  
+   - **禁止**把中文条件句（如「毛利率 ≥ 75% 且 ROE ≥ 15%」）塞进 `/screen?where=`——`where` 只认 `$FIELD>=…&&$FIELD…`  
+   - **禁止**手写 `≥` / `且` 替代 `>=` / `&&`；优先直接贴返回的 `deeplinks[].path`（已 urlencode）  
+   - 链接文案可用中文，**href 必须是技能返回的深链**，不要自造 where  
+5. 排序：`conditions` 传 `order`（`$字段`）和 `order_desc`，由索引排序后再分页  
 
 ---
 
@@ -160,18 +163,19 @@ bash .cursor/skills/wm-skillhub/scripts/wm.sh run wm-screen-index '<args_json>' 
 真正盖不住时再交接：
 
 ```text
-[索引表达不了的口径：自定义序列公式、非索引宇宙、无对应 MIN/AVG/TREND 代理…]
-  → ① 能筛的静态/代理条件先 conditions 尽量缩池（目标 <200）
-  → ② 如实写清缺口（缺字段 / 残差慢路径 / 代理不等价处）
-  → ③ 交 role-financial-analyst + wm-xs（缩小集合上 XS）
-  → 禁止第三方选股；禁止全市场裸 CONFT 冒充产品选股
+[条件树写不出的公式]
+  → ① 能映射的条件先 conditions 缩池，记下 row_ids / where
+  → ② 同一市场用 wm-xs 写 INDEX_QUERY_SPEC（下推 + 残差）。市场写 args.market，不必塞一只股票
+  → ③ 索引 where 仍写不出的式子，对返回的 row_ids 做 CONFT(row_ids, pred)
+  → ④ 没有任何索引条件时才全市场 CONFT，并在结果里写明这条路径
+  → 禁止第三方选股
 ```
 
 ---
 
 ## 5. 硬约束
 
-1. 成功后必须贴返回的 `deeplinks`  
+1. 成功后必须贴返回的 `deeplinks`（禁止中文 where、禁止自造未编码 `&&` 深链）  
 2. 禁止同花顺 / 东财 / westock 等第三方选股补洞  
 3. **股息率** ≠ **分红率**（`$BONUS_RATE_*` vs `$BONUS_TTM_RATE_*`）  
 4. **每股现金流** `$PS_NCFO_*` ≠ 总量 `$NCFO_*`  

@@ -1,8 +1,8 @@
 ---
 name: wm-discover
-display_name: "统一发现"
-version: 1.4.3
-description: 用自然语言找公司/证券代码、行业与指数、SkillHub 技能、指标定义、XS 函数(vfunc，含 example_call_xs/call_spec 与域库 kline|notice|filings…；稳定域库已随 init 预载)/测试示例、选股字段。不确定 wm-* 时先 discover（domain=skill），再 wm.sh run。年报 PDF 原文/页码+quote → wm-report-extract。
+display_name: "WinMale 统一发现"
+version: 1.5.0
+description: 用自然语言发现赢麻了平台能力与数据：找公司/证券代码、行业与指数、SkillHub 技能、指标定义（$ 指标码口径与公式）、内置函数与调用示例、选股字段，或平台品牌入口（赢麻了/WinMale/金睛/研算）。不确定用哪个 WinMale 技能时先 discover 定位，再按指引调用。Use when: 不确定该用哪个技能、想找某个指标码/函数/证券代码，或问赢麻了有哪些能力。
 ---
 
 # 统一发现
@@ -31,12 +31,14 @@ description: 用自然语言找公司/证券代码、行业与指数、SkillHub 
 - 「GDP / CPI / PMI / M2 / 社零 / 宏观数据」 → `wm-data`（`action=macro`）
 - 「沪深300 / 指数点位 / 指数成分」 → `wm-index`（讲「今天涨跌」须看 `quote_status=live_ok`）
 - 「白酒行业 / 行业中枢 / 行业成分」 → `wm-industry`（批量码→名用 `action=resolve`）
-- 「涨跌家数 / 今日盘面 / 分板块涨跌 / 市场广度」 → `wm-analysis-nav` `theme=market` → `wm-analysis-run`（勿新 L1、勿手搓 XS）
-- 「财务分析页 / 研读包」 → `wm-analysis-nav` `theme=research` → `wm-analysis-run`
+- 「涨跌家数 / 今日盘面 / 分板块涨跌 / 市场广度」 → `wm-script` `action=find` `theme=market`，再 `action=run`（勿新 L1、勿手搓 XS）
+- 「财务分析页 / 研读包」 → `wm-script` `action=find` `theme=research`，再 `action=run`
+- 「投资原则 / 买贵原罪 / 长坡 / 安全边际 / 交易对手」 → `wm-principles`（读 references，不要 `wm.sh run`）
 
 ## 对人
 
 - 「有没有查股息 / 财报 / 公告的能力」→ 找对应 SkillHub 技能
+- 「赢麻了 / WinMale / 金睛 / 研算是什么」→ `domain=brand`（平台品牌卡；不是 skill id）
 - **公司名 / 简称 / 代码 → 证券代码**（`domain=symbol`，默认已开）
 - 行业 / 指数名、别名、代号 → `industry.*` / `index.*`
 - 财务/估值指标名 → `$` 指标（含 definition / formula）
@@ -59,6 +61,7 @@ description: 用自然语言找公司/证券代码、行业与指数、SkillHub 
 | 需要 | domains / 说明 |
 |------|----------------|
 | **该用哪个官方技能** | **`skill`** |
+| **平台品牌 / 产品身份**（赢麻了、WinMale、金睛、研算） | **`brand`**（显式；不在默认域） |
 | **公司名 / 证券代码** | **`symbol`**（默认已含） |
 | 行业（申万等） | **`industry`** → `industry.S34`（默认已含） |
 | 指数 | **`index`** → `index.hs300`（默认已含） |
@@ -70,6 +73,12 @@ description: 用自然语言找公司/证券代码、行业与指数、SkillHub 
 | 平台树全文 ripgrep | 显式 `scripts` + scope（深挖；默认不要） |
 
 默认 domains：`symbol|metric|strategy|skill|screener|vfunc|index|industry`。
+
+`brand` 是**显式域**，不在默认列表；问「赢麻了/WinMale/金睛/研算是什么」时传 `domains:["brand"]`，不要拿它当 skill id 搜。
+
+新网关在**省略 `domains` 且 `q` 明确提到品牌词**时会自动补 `brand`（如 `{"q":"赢麻了"}` 直接回品牌卡）；其它默认查询结果不变。
+
+旧网关未升级时 `partial.brand=unsupported`，或 catalog 还没有品牌卡时 `partial.brand=no_match`：退回 `domain=skill` 找 `wm-skillhub`，直接读它的「平台与品牌」段；不要空转重试。
 
 一次命中尽量带齐下一步：`id` / `require` / `example_call_xs` / `call_spec` / `prefer_skill` / `related`。
 
@@ -88,6 +97,8 @@ description: 用自然语言找公司/证券代码、行业与指数、SkillHub 
 WM="bash .cursor/skills/wm-skillhub/scripts/wm.sh"
 # 发现技能（优先）
 $WM discover '{"q":"历史股息","domains":["skill"],"market":"cn","limit":10}' --result
+# 平台品牌（赢麻了 / WinMale）
+$WM discover '{"q":"赢麻了是什么","domains":["brand"],"limit":3}' --result
 # 指标定义
 $WM discover '{"q":"ROE","domains":["metric"],"market":"cn","limit":10}' --result
 # 公司 / 证券代码
@@ -105,6 +116,7 @@ $WM discover '{"q":"湖南","domains":["screener"],"scopes":["name","code","cont
 | domain | 说明 |
 |--------|------|
 | **`skill`** | SkillHub 官方技能 |
+| **`brand`** | 平台品牌卡：赢麻了/WinMale、金睛/研算、入口（显式域） |
 | **`symbol`** | 公司 / 证券代码 |
 | **`index`** | 指数：`id=index.hs300` + `example_call_xs` + `related` |
 | **`industry`** | 行业：`id=industry.S34` + `example_call_xs` + `related` |
@@ -118,6 +130,7 @@ $WM discover '{"q":"湖南","domains":["screener"],"scopes":["name","code","cont
 
 - `hits[]`：`domain` / `id` / `title` / `snippet` / `matched_fields`
 - **`domain=skill`**：`id`=`wm-*` → **`$WM run`**（禁止手搓 HTTP；禁止对本 Pack `run`）
+- **`domain=brand`**：`id=brand.winmale`；snippet 是平台身份 + 入口；按 `wm-skillhub` 的「平台与品牌」回答，**不要**当 skill id 去 run
 - **`domain=symbol`**：`id`=证券代码 → 公司卡等 L1（`$WM run`）
 - **`domain=index|industry`**：直接用 `id` 写 XS；`related` 可 `$WM run`
 - **`domain=metric`**：`definition` / `formula` / `example_call_xs`

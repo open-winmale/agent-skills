@@ -559,6 +559,11 @@ def get_access_token(*, force_refresh: bool = False, skill_dir: Path | None = No
             "wm-auth: missing WINMALE_CLIENT_ID / WINMALE_API_KEY "
             f"(expected {USER_ENV} or env)"
         )
+        eprint(
+            "wm-auth: fix — open https://open.winmale.com/get-started (login creates a free "
+            "default app), copy the 3 lines from https://open.winmale.com/skillhub/creds "
+            "into ~/.winmale/credentials.env, then retry"
+        )
         raise SystemExit(2)
 
     form = urllib.parse.urlencode(
@@ -612,10 +617,15 @@ def post_json_authed(
     *,
     skill_dir: Path | None = None,
 ) -> tuple[int, str]:
+    """有本机应用凭证时带上访问令牌。没有凭证时不带 Authorization，由服务端按来源 IP 记到公开池。"""
     body = json.dumps(payload, ensure_ascii=False)
-    token = get_access_token(skill_dir=skill_dir)
-    status, raw = http_post(url, body, "application/json", token=token)
-    if is_auth_fail(raw, status):
+    bootstrap_env(skill_dir)
+    token = read_cache_token() or ""
+    cid, secret = client_creds()
+    if not token and cid and secret:
+        token = get_access_token(skill_dir=skill_dir)
+    status, raw = http_post(url, body, "application/json", token=token or None)
+    if token and cid and secret and is_auth_fail(raw, status):
         eprint("wm-runtime: auth failed → force refresh once")
         token = get_access_token(force_refresh=True, skill_dir=skill_dir)
         status, raw = http_post(url, body, "application/json", token=token)

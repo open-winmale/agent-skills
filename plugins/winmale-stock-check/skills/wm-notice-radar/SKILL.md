@@ -1,8 +1,8 @@
 ---
 name: wm-notice-radar
-display_name: "公告搜索"
-version: 1.2.1
-description: 查询 A 股/港股公司公告，或按类别/减持回购信号扫描。用户问公告、业绩预告、减持回购、全市场公告汇总时使用。仅交易所公告，不含财经媒体/舆情新闻。美股暂不支持（返回 UNSUPPORTED_MARKET）。
+display_name: "WinMale 公告雷达"
+version: 1.3.3
+description: 查 A 股/港股公司公告与大事线索（减持、回购、业绩预告等），快速抓住披露要点，支持多票一次查询。数据源为交易所公开披露。Use when: 「这家公司最近有什么公告」「有没有减持/回购」「业绩预告出了吗」。
 ---
 
 # 公告搜索
@@ -12,7 +12,7 @@ description: 查询 A 股/港股公司公告，或按类别/减持回购信号�
 - 「最近有什么公告」「有没有业绩预告」
 - 「是否出现减持/回购信号」
 - 「最近 N 天全市场公告汇总 / 哪些值得关注」（**未点名单票**）
-- 「经营数据 / 产销快报 / 月度销量」：本技能 `list`（A 股或 `market=hk`）。**压过财经媒体**。协会市占/厂商 CR 不是公告，本技能无此字段。
+- 「经营数据 / 产销快报 / 月度销量」：本技能 `list`（A 股或 `market=hk`）。**压过财经媒体**。协会市占/厂商 CR 不是公告，本技能无此字段。要读 PDF 正文吨数等 → `wm-pdf-doc`。
 
 ## 市场范围
 
@@ -47,6 +47,16 @@ description: 查询 A 股/港股公司公告，或按类别/减持回购信号�
 | `category` | 单类别全市场 | 类别正则无命中 |
 
 空 digest 时：说明三类雷达无信号，或改 `window`；不要据此推断「公告接口挂了」。
+
+## 批量（symbols）
+
+两只以上用 `symbols` 一次查。单票仍用 `symbol`。一次调用覆盖多只（收盘扫描 / 自选池内事件）：
+
+```json
+{"symbols": ["600519", "000333", "00700"], "mode": "list", "window": "7d", "limit": 10}
+```
+
+返回 `mode=batch_list`，`items[]` 每只一条（`items[].items` 是公告，`count` 条数）；没公告的代码在 `empty_symbols`，美股在 `unsupported_symbols`。`mode=signal` 时每只返回 `hit` + `evidence`。上限 50 只，超出看 `truncated`。
 
 ## 超出 action
 

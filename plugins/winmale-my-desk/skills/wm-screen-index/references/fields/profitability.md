@@ -8,6 +8,7 @@
 | id | code | cn | source |
 |----|------|----|--------|
 | `ROE` | `$ROE` |  | screen.xs |
+| `ROE_` | `$ROE_` |  | screen_cn.xs |
 | `ROE_10Y_AVG` | `$ROE_10Y_AVG` |  | screen.xs |
 | `ROE_10Y_AVG_LAST` | `$ROE_10Y_AVG_LAST` |  | screen.xs |
 | `ROE_10Y_MIN` | `$ROE_10Y_MIN` |  | screen.xs |
@@ -46,4 +47,7 @@
 | `ROE_DPPR_5Y_MIN` | `$ROE_DPPR_5Y_MIN` |  | screen_cn.xs |
 | `ROE_DPPR_5Y_MIN_LAST` | `$ROE_DPPR_5Y_MIN_LAST` |  | screen_cn.xs |
 | `ROE_DPPR_TTM` | `$ROE_DPPR_TTM` |  | screen_cn.xs |
+| `ROE_DPPR_TTM_LAST` | `$ROE_DPPR_TTM_LAST` |  | screen_cn.xs |
 | `ROE_TTM` | `$ROE_TTM` |  | screen.xs |
+| `ROIC_TTM` | `$ROIC_TTM` |  | screen_cn.xs |
+| `ROIC_TTM_LAST` | `$ROIC_TTM_LAST` |  | screen_cn.xs |

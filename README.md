@@ -40,6 +40,9 @@ npx skills add open-winmale/agent-skills --skill wm-skillhub -g -a workbuddy
 # 个股核对示例
 npx skills add open-winmale/agent-skills --skill wm-company-card -g
 
+# 统一发现（找代码/指标/技能）
+npx skills add open-winmale/agent-skills --skill wm-discover -g
+
 # 财报提取示例（本地双轨流水线：--pdf-url 无需 API Key；转换依赖 pip install docling pymupdf）
 npx skills add open-winmale/agent-skills --skill wm-report-extract -g
 
@@ -91,6 +94,7 @@ Cursor Team：Dashboard → Plugins → Import `https://github.com/open-winmale/
 | `winmale-stock-check` | 个股核对 | `wm-company-card` `wm-notice-radar` `wm-dividend-quality` `wm-debt-safety` `wm-cashflow-quality` `wm-revenue-profit` `wm-discover` |
 | `winmale-my-desk` | 投研台 | `wm-watchlist` `wm-reminder` `wm-screen-index` `wm-backtest` |
 | `winmale-report-extract` | 财报提取 | `wm-report-extract` |
+| `winmale-income` | 收息 | `wm-income` |
 
 **建议顺序**：先装管家 → 再装「个股核对」或「投研台」。
 
@@ -98,11 +102,22 @@ Cursor Team：Dashboard → Plugins → Import `https://github.com/open-winmale/
 
 ## 使用前准备
 
-1. 在 [open.winmale.com](https://open.winmale.com) 开通应用并取得 API Key  
-2. 按 `wm-skillhub` 指引写入本机凭证（**勿提交到 Git**）  
+1. 在 [open.winmale.com](https://open.winmale.com) 开通应用并取得 API Key（登录自动创建免费默认应用）  
+2. 按 `wm-skillhub` 指引把三行凭证写入 `~/.winmale/credentials.env`（**勿提交到 Git**）  
 3. 在对应客户端中启用 / 刷新技能列表  
 
-无 Key 时只能阅读说明，无法拉行情与基本面。
+没有凭证也能先试**匿名公开池**（`wm-discover` 与部分技能可直接跑）；个人额度、自选、提醒等登录态能力需要凭证。
+
+## 装完后怎么用（3 步）
+
+1. **验证**：在助手里问管家「自检」；或跑 `bash ~/.workbuddy/skills/wm-skillhub/scripts/wm-hub.sh doctor`（按你的 skills 根调整路径）。
+2. **第一句直接问**（首次命中场景时，管家会确认并按需安装对应技能，属正常流程）：
+   - 「帮我摸底一下贵州茅台 600519」——公司一页纸（估值 / 成长 / 质量 / 股东）
+   - 「现在哪些指数低估？给我估值排名」——指数估值分位
+   - 「哪些行业便宜？」——行业估值横比
+3. **激活路由**（推荐）：把[客户端接入卡](https://open.winmale.com/install/rules.md)的两条规则加入助手的 Rules / 记忆，投研问题才会优先走已装技能；升级可在管家目录跑 `bash scripts/update-from-catalog.sh`（幂等，凭证保留）。
+
+品牌说明：「赢麻了 / WinMale」是平台品牌（金睛=站内助手，研算=工作台），不是某个技能的名字；装好后直接说投研需求即可。
 
 ## 仓库结构
 

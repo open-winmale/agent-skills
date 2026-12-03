@@ -7,6 +7,8 @@
 
 | id | code | cn | source |
 |----|------|----|--------|
+| `DPPR_10Y_MIN_LAST` | `$DPPR_10Y_MIN_LAST` |  | screen_cn.xs |
+| `DPPR_3Y_LAST` | `$DPPR_3Y_LAST` |  | screen_cn.xs |
 | `DPPR_3Y_MIN_LAST` | `$DPPR_3Y_MIN_LAST` |  | screen_cn.xs |
 | `DPPR_3Y_TREND_LAST` | `$DPPR_3Y_TREND_LAST` |  | screen_cn.xs |
 | `DPPR_5Y_MIN_LAST` | `$DPPR_5Y_MIN_LAST` |  | screen_cn.xs |
@@ -15,6 +17,19 @@
 | `DPPR_AR_3Y_MIN_LAST` | `$DPPR_AR_3Y_MIN_LAST` |  | screen_cn.xs |
 | `DPPR_AR_3Y_TREND_LAST` | `$DPPR_AR_3Y_TREND_LAST` |  | screen_cn.xs |
 | `DPPR_AR_5Y_MIN_LAST` | `$DPPR_AR_5Y_MIN_LAST` |  | screen_cn.xs |
+| `DPPR_TTM_LAST` | `$DPPR_TTM_LAST` |  | screen_cn.xs |
+| `FLOOR_EY_RAW_LAST` | `$FLOOR_EY_RAW_LAST` |  | screen_cn.xs |
+| `FLOOR_PE_GATE_LAST` | `$FLOOR_PE_GATE_LAST` |  | screen_cn.xs |
+| `FLOOR_PROFIT_GATE_LAST` | `$FLOOR_PROFIT_GATE_LAST` |  | screen_cn.xs |
+| `FLOOR_YIELD_DY_LAST` | `$FLOOR_YIELD_DY_LAST` |  | screen_cn.xs |
+| `FLOOR_YIELD_EY_LAST` | `$FLOOR_YIELD_EY_LAST` |  | screen_cn.xs |
+| `FLOOR_YIELD_LAST` | `$FLOOR_YIELD_LAST` |  | screen_cn.xs |
+| `PCT_HOLDERNUM_10Y_LAST` | `$PCT_HOLDERNUM_10Y_LAST` |  | screen.xs |
+| `PCT_HOLDERNUM_3Y_LAST` | `$PCT_HOLDERNUM_3Y_LAST` |  | screen.xs |
+| `PCT_HOLDERNUM_5Y_LAST` | `$PCT_HOLDERNUM_5Y_LAST` |  | screen.xs |
+| `PCT_INST_HOLD_10Y_LAST` | `$PCT_INST_HOLD_10Y_LAST` |  | screen.xs |
+| `PCT_INST_HOLD_3Y_LAST` | `$PCT_INST_HOLD_3Y_LAST` |  | screen.xs |
+| `PCT_INST_HOLD_5Y_LAST` | `$PCT_INST_HOLD_5Y_LAST` |  | screen.xs |
 | `PCT_PB_TTM_10Y_LAST` | `$PCT_PB_TTM_10Y_LAST` |  | screen.xs |
 | `PCT_PB_TTM_3Y_LAST` | `$PCT_PB_TTM_3Y_LAST` |  | screen.xs |
 | `PCT_PB_TTM_5Y_LAST` | `$PCT_PB_TTM_5Y_LAST` |  | screen.xs |

@@ -1,8 +1,8 @@
 ---
 name: wm-company-card
-display_name: "公司卡片"
-version: 1.4.0
-description: 公司一页纸摸底/初印象/行情+基本面全景/快看（默认全模块 insight_pack；支持多票 symbols 批量）。深度研读走 Role，选股走 wm-screen-index。
+display_name: "WinMale 公司一页纸"
+version: 1.5.0
+description: 公司一页纸画像：行情、估值（含历史分位口径见 wm-data 指标）、成长、质量、股东结构，可按模块裁剪，也支持批量多票对比。数据来自赢麻了开放平台（公开数据整理，页面和 API 同一套数）。Use when: 「帮我摸底/概览某家公司」「对比这几只股票」「只要行情和估值模块」。
 ---
 
 # 公司卡片
@@ -27,7 +27,7 @@ description: 公司一页纸摸底/初印象/行情+基本面全景/快看（默
 - **全市场条件选股 / 筛选** → 使用 `wm-screen-index` 或 `westock-tool`（不要用本卡拉多票手工过滤）
 - **深挖主营结构与基础事实** → `wm-operating-segments` / `wm-statements`
 - **行业全成分 / 同行比价** → `wm-industry-members`
-- **平台分析脚本树** → `wm-analysis-nav`
+- **平台分析脚本树** → `wm-script（action=find）`
 
 ## 返回要点（给助手）
 
@@ -50,7 +50,7 @@ description: 公司一页纸摸底/初印象/行情+基本面全景/快看（默
 | 用户意图 | 下一步 |
 |----------|--------|
 | 生意全貌 / 靠什么赚钱 | `wm-company-card` / `wm-operating-segments` / **个股核对专家** |
-| 读财务分析 / 进一步研读 / 值不值得继续看 | **公司深读专家**（`wm-analysis-nav`→`wm-analysis-run`） |
+| 读财务分析 / 进一步研读 / 值不值得继续看 | **公司深读专家**（`wm-script（action=find）`→`wm-script（action=run）`） |
 | 竞争对象 / 同业名单与估值中枢 | `industry_l3` → `wm-industry-members` |
 | 行业阶段 / 天花板 / 竞争格局叙事 | **金融分析师**（配件 members + nav `theme=peer`）；**禁止外搜新闻当证据**；系统无 TAM 数据则如实说 |
 
@@ -62,7 +62,7 @@ description: 公司一页纸摸底/初印象/行情+基本面全景/快看（默
 
 - 深挖主营结构与基础事实 → `wm-operating-segments` / `wm-statements`
 - 行业全成分 → `wm-industry-members`
-- 平台分析脚本树 → `wm-analysis-nav`
+- 平台分析脚本树 → `wm-script（action=find）`
 
 ## 调用
 
@@ -103,6 +103,10 @@ bash .cursor/skills/wm-skillhub/scripts/wm.sh run wm-company-card \
 `quote_date` 在有行情/估值时**始终**返回（不要求 `include` 含 kline）。`kline_date` 与 `quote_date` 同值（兼容旧字段）。
 
 `include` 含 `shareholder` 时另有域内日期（与 `report_sas` 不同期）：`free_holder_date`、`executive_hold_date`、`inst_report_date`、`northbound_asof_date` 等；`control_asof`=`MAX_DATE`（东财数据截至），`tags_synced_at`=equity-tags 平台同步时刻。停牌时可选 `suspend_start_date`。
+
+## 估值缺数
+
+`pe_ttm` / `pb_ttm` / `ps_ttm` 在分母缺失时返回 **null**，并带 `valuation_status`（`ok` / `missing_income` / `missing_shares` / `missing_revenue` 及其组合）与 `valuation_missing`。看到 null 就说「缺数」并指出缺哪张表，**不要**说成 PE=0。
 
 ## 禁止
 

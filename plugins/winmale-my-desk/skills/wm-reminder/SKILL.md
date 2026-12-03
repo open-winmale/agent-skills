@@ -1,8 +1,8 @@
 ---
 name: wm-reminder
-display_name: "到时候提醒我"
-version: 0.2.7
-description: 列出/创建/管理我的研究提醒；支持个股、选股、榜单与任意 XS（call return 控推送）。不是调度引擎文档。
+display_name: "WinMale 提醒"
+version: 0.3.1
+description: 创建与管理投研提醒：价格/涨跌幅提醒、公告与订阅提醒等，到点推送。需要赢麻了开放平台凭证（登录态能力）。Use when: 「跌破某价提醒我」「出公告提醒」「管理我的提醒」。
 ---
 
 # 到时候提醒我
@@ -12,11 +12,15 @@ description: 列出/创建/管理我的研究提醒；支持个股、选股、�
 - 「我有哪些提醒」
 - 「跌幅到 5% 提醒我」「财报前看茅台」
 - 「用一段 XS 自定义提醒条件」
+- 「打开 / 关闭自选上的公告提醒」
+- 「订阅可转债 / 套利股 / 抄作业 / 两地折价」
+- 「打开茅台怎么挣钱的新帖提醒」
 
 ## 何时不要用 (When NOT to use)
 
-- **仅整理/查看自选股票分组** → 使用 `wm-watchlist`（关注列表）
-- **自选买卖点、备注、分组盘中提醒开关** → 使用 `wm-watchlist`（`annotate` / `alert_enable`）
+- **仅整理/查看自选股票分组、改买卖点价格和备注** → 使用 `wm-watchlist`
+- **员工到点阅读钟** → 使用 `wm-cron`
+- **消息关心档次（马上 / 攒着 / 不接）** → 使用 `wm-channel`
 - **实时现价或行情触发查询** → 使用 `wm-company-card`（公司卡片）
 
 ## 库主人
@@ -30,10 +34,32 @@ description: 列出/创建/管理我的研究提醒；支持个股、选股、�
 
 | action | scope | 说明 |
 |--------|-------|------|
-| `list` | read | 列表 + quota；回执含 **`deeplinks`**（订阅管理） |
-| `create` | write | 真实产品字段：`type` + `name` + 配置 |
+| `list` | read | 列表 + quota；每条带 `product_kind`；回执含 **`deeplinks`** |
+| `products` | read | 产品订阅目录 |
+| `product_enable` / `product_disable` / `product_status` | write/read | `kind` 见下表 |
+| `notice_enable` / `notice_disable` | write | 自选上的公告提醒，等同 `kind=notice` |
+| `alert_enable` / `alert_disable` | write | 自选分组买卖点，要 `group_id`。与 `wm-watchlist` 同一套 |
+| `board_enable` / `board_disable` / `board_status` | write/read | 深解三块新帖。`symbol` + `module` |
+| `create` | write | 个股、选股、榜单、自定义 XS |
 | `get` / `update` / `enable` / `cancel` | read/write | 管理已有提醒 |
 | `trigger` | — | **默认禁止**（须用户确认后走宿主） |
+
+## 产品 kind
+
+| kind | 提醒 |
+|------|------|
+| `notice` | 公告。盯已有自选，随公告入库 |
+| `cbond` | 可转债。每个交易日 19:00 |
+| `workout` | 套利股。每个交易日 19:00 |
+| `holdings` | 抄作业。`people` 默认全部 |
+| `ah` | 两地折价。`symbols` 为 6 位 A 股代码 |
+| `pr_ladder` | 市赚率阶梯。成交脚本在该应用里生成；已有的用 `list` / `cancel` |
+| `bank_pb` | 银行 PB 阶梯。同上 |
+| `graham` | 格雷厄姆选股。同上 |
+| `exdiv` | 除权前一日。要 `symbol`，可带 `name`、`exdate` |
+| `watchlist_alert` | 自选分组买卖点。要 `group_id` |
+
+深解三块用 `board_enable`：`module` 为 `money`（怎么挣钱的）、`competition`（竞争优劣势）、`negative`（负面清单）。`wm-watchlist` 上留有公告、板块和买卖点的同一入口。
 
 ## 创建 `type`
 
@@ -45,7 +71,31 @@ description: 列出/创建/管理我的研究提醒；支持个股、选股、�
 | `xs` | **任意 XS**；执行 call 模式，用 `return` 的 `notify` 控推送 |
 
 自定义逻辑优先 `type=xs` + [notify-protocol](references/notify-protocol.md)。  
-调度仍是 `push_control.push_time` / 事件；**无**独立 `earnings_window` 引擎（旧字段仅作文案提示）。
+调度仍是 `push_control.push_time` / 事件。财报窗口写在 `push_time` 或 XS 的 `return` 里。
+
+## 公告提醒
+
+对**已经在自选里的股票**打开或关闭一条公告订阅。字段与产品默认一致：名称「公告」，catalog `notice-daily`，脚本 `web_echo/notice_daily/watch.xs`，`scope=watchlist`，重要类型，`push_time=notice_live`。已有水位 `seen` 和已绑推送渠道保留。
+
+```json
+{ "args": { "action": "notice_enable" } }
+```
+
+```json
+{ "args": { "action": "notice_disable" } }
+```
+
+```json
+{ "args": { "action": "product_enable", "kind": "cbond" } }
+```
+
+```json
+{ "args": { "action": "board_enable", "symbol": "600519", "module": "money" } }
+```
+
+```json
+{ "args": { "action": "alert_enable", "group_id": "<分组 id>" } }
+```
 
 ## SCOPE_DENIED
 

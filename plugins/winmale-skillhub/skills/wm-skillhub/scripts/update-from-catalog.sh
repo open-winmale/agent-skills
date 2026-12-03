@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
-# SkillHub full sync: install missing catalog packs + upgrade outdated ones.
+# SkillHub sync (install-on-demand default): upgrade already-installed packs;
+# full catalog install only with --all or a single <id>.
 # Credentials live in ~/.winmale/ (never inside skill packs).
 #
 # Usage:
-#   bash scripts/update-from-catalog.sh              # full management (default)
-#   bash scripts/update-from-catalog.sh --all         # same as default
-#   bash scripts/update-from-catalog.sh --installed-only   # only upgrade already-installed
+#   bash scripts/update-from-catalog.sh              # upgrade already-installed (default)
+#   bash scripts/update-from-catalog.sh --all         # full management: also install missing public/opt_in
+#   bash scripts/update-from-catalog.sh --installed-only   # same as default (explicit)
 #   bash scripts/update-from-catalog.sh --hub-only
 #   bash scripts/update-from-catalog.sh --check | --dry-run   # preview only (no download)
-#   bash scripts/update-from-catalog.sh wm-xs         # install/update one id
+#   bash scripts/update-from-catalog.sh wm-xs         # install/update one id (on-demand install path)
 set -euo pipefail
 
 OPEN_BASE="${WINMALE_OPEN_BASE:-https://open.winmale.com}"
@@ -27,28 +28,29 @@ trap 'rm -rf "$TMP_DIR"' EXIT
 
 only_id=""
 hub_only=false
-installed_only=false
+installed_only=true
 dry_run=false
-mode="full"
+mode="installed"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --hub-only) hub_only=true; only_id="wm-skillhub"; shift ;;
     --installed-only) installed_only=true; mode="installed"; shift ;;
-    --all|--full) mode="full"; shift ;;
+    --all|--full) mode="full"; installed_only=false; shift ;;
     --check|--dry-run) dry_run=true; shift ;;
     -h|--help)
       cat <<'EOF'
-SkillHub full sync: install missing catalog packs + upgrade outdated ones.
+SkillHub sync (install-on-demand default): upgrade already-installed packs;
+full catalog install only with --all or a single <id>.
 Credentials live in ~/.winmale/ (never inside skill packs).
 
 Usage:
-  bash scripts/update-from-catalog.sh              # full management (default)
-  bash scripts/update-from-catalog.sh --all         # same as default
-  bash scripts/update-from-catalog.sh --installed-only   # only upgrade already-installed
+  bash scripts/update-from-catalog.sh              # upgrade already-installed (default)
+  bash scripts/update-from-catalog.sh --all         # full management: also install missing public/opt_in
+  bash scripts/update-from-catalog.sh --installed-only   # same as default (explicit)
   bash scripts/update-from-catalog.sh --hub-only
   bash scripts/update-from-catalog.sh --check | --dry-run   # preview only (no download)
-  bash scripts/update-from-catalog.sh wm-xs         # install/update one id
+  bash scripts/update-from-catalog.sh wm-xs         # install/update one id (on-demand install path)
 EOF
       exit 0
       ;;
@@ -290,6 +292,26 @@ targets_sorted = sorted(
     key=lambda t: (1 if t[0].get("id") == "wm-skillhub" else 0, t[0].get("id") or ""),
 )
 
+failed = []
+
+def rollback_pack(eid, action, bak):
+    live = Path(skills_root) / eid
+    if action == "update" and bak and Path(bak).is_dir():
+        if live.exists():
+            shutil.rmtree(live)
+        shutil.copytree(bak, live)
+        print(f"  restored {eid} from backup", file=sys.stderr)
+        return
+    if action == "install" and live.exists():
+        shutil.rmtree(live)
+        print(f"  removed incomplete install {eid}", file=sys.stderr)
+
+def fail_pack(eid, action, bak, reason, applied):
+    print(f"WARN acceptance failed: {eid}: {reason}", file=sys.stderr)
+    if applied:
+        rollback_pack(eid, action, bak)
+    failed.append(eid)
+
 for e, action, local, remote in targets_sorted:
     eid = e["id"]
     url = pack_url_for(e)
@@ -305,51 +327,70 @@ for e, action, local, remote in targets_sorted:
     print(f"{action} {eid}: {local or '—'} → {remote or e.get('version')} via {url}")
     if cl:
         print(f"  changelog: {cl}")
-    urllib.request.urlretrieve(url, zip_path)
-    # Stage unzip first: reject bad packs before touching the live skills tree.
-    subprocess.check_call(["unzip", "-oq", str(zip_path), "-d", str(stage)])
-    staged = stage / eid
-    if not (staged / "SKILL.md").is_file():
-        raise SystemExit(f"acceptance failed: {eid} SKILL.md missing in pack staging")
+    applied = False
     bak = ""
-    if action == "update" and is_installed(eid):
-        bak = backup_pack(eid)
-        if bak:
-            print(f"  backup: {bak}")
-    # Live apply (zip layout is skills/{id}/...); secrets (.env) are not in official packs.
-    subprocess.check_call(["unzip", "-oq", str(zip_path), "-d", skills_root])
+    try:
+        urllib.request.urlretrieve(url, zip_path)
+        # Stage unzip first: reject bad packs before touching the live skills tree.
+        subprocess.check_call(["unzip", "-oq", str(zip_path), "-d", str(stage)])
+        staged = stage / eid
+        if not (staged / "SKILL.md").is_file():
+            fail_pack(eid, action, bak, "SKILL.md missing in pack staging", applied=False)
+            continue
+        if action == "update" and is_installed(eid):
+            bak = backup_pack(eid)
+            if bak:
+                print(f"  backup: {bak}")
+        # Live apply (zip layout is skills/{id}/...); secrets (.env) are not in official packs.
+        subprocess.check_call(["unzip", "-oq", str(zip_path), "-d", skills_root])
+        applied = True
 
-    meta = {
-        "id": eid,
-        "version": e.get("version"),
-        "installed_at": __import__("datetime").datetime.now(
-            __import__("datetime").timezone.utc
-        ).strftime("%Y-%m-%dT%H:%M:%SZ"),
-    }
-    if cl:
-        meta["changelog"] = cl
-    if bak:
-        meta["previous_backup"] = bak
-    if str(e.get("kind") or "").lower() == "role" or eid.startswith("role-"):
-        meta["kind"] = "role"
-    meta_path = Path(skills_root) / eid / ".wm-skill-meta.json"
-    meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    skill = Path(skills_root) / eid / "SKILL.md"
-    sidecar = Path(skills_root) / eid / "_skillhub_meta.json"
-    if not skill.is_file() or not skill.read_text(encoding="utf-8").startswith("---"):
-        raise SystemExit(f"acceptance failed: {eid} SKILL.md frontmatter missing")
-    if not sidecar.is_file():
-        raise SystemExit(f"acceptance failed: {eid} missing _skillhub_meta.json")
-    skill_text = skill.read_text(encoding="utf-8")
-    if needs_local_refs(skill_text):
-        refs = Path(skills_root) / eid / "references"
-        md_refs = list(refs.glob("**/*.md")) if refs.is_dir() else []
-        if not md_refs:
-            raise SystemExit(
-                f"acceptance failed: {eid} SKILL.md links local references/ "
-                f"but no references/*.md after unzip"
-            )
-    print(f"ok {eid}")
+        meta = {
+            "id": eid,
+            "version": e.get("version"),
+            "installed_at": __import__("datetime").datetime.now(
+                __import__("datetime").timezone.utc
+            ).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        }
+        if cl:
+            meta["changelog"] = cl
+        if bak:
+            meta["previous_backup"] = bak
+        if str(e.get("kind") or "").lower() == "role" or eid.startswith("role-"):
+            meta["kind"] = "role"
+        meta_path = Path(skills_root) / eid / ".wm-skill-meta.json"
+        meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        skill = Path(skills_root) / eid / "SKILL.md"
+        sidecar = Path(skills_root) / eid / "_skillhub_meta.json"
+        if not skill.is_file() or not skill.read_text(encoding="utf-8").startswith("---"):
+            fail_pack(eid, action, bak, "SKILL.md frontmatter missing", applied)
+            continue
+        if not sidecar.is_file():
+            fail_pack(eid, action, bak, "missing _skillhub_meta.json", applied)
+            continue
+        skill_text = skill.read_text(encoding="utf-8")
+        if needs_local_refs(skill_text):
+            refs = Path(skills_root) / eid / "references"
+            md_refs = list(refs.glob("**/*.md")) if refs.is_dir() else []
+            if not md_refs:
+                fail_pack(
+                    eid,
+                    action,
+                    bak,
+                    "SKILL.md links local references/ but no references/*.md after unzip",
+                    applied,
+                )
+                continue
+        print(f"ok {eid}")
+    except Exception as ex:
+        fail_pack(eid, action, bak, str(ex), applied)
+
+if failed:
+    print(
+        f"finished with {len(failed)} pack failure(s): {', '.join(failed)}",
+        file=sys.stderr,
+    )
+    raise SystemExit(1)
 PY
 
 if [[ -f "$USER_ENV" ]]; then

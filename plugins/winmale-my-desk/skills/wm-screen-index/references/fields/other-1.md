@@ -7,6 +7,9 @@
 
 | id | code | cn | source |
 |----|------|----|--------|
+| `CYCLICAL_TAG` | `$CYCLICAL_TAG` |  | screen_cn.xs |
+| `DPPR` | `$DPPR` |  | screen.xs |
+| `DPPR_` | `$DPPR_` |  | screen_hk.xs |
 | `DPPR_10Y_MIN` | `$DPPR_10Y_MIN` |  | screen_cn.xs |
 | `DPPR_3Y` | `$DPPR_3Y` |  | screen_cn.xs |
 | `DPPR_3Y_MIN` | `$DPPR_3Y_MIN` |  | screen_cn.xs |
@@ -18,6 +21,12 @@
 | `DPPR_AR_3Y_TREND` | `$DPPR_AR_3Y_TREND` |  | screen_cn.xs |
 | `DPPR_AR_5Y_MIN` | `$DPPR_AR_5Y_MIN` |  | screen_cn.xs |
 | `DPPR_TTM` | `$DPPR_TTM` |  | screen_cn.xs |
+| `FLOOR_EY_RAW` | `$FLOOR_EY_RAW` |  | screen_cn.xs |
+| `FLOOR_PE_GATE` | `$FLOOR_PE_GATE` |  | screen_cn.xs |
+| `FLOOR_PROFIT_GATE` | `$FLOOR_PROFIT_GATE` |  | screen_cn.xs |
+| `FLOOR_YIELD` | `$FLOOR_YIELD` |  | screen_cn.xs |
+| `FLOOR_YIELD_DY` | `$FLOOR_YIELD_DY` |  | screen_cn.xs |
+| `FLOOR_YIELD_EY` | `$FLOOR_YIELD_EY` |  | screen_cn.xs |
 | `ID_DPPR_TTM` | `$ID_DPPR_TTM` |  | screen_cn.xs |
 | `ID_GM_TTM` | `$ID_GM_TTM` |  | screen.xs |
 | `ID_NPTS_TTM` | `$ID_NPTS_TTM` |  | screen.xs |
@@ -28,7 +37,14 @@
 | `ID_TL_RATE` | `$ID_TL_RATE` |  | screen.xs |
 | `ID_TR_TTM` | `$ID_TR_TTM` |  | screen.xs |
 | `INDUSTRY_CUR` | `$INDUSTRY_CUR` |  | screen.xs |
+| `METRIC` | `$METRIC` |  | screen_cn.xs |
 | `MV` | `$MV` |  | screen.xs |
+| `PCT_HOLDERNUM_10Y` | `$PCT_HOLDERNUM_10Y` |  | screen.xs |
+| `PCT_HOLDERNUM_3Y` | `$PCT_HOLDERNUM_3Y` |  | screen.xs |
+| `PCT_HOLDERNUM_5Y` | `$PCT_HOLDERNUM_5Y` |  | screen.xs |
+| `PCT_INST_HOLD_10Y` | `$PCT_INST_HOLD_10Y` |  | screen.xs |
+| `PCT_INST_HOLD_3Y` | `$PCT_INST_HOLD_3Y` |  | screen.xs |
+| `PCT_INST_HOLD_5Y` | `$PCT_INST_HOLD_5Y` |  | screen.xs |
 | `PCT_PB_TTM_10Y` | `$PCT_PB_TTM_10Y` |  | screen.xs |
 | `PCT_PB_TTM_3Y` | `$PCT_PB_TTM_3Y` |  | screen.xs |
 | `PCT_PB_TTM_5Y` | `$PCT_PB_TTM_5Y` |  | screen.xs |

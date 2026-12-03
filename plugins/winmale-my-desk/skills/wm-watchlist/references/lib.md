@@ -6,12 +6,14 @@
 
 | 用途 | action |
 |------|--------|
-| 查看（默认全量；可投影） | `view` → `snapshot` + 指标（含买卖点/备注、分组 `alert_bound`） |
+| 查看（默认全量；可投影） | `view` → `snapshot`（名单）+ 平台 tip 指标（`close`/`quote_date`；`as_of`≠名单改动日） |
 | 增量加票 | `add` → `batch_add` |
 | 增量删票（默认 cascade） | `remove` → `batch_remove` |
 | 建组 / 加组 / 改名 / 删组 | `group_create` / `group_add` / `group_rename` / `group_delete` |
 | 买卖点 + 备注 | `annotate` → `set_annotation` |
 | 分组盘中提醒开关 | `alert_enable` / `alert_disable`（绑 `reminder.*` + `group_set_alert`） |
+| 自选公告订阅 | `notice_enable` / `notice_disable`（与 `wm-reminder` 同一 `skhub.notice_*`） |
+| 讨论板块新帖 | `board_enable` / `board_disable` / `board_status`（`channel.keep` / `channel.kept`） |
 | 全量整理（危险） | `organize` → `apply`（默认 dry_run） |
 
 ## 市场
@@ -38,6 +40,8 @@
 - 「只删某几只」→ **`action=remove`**（须确认）；勿用残缺 organize
 - 「关注池里再按条件筛」→ 先 `view` 取 symbols，再 `wm-xs`（CONFT/INDEX）；**不要**假装 watchlist 自带选股引擎
 - 「用我的关注做回测」→ **`wm-backtest` `from_watchlist`**（默认 A 股 `backtest_market=cn`；预览会说明跨市场已切开）
-- 「非自选分组的一般提醒」→ **`wm-reminder`**；自选买卖点提醒必须走本技能 `alert_enable`
+- 公告、可转债、套利、板块新帖、阶梯选股 → **`wm-reminder`**。自选买卖点两边的 `alert_enable` 是同一套。
+- 「自选上的公告提醒」→ 本技能或 `wm-reminder` 的 `notice_enable` / `notice_disable`（同一实现）
+- 「某公司某块讨论的新帖」→ 本技能 `board_enable` / `board_disable`
 
 eval 直调完整例子 → [recipes.md](recipes.md)。

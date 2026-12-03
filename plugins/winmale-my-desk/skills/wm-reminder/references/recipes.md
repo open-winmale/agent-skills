@@ -77,3 +77,13 @@ SETXS(resolved, reminder.target_resolve(tref))
 SETXS(tv, reminder.target_validate(tref, "market_rank"))
 return MAP{"valid": tv["valid"], "resolved": resolved}
 ```
+
+## 6. 自选公告订阅
+
+字段与产品默认一致，已有水位和渠道由技能保留。板块新帖提醒走 `wm-watchlist` 的 `board_enable`。
+
+```xs
+SETXS(on, skhub.notice_enable())
+SETXS(off, skhub.notice_disable())
+return MAP{"on": on, "off": off}
+```

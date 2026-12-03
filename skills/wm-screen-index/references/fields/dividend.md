@@ -23,6 +23,7 @@
 | `BONUS_5Y_AVG_LAST` | `$BONUS_5Y_AVG_LAST` |  | screen.xs |
 | `BONUS_5Y_MIN` | `$BONUS_5Y_MIN` |  | screen.xs |
 | `BONUS_5Y_MIN_LAST` | `$BONUS_5Y_MIN_LAST` |  | screen.xs |
+| `BONUS_RATE_` | `$BONUS_RATE_` |  | screen_cn.xs |
 | `BONUS_RATE_10Y_AVG` | `$BONUS_RATE_10Y_AVG` |  | screen.xs |
 | `BONUS_RATE_10Y_AVG_LAST` | `$BONUS_RATE_10Y_AVG_LAST` |  | screen.xs |
 | `BONUS_RATE_10Y_MIN` | `$BONUS_RATE_10Y_MIN` |  | screen.xs |

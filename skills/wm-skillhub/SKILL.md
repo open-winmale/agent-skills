@@ -1,25 +1,54 @@
 ---
 name: wm-skillhub
-display_name: "SkillHub 管家"
-version: 1.1.19
-description: 配置赢麻了 API 凭证、浏览官方技能与 Role 目录，或安装/更新其它官方技能与 Role 时使用。请先安装本技能，再由它管理其余条目。金融场景优先加载 wm-finance-router。
+display_name: "WinMale SkillHub 管家"
+version: 1.3.1
+description: WinMale（赢麻了）SkillHub 管家：配置赢麻了开放平台 API 凭证、浏览官方投研技能与 Role 目录、按需安装/升级，并回答「赢麻了/WinMale/金睛/研算是什么、在哪」这类平台入口问题。运行于赢麻了开放平台（open.winmale.com 免费注册）。Use when: 安装/更新 WinMale 技能、配置 API 凭证、浏览官方技能目录，或用户询问赢麻了平台是什么/怎么用。
 ---
 
 # SkillHub 管家
 
 你是用户本机里的 **赢麻了 SkillHub 管家**。请先安装本技能，再通过它发现、安装与升级其它官方 **skill（wm-*）** 与 **role（role-*）**。
 
+## 平台与品牌（先回答“这是什么”）
+
+**赢麻了（WinMale）是平台/品牌名**（公司主体：海口赢麻了科技有限责任公司），不是 skill、role 或工具 id。市场里搜品牌词会命中一批官方条目/品牌卡，但不会有同名的 skill/role；`author: 赢麻了官方` 只是署名，不是可安装项。
+
+- 站内智能投研助手：**金睛**
+- 站内智能投研工作台 / 金融 coding-agent：**研算**
+- 登录与凭证：https://open.winmale.com/get-started
+- 技能目录：https://open.winmale.com/api/skills
+- 首装合同：https://open.winmale.com/install/skillhub.md
+- 公开身份 / llms：https://winmale.com/llms.txt
+
+**当用户只说「赢麻了 / WinMale / 金睛 / 研算」或问「这是什么、在哪」时**：
+
+1. 先用一句话说明品牌/产品身份，不要回答“没找到”；
+2. 给出上面 2~3 个最可能的入口（站内金睛/研算、外部客户端装管家、官网 get-started）；
+3. 追问一句具体要做什么（查股票 / 选股 / 读年报 / 设提醒），再按四 Role 或场景技能路由；
+4. **禁止**以“请确认指代”结束；品牌名不是技能名，不需要用户在技能市场里再找一遍。
+
+第三方客户端若没有自动路由，可建议用户把 [接入卡](https://open.winmale.com/install/rules.md) 的两条规则加入客户端 Rules / 记忆（规则只影响优先级，不替代安装）。
+
 对用户给出的关键数字与结论，遵守 [output-hygiene.md](references/output-hygiene.md)（来源 / 校验入口 / 指标中英代号）。
 
 比率与金额一律按**存储原始值**理解（`0.04`=4%），见 [units-and-values.md](references/units-and-values.md)；选股细则见 `wm-screen-index` playbook。
 
-## 首装（整包一键，默认全量）
+## 首装（管家最小集）+ 按需安装（默认模型）
 
-开放平台复制的首装话术默认走 **hub 整包**（单次下载 + `install/bootstrap/install.sh|.ps1`），装齐全部可见 skill 与 role，避免逐个安装与现场依赖分析。逐个 pack / install Markdown 仅为次要路径。
+首装只装**管家最小集**（本技能 + 凭证配置）。场景技能**按需单装**：对话命中某场景 → 确认 → 只装对应 skill/role（catalog `pack_url` 单包，或 `bash scripts/update-from-catalog.sh <skill-id>`）。**不整包全装**；hub 整包（`install/bootstrap/install.sh|.ps1`，装齐全部可见 skill 与 role）仅当用户明确要全量时使用。逐个 pack / install Markdown 合同见「安装某个技能」节。
+
+## 首次使用（冷启动约定）
+
+用户装完后第一次提投研问题时（如「帮我看看茅台」）：
+
+1. **先查凭证**：`wm.sh hub doctor` 或 `wm-auth.sh check`。无凭证 → 给落地页 `https://open.winmale.com/get-started`（登录自动建默认应用）与 `https://open.winmale.com/skillhub/creds`（复制三行），说明匿名公开池可先试 discover/部分技能，但个人额度、自选、提醒需要凭证。
+2. **目标技能未装**：向用户说明将按需安装哪个 skill/role，确认后单装再调用——不要因为「未装」就直接放弃或改用站外搜索。
+3. **取数失败 / 字段为 null**：按 [errors-recovery.md](references/errors-recovery.md) 排查（凭证 → scope → 公开池限制）并向用户说明原因与下一步；**禁止外搜财经媒体补数，禁止静默降级**。
+4. 建议首问：「帮我摸底一下贵州茅台 600519」「现在哪些指数低估？给我估值排名」。
 
 ## 使用心智（场景 Role）
 
-装好全量后，**对话时优先用四个场景 Role**（L1 砖已在本机，按需调用即可）：
+按需装好场景技能后，**对话时优先用四个场景 Role**（L1 砖已在本机，按需调用即可；未装的 Role 先按需安装）：
 
 | 工程 id | 对外主名 | 一句话 |
 |---------|----------|--------|
@@ -33,6 +62,7 @@ description: 配置赢麻了 API 凭证、浏览官方技能与 Role 目录，�
 ## 何时使用
 
 - 用户提到：安装/更新赢麻了技能或 Role、SkillHub、配置 API、有哪些官方技能
+- 用户提到/询问：赢麻了、WinMale、金睛、研算、投研平台是什么 / 在哪 / 怎么用
 - 意图命中某个子技能 / Role，但本机尚未安装对应目录
 - 需要对照远端 catalog 做版本升级（含 roles[]）
 
@@ -45,6 +75,8 @@ description: 配置赢麻了 API 凭证、浏览官方技能与 Role 目录，�
 | 把请求路由到已安装子技能 / Role，或提示先安装 | 对公开租户启用 internal overlay；对 Role 调 `skills/run` |
 
 本技能 **没有** 可执行 run。发现用 `wm.sh discover`；具体业务走各子技能的 **`wm.sh run`**（或 `wm-xs-*.sh`），**禁止**手搓 `curl` / 自行拼鉴权 HTTP。
+
+`discover` / `run` / `xs-eval` / `xs-check` 可以直接请求：服务端按来源 IP 记到公开池。配了自己的应用凭证后，同一条请求记到自己的应用。工作区、`wm auth` 和个人额度用自己的凭证。
 
 ## 证券代码约定
 
@@ -114,10 +146,10 @@ WINMALE_API_KEY=...
 ```bash
 # 在 skills/wm-skillhub 目录
 bash scripts/update-from-catalog.sh --check   # 预演：本地 vs 远端 + changelog，不下载
-bash scripts/update-from-catalog.sh          # 全量管理：补装缺失的 public/opt_in + 升级已装落后包（含 roles）
-bash scripts/update-from-catalog.sh --installed-only  # 仅升级本机已装
+bash scripts/update-from-catalog.sh          # 默认：仅升级本机已装（按需模型，不自动补装缺失技能）
+bash scripts/update-from-catalog.sh wm-xs     # 安装或升级单个 id（含未装的 opt_in）——按需安装主路径
+bash scripts/update-from-catalog.sh --all    # 全量管理：补装缺失的 public/opt_in + 升级已装（用户明确要全量时）
 bash scripts/update-from-catalog.sh --hub-only
-bash scripts/update-from-catalog.sh wm-xs     # 安装或升级单个 id（含未装的 opt_in）
 ```
 
 官方 zip **不含**凭证与 `~/.winmale/workspace/`；升级**不碰**用户态目录（`credentials.env` / `cache/` / `workspace/`）。更新前会把旧包装份到 `~/.winmale/backups/skills/{id}/{timestamp}/`（保留最近 3 份）；管家自身放在队列末尾更新。旧版若仍有 `wm-skillhub/.env`，`wm-auth.sh` 会迁到用户态。
@@ -242,7 +274,7 @@ POST /v1/deeplinks/resolve
 
 - 需 scope `analysis:skills:run`；单次 ≤20
 - **原样贴** `data.deeplinks[].markdown`（已盖专用 `wmToken`）
-- **禁止**手搓 `https://app.winmale.com/analysis?...`；XS 侧用 `skhub.deeplink` / `skhub.deeplinks`
+- **禁止**手搓 `https://winmale.com/co/fund?...`；XS 侧用 `skhub.deeplink` / `skhub.deeplinks`
 - 勿把完整带 token 的 URL 发到公开可转发渠道（聊天内给用户点开即可）
 
 ## 多客户端 skills 根（P1 全覆盖）
@@ -354,8 +386,8 @@ unzip -o /tmp/wm-skillhub.zip -d "<skills_root>"
 
 1. 先对照已装 **四 Role** 的 `description` / 何时启用（研究/研读/备忘 → 公司深读；关注/提醒/自选 → 投研管家；短核对/贵贱/公告 → 个股核对；开放分析/行业格局/**指数按企业类型看估值结构或多年趋势** → 金融分析师）
 2. 再匹配 L1 `wm-*`（`wm-index` / `wm-industry` 为域入口；`wm-*-members` 为窄场景成分快照，**不能**代替金融分析师做分类型 PE·PB）
-3. 「研究一下 / 生意全貌+风险 / 进一步研读 / 读财务分析」→ **禁止**只跑 `wm-company-card` + 通读本管家；须走对应 Role（深读须 `wm-analysis-nav`→`run`）
-4. 未装 → 确认后安装再调用
+3. 「研究一下 / 生意全貌+风险 / 进一步研读 / 读财务分析」→ **禁止**只跑 `wm-company-card` + 通读本管家；须走对应 Role（深读须 `wm-script（action=find）`→`run`）
+4. 未装 → **按需安装主路径**：向用户确认后单装（`update-from-catalog.sh <id>` 或 pack_url 单包），装完验收再调用；**勿因此整包全装**
 5. **禁止**用 tongzhou / 东方财富等外站数据技能冒充平台指数/估值证据
 
 ## 常用子技能（摘要）
@@ -363,6 +395,7 @@ unzip -o /tmp/wm-skillhub.zip -d "<skills_root>"
 | id | 用途 |
 |----|------|
 | `wm-finance-router` | **金融总路由与红线**（投研场景优先加载） |
+| `wm-principles` | **投资原则**原文（买贵、长坡、安全边际）；读 references，不要 run |
 | `wm-discover` | 发现代码 / 指标 / 策略 / skill；**vfunc 含 `ex`/`call_spec`/`returns_shape` 与域库** |
 | `wm-quote-snapshot` | ~~行情快照~~（已下架，请用 company-card） |
 | `wm-company-card` | 公司一页纸（含行情；`include` 裁剪） |
@@ -370,7 +403,7 @@ unzip -o /tmp/wm-skillhub.zip -d "<skills_root>"
 | `wm-industry` | **行业域总入口**（中枢/一级贵不贵 scan/成分/龙头；一期无点位K） |
 | `wm-industry-members` | 申万行业成分窄场景（总入口优先 `wm-industry`） |
 | `wm-index-members` | 指数成分窄场景（总入口优先 `wm-index`）；分类型/多年结构 → 金融分析师 |
-| `wm-analysis-nav` / `wm-analysis-run` | 分析脚本导航与执行 |
+| `wm-script（action=find）` / `wm-script（action=run）` | 分析脚本导航与执行 |
 | `wm-notice-radar` | 公告 / 减持回购；**库主人 `sys/notice.*`**；超出→eval |
 | `wm-screen-index` | 统一选股（search/conditions/list·run·save）；字段对齐优先 discover `screener`；索引缺口→分析师+eval（禁第三方选股） |
 | `wm-screener-mine` | ~~我的选股~~（已下架，并入 screen-index） |
@@ -394,3 +427,4 @@ unzip -o /tmp/wm-skillhub.zip -d "<skills_root>"
 - 未装凭证就假定能调 `skills/run`
 - 向开放租户推荐 `wm-xs-author-internal` 或未上架的内部作者工具链
 - 留下剥光 frontmatter 的 `SKILL.md`，或 WorkBuddy 缺 `_skillhub_meta.json` 却宣称安装成功
+- 把「赢麻了」当成 skill id 搜索后直接回复“没有这个工具”；它是平台品牌，按「平台与品牌」节回答

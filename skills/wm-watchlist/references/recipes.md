@@ -113,3 +113,14 @@ return restore
 - OpenAPI 下 **stale revision 整次 eval 失败**（goonerr 盖不住）。  
 - `statement if` 块内首次 `SETXS` 有块作用域；跨块累加用外层变量或 `IF()` 表达式。  
 - 统一 SoT：写可省略 `market`；`group_create` 省略 market → 跨市场组；读可投影。
+
+## 7. 公告订阅与讨论板块
+
+公告与 `wm-reminder` 的 `notice_enable` 同一实现。板块 id 为 `board-{symbol}-{module}`。
+
+```xs
+SETXS(notice, skhub.notice_enable())
+SETXS(board, skhub.board_keep("600519", "money", true))
+SETXS(kept, skhub.board_kept("600519", "money"))
+return MAP{"notice": notice, "board": board, "kept": kept}
+```

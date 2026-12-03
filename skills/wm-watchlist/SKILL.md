@@ -1,8 +1,8 @@
 ---
 name: wm-watchlist
-display_name: "我的关注列表"
-version: 0.3.0
-description: 查看或整理我的关注列表：名称、分组、买卖点与备注、分组盘中提醒。加/删/分组用增量；整理前默认预览。统一跨市场 SoT。
+display_name: "WinMale 我的关注"
+version: 0.4.0
+description: 管理个人自选股分组与关注列表（增删、分组、备注），并可结合公告订阅与提醒能力跟踪。需要赢麻了开放平台凭证（登录态能力）。Use when: 「把某只股票加到自选」「看我的关注列表」「整理分组」。
 ---
 
 # 我的关注列表
@@ -14,12 +14,14 @@ description: 查看或整理我的关注列表：名称、分组、买卖点与�
 - 「删组 / 改名」
 - 「给茅台设买点/卖点/备注」
 - 「打开/关闭某分组的盘中买卖点提醒」
+- 「打开/关闭自选上的公告提醒」
+- 「打开/关闭茅台怎么挣钱的、竞争或负面讨论的新帖提醒」
 
 ## 何时不要用 (When NOT to use)
 
 - **全市场条件选股/按指标找股票** → 使用 `wm-screen-index`（条件选股）
 - **单只股票的基本面/估值/多期三表事实** → 使用 `wm-company-card` / `wm-statements`
-- **非自选分组的一般研究提醒**（财报窗口、自定义 XS） → 使用 `wm-reminder`
+- **公告、可转债、套利股、抄作业、阶梯选股、除权、深解三块新帖** → 使用 `wm-reminder`（本技能留有公告、板块、买卖点入口）
 
 ## 库主人
 
@@ -37,7 +39,8 @@ description: 查看或整理我的关注列表：名称、分组、买卖点与�
 
 - Scope：`analysis:skills:run` + `user:watchlist:read`
 - 写操作另需：`user:watchlist:write`
-- 分组买卖点提醒另需：`user:reminder:read` + `user:reminder:write`
+- 分组买卖点提醒、公告提醒另需：`user:reminder:read` + `user:reminder:write`
+- 讨论板块提醒的开关另需：`user:watchlist:write`（`board_status` 用读权限）
 
 ## 调用
 
@@ -58,7 +61,12 @@ bash .cursor/skills/wm-skillhub/scripts/wm.sh run wm-watchlist \
 
 **读结果**：`holdings` / `groups`（HTTP：`data.result.holdings`）。
 
-`holdings[]` 含 `note` / `buy_price` / `sell_price`（0 = 未设）。`groups[]` 含 `alert_subscription_id`、`alert_bound`（是否已绑定分组提醒）。
+`holdings[]` 含 `note` / `buy_price` / `sell_price`（0 = 未设）与 `metrics`（`close` / `quote_date` 等）。**行情来自平台 tip（`$CLOSE_LAST`），不是库里自选 Head 快照价**——Head 只存名单/备注/买卖点。
+
+- `as_of`：本批 `metrics.quote_date` 的最大行情日
+- `list_updated_at`：名单最后改动时间（加删改备注等）——**不要**把它说成「行情停在某日」
+
+`groups[]` 含 `alert_subscription_id`、`alert_bound`（是否已绑定分组提醒）。
 
 ### 买卖点与备注（跟股票走）
 
@@ -93,6 +101,36 @@ bash .cursor/skills/wm-skillhub/scripts/wm.sh run wm-watchlist \
 关闭会 Cancel 订阅，**保留绑定**，再开走 `alert_enable`。删组会停掉并删除对应订阅。
 
 回执含 `deeplinks`（自选 + 订阅管理）；对人原样贴 `markdown`。
+
+### 公告提醒（跟整份自选走）
+
+与 `wm-reminder` 的 `notice_enable` / `notice_disable` 是同一套：对已有自选打开或关闭公告订阅（重要类型，随公告入库）。
+
+```json
+{ "args": { "action": "notice_enable" } }
+```
+
+```json
+{ "args": { "action": "notice_disable" } }
+```
+
+### 讨论板块提醒（跟一家公司的一块讨论走）
+
+板块 id 为 `board-{symbol}-{module}`。`module`：`money`（怎么挣钱的）、`competition`（竞争优劣势）、`negative`（负面清单）。打开后新帖进这个用户的通知。
+
+```json
+{ "args": { "action": "board_enable", "symbol": "600519", "module": "money" } }
+```
+
+```json
+{ "args": { "action": "board_disable", "symbol": "cn.600519", "module": "competition" } }
+```
+
+```json
+{ "args": { "action": "board_status", "symbol": "600519", "module": "negative" } }
+```
+
+`wm-reminder` 里可以提起这个入口；开关动作在本技能。
 
 ### 增量加票
 
@@ -178,6 +216,10 @@ bash .cursor/skills/wm-skillhub/scripts/wm.sh run wm-watchlist \
 
 回执：`apply` + 顶层 `diff` / `symbols_removed`。
 
+## 估值缺数
+
+`holdings[].metrics.pe_ttm` / `pb` / `ps_ttm` 在分母缺失时返回 **null**，并带 `valuation_status` 与 `valuation_missing`。缺利润表（`missing_income`）或总股本（`missing_shares`）时说「缺数」，不要报 PE=0。
+
 ## 禁止
 
 - 用残缺 `organize_plan` 当「加几只 / 删几只」导致清空或误伤池子
@@ -185,4 +227,5 @@ bash .cursor/skills/wm-skillhub/scripts/wm.sh run wm-watchlist \
 - 与「按条件选股」混淆
 - 再读 `data.result.result`（已改为 `apply`）
 - 对「全部自选」走 `alert_enable`（提醒只能绑具体分组）
-- 把自选买卖点提醒做成 `wm-reminder` 裸 `pr_stock`（须走本技能，才能绑定 `alert_subscription_id`）
+- 用裸 `pr_stock` 自建买卖点（须走 `alert_enable`，本技能与 `wm-reminder` 都会绑定 `alert_subscription_id`）
+- 另写一套公告订阅字段（须走 `notice_enable`，与 `wm-reminder` 同一实现）

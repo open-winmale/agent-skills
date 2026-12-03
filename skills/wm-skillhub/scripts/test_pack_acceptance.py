@@ -9,8 +9,8 @@ import pack_acceptance as pa
 
 
 ROUTER_ROW = (
-    "| **“这个行业怎么研究 / TAM 怎么估”** | `wm-research-methods` | "
-    "读 `references/index.md` 选横切卡（如 `m-industry-map`）。不要 `wm.sh run` |\n"
+    "| **行业** | `wm-research-methods` | 读 `references/index.md` 选横切卡。"
+    "不要 `wm.sh run` |\n"
 )
 OWN_TICK = "完整版见 `references/mental-model.md`。\n"
 OWN_LINK = "先读 [references/index.md](references/index.md)。\n"

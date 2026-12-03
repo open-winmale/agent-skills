@@ -7,6 +7,8 @@
 
 | id | code | cn | source |
 |----|------|----|--------|
+| `BIZ_INDEX_FULL` | `$BIZ_INDEX_FULL` |  | screen_cn.xs |
+| `BIZ_INDEX_ONLINE` | `$BIZ_INDEX_ONLINE` |  | screen_cn.xs |
 | `CUR_IND_DPPR_10Y_MIN` | `$CUR_IND_DPPR_10Y_MIN` |  | screen_cn.xs |
 | `CUR_IND_DPPR_3Y_MIN` | `$CUR_IND_DPPR_3Y_MIN` |  | screen_cn.xs |
 | `CUR_IND_DPPR_5Y_MIN` | `$CUR_IND_DPPR_5Y_MIN` |  | screen_cn.xs |
@@ -85,5 +87,3 @@
 | `CUR_IND_TR_AR_5Y_MIN` | `$CUR_IND_TR_AR_5Y_MIN` |  | screen.xs |
 | `CUR_IND_TR_PCT` | `$CUR_IND_TR_PCT` |  | screen.xs |
 | `CUR_IND_TR_SHARE` | `$CUR_IND_TR_SHARE` |  | screen.xs |
-| `DPPR` | `$DPPR` |  | screen.xs |
-| `DPPR_` | `$DPPR_` |  | screen_hk.xs |

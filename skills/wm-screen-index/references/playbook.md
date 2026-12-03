@@ -243,7 +243,7 @@ Agent 应：优先已建列；必须用未建列时**披露慢路径**；大宇�
 
 ## 7. 排序
 
-索引查询**无** ORDER BY。对 `rows` 按列排，或贴 deeplink 让用户点列头。满页说明「本页内排序」。
+`action=conditions` 传 `order`（`$字段`，如 `$GMR_TTM_LAST`）和 `order_desc`。索引先排序再按 `offset`/`limit` 分页。满页仍只是本页。
 
 ---
 
@@ -254,9 +254,9 @@ Agent 应：优先已建列；必须用未建列时**披露慢路径**；大宇�
 ```text
 1) 能映射的条件先 conditions / preview_count 缩小池（记下 row_ids / where）
 2) 缺口直说（缺哪条口径、已筛出多少、是否残差慢路径）
-3) 交 role-financial-analyst → wm-xs（INDEX_*；在已缩小集合上算）
+3) 同一市场用 wm-xs 的 INDEX_QUERY_SPEC 写 where；写不出的式子再 CONFT(row_ids, pred)
+4) 没有任何索引条件时才全市场 CONFT，并在结果里写明这条路径
 ```
 
 **禁止**改走 westock / 同花顺 / 东财 / 其它第三方选股或指标 API 补缺口。  
-**禁止**全市场裸 CONFT 冒充本产品选股。  
 **禁止** shell/glob 翻本地 scripts 仓「自己找索引」。

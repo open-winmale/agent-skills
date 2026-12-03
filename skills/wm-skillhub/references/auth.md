@@ -30,6 +30,8 @@ WINMALE_CLIENT_ID=...
 WINMALE_API_KEY=...    # = OAuth client_secret
 ```
 
+`post_json_authed` 在本机有应用凭证时带上访问令牌。未配置凭证时不带 `Authorization`，`/v1/analysis/xs/eval`、`check`、`discover` 和 `skills` 按来源 IP 记到公开池。`wm auth` 与工作区文件接口用自己的凭证。
+
 ## wm_auth.py（仅包装 / 运维）
 
 - 缓存未过期（距 `expires_at` > 120s）→ 直接返回 token  
