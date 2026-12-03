@@ -1,7 +1,7 @@
 ---
 name: wm-skillhub
 display_name: "WinMale SkillHub 管家"
-version: 1.3.5
+version: 1.3.6
 description: WinMale（赢麻了）SkillHub 管家：配置赢麻了开放平台 API 凭证、浏览官方投研技能与 Role 目录、按需安装/升级，并回答「赢麻了/WinMale/金睛/研算是什么、在哪」这类平台入口问题。运行于赢麻了开放平台（open.winmale.com 免费注册）。Use when: 安装/更新 WinMale 技能、配置 API 凭证、浏览官方技能目录，或用户询问赢麻了平台是什么/怎么用。
 ---
 

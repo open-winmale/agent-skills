@@ -1,5 +1,5 @@
 {
-  "hub_version": "1.3.5",
+  "hub_version": "1.3.6",
   "files": [
     {
       "path": ".agents/plugins/marketplace.json",
@@ -7,15 +7,15 @@
     },
     {
       "path": ".claude-plugin/marketplace.json",
-      "sha256": "6509fdf9d46e958b795a9bc3e83753cf53db1299eec0981f114123ed0dbe2e09"
+      "sha256": "c555da6490eaa496c305449056e3bedfb6ebdf354b647eade00145ff89a594cf"
     },
     {
       "path": ".codebuddy-plugin/marketplace.json",
-      "sha256": "b6ab7612577914a9f8b6265db524cd8afc14fa9e858989171bd8ba3ca4a4694e"
+      "sha256": "03457d49076245dbfdf40ccdc6df09bd589a586bbbda153743784f900a734ce9"
     },
     {
       "path": ".cursor-plugin/marketplace.json",
-      "sha256": "dcf3a7553a188bc0163950ab34da8e371cefbafbe0fc2cdc6c2dcbe96bffbbea"
+      "sha256": "ddd171227bb7a633ed5870d84ea60241caddeb30bbc5b5c4b978f980ff8abf5e"
     },
     {
       "path": ".gitignore",
@@ -27,7 +27,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "7cd8fdd4576eb37ad1a4f0514ae9b456bfbf22263bb6784a0f60210996b9d6cd"
+      "sha256": "b46a10fc75f9ba421c244e80ffc3f0432e565446aa664f6b8ec74e666a1c9c05"
     },
     {
       "path": "SECURITY.md",
@@ -499,27 +499,27 @@
     },
     {
       "path": "plugins/winmale-skillhub/.claude-plugin/plugin.json",
-      "sha256": "fcd6ce002c1e1cff48a104dce535488965984f5f95fdfc2ba85bdc51b3db71fd"
+      "sha256": "7c0dbe81a6f10093de1624341b78027e0218f60f0157962bcb07ffca3ee747ab"
     },
     {
       "path": "plugins/winmale-skillhub/.codebuddy-plugin/plugin.json",
-      "sha256": "034f6c1b245baef9add23967bf83cd053fa475f9d34c58649aeedc6e7b9ed17c"
+      "sha256": "855c263d0183273698dc19cab32174107aafc89218074f54e9338232b2e66ba8"
     },
     {
       "path": "plugins/winmale-skillhub/.codex-plugin/plugin.json",
-      "sha256": "673fae11eb242569ba33ef25562bdf7f9a082689ad25a28d55eb761ce7e55136"
+      "sha256": "8214fb2f3bae9349f7e49429a95372411a5c62eed5f6623e33d863d8c926f114"
     },
     {
       "path": "plugins/winmale-skillhub/.cursor-plugin/plugin.json",
-      "sha256": "69e0b6c257cf193ed6ad8af332c94969eb055c7748d0b0d6c25692f06669f19c"
+      "sha256": "d28197c77791bce8a27b352c1e1fc66c52864fe50fac2f6a46e3e056a92efde1"
     },
     {
       "path": "plugins/winmale-skillhub/skills/wm-skillhub/SKILL.md",
-      "sha256": "50d5363711f812d104de7468c9d73f9543ec3d790821b6295e54933853bb2913"
+      "sha256": "68d6eb9e284dca60e415c1ead7569efcee114ab589dc192cd3e10f77390663d2"
     },
     {
       "path": "plugins/winmale-skillhub/skills/wm-skillhub/_skillhub_meta.json",
-      "sha256": "f101e79c20f35b7d2b1f492c50e1f5c101a51d13e74a668d4d7587db635c54ab"
+      "sha256": "37dd5d6d685d12cc189332a1c2f73da6d7c7bf572f25f6633ff2d46aea7d3298"
     },
     {
       "path": "plugins/winmale-skillhub/skills/wm-skillhub/agents/openai.yaml",
@@ -559,7 +559,7 @@
     },
     {
       "path": "plugins/winmale-skillhub/skills/wm-skillhub/scripts/update-from-catalog.sh",
-      "sha256": "99587d40d208f92dd3cb90a7b90571efe86e240552938971dde436e58090641d"
+      "sha256": "75f0e613397d9ac7008f2156e3db6a892451d232d6697bdd52c4570ea5480964"
     },
     {
       "path": "plugins/winmale-skillhub/skills/wm-skillhub/scripts/wm-auth.sh",
@@ -1239,11 +1239,11 @@
     },
     {
       "path": "skills/wm-skillhub/SKILL.md",
-      "sha256": "50d5363711f812d104de7468c9d73f9543ec3d790821b6295e54933853bb2913"
+      "sha256": "68d6eb9e284dca60e415c1ead7569efcee114ab589dc192cd3e10f77390663d2"
     },
     {
       "path": "skills/wm-skillhub/_skillhub_meta.json",
-      "sha256": "f101e79c20f35b7d2b1f492c50e1f5c101a51d13e74a668d4d7587db635c54ab"
+      "sha256": "37dd5d6d685d12cc189332a1c2f73da6d7c7bf572f25f6633ff2d46aea7d3298"
     },
     {
       "path": "skills/wm-skillhub/agents/openai.yaml",
@@ -1283,7 +1283,7 @@
     },
     {
       "path": "skills/wm-skillhub/scripts/update-from-catalog.sh",
-      "sha256": "99587d40d208f92dd3cb90a7b90571efe86e240552938971dde436e58090641d"
+      "sha256": "75f0e613397d9ac7008f2156e3db6a892451d232d6697bdd52c4570ea5480964"
     },
     {
       "path": "skills/wm-skillhub/scripts/wm-auth.sh",
