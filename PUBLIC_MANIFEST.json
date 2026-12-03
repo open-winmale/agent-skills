@@ -1,5 +1,5 @@
 {
-  "hub_version": "1.3.1",
+  "hub_version": "1.3.4",
   "files": [
     {
       "path": ".agents/plugins/marketplace.json",
@@ -7,15 +7,15 @@
     },
     {
       "path": ".claude-plugin/marketplace.json",
-      "sha256": "a139a078711f6e5f154f56eccce2c05543ccfae2cf24e9b12bcfd0bee88fedd0"
+      "sha256": "158ed3b5b6f852c7d4aca69c87d21baae624e635407a553573a0611882087819"
     },
     {
       "path": ".codebuddy-plugin/marketplace.json",
-      "sha256": "b1dfebcef341d8e97ae394d4cbff091dddfe03e02dc0d8b21adbf5c23167f760"
+      "sha256": "ebddc09ff764494b3a0a167d024805a4cfe1fccbdd367b503aa103af38d317d4"
     },
     {
       "path": ".cursor-plugin/marketplace.json",
-      "sha256": "b0903430bfde98728e5804715ab080ce4d9cdae59a514748129e631236bf6ce0"
+      "sha256": "2e4c927bc4524c40f8f644085a694dbdc5fd1ae77508b54d2d53447c083e7f5b"
     },
     {
       "path": ".gitignore",
@@ -499,27 +499,27 @@
     },
     {
       "path": "plugins/winmale-skillhub/.claude-plugin/plugin.json",
-      "sha256": "9f338f8a63bd24fb093b4e9b7efb2fab47a6a202fbc7ea676ef5de9b979c903d"
+      "sha256": "7bdfdd0da21f2e59fb36bc435fd3d2f1c036a38bb6d2e5cb6e69570db13c16b9"
     },
     {
       "path": "plugins/winmale-skillhub/.codebuddy-plugin/plugin.json",
-      "sha256": "b4f0e4849fc24a64c056d1faabbe8d2c454847ac8c1a0743affae54ea778373b"
+      "sha256": "1160a5d6747f5e32569f76d11e8a7863f6867679c17a4bc71437b630a5daaa44"
     },
     {
       "path": "plugins/winmale-skillhub/.codex-plugin/plugin.json",
-      "sha256": "8f31930b24727710109bae997287af49b8eb4c18496ac06e81584a240a00e909"
+      "sha256": "a3e9bb95b268456bece3362fbc0a2766f7f449965bc77269342d260d924026cc"
     },
     {
       "path": "plugins/winmale-skillhub/.cursor-plugin/plugin.json",
-      "sha256": "f90a1a0e4e036b3ded71e190a1ff0f31148b93ed1be8297a7a1b2e3c94429b3c"
+      "sha256": "6db938a8b877ca7d43f92a3a08befb042fcb03ff9f2bc73387ea5cc3d1b467c1"
     },
     {
       "path": "plugins/winmale-skillhub/skills/wm-skillhub/SKILL.md",
-      "sha256": "1752bf3b06cfe4d9cb327a4ebedd33550710cbb58b73da6c9814eb95737a490b"
+      "sha256": "6e2d72df0fc66d209848d94c703b9b762acf071ea602f21fdfa76a26574170ef"
     },
     {
       "path": "plugins/winmale-skillhub/skills/wm-skillhub/_skillhub_meta.json",
-      "sha256": "486ad3a540a25ad471aff2b660be56e8d9e2c6a5cf01033b3a6bcbf0c1347ed5"
+      "sha256": "356a3297bb7059819b6af6ece48e460a95d7bfa7979efa184f1b8933ca53efb9"
     },
     {
       "path": "plugins/winmale-skillhub/skills/wm-skillhub/agents/openai.yaml",
@@ -559,7 +559,7 @@
     },
     {
       "path": "plugins/winmale-skillhub/skills/wm-skillhub/scripts/update-from-catalog.sh",
-      "sha256": "7bee058dee19dd94ec593b2b1d94b3e6ad68a4164b8085bbccbe3beb206954cf"
+      "sha256": "30f4b91dd0b6c84089fc142b8d2989efdadb66d9a2b7e4c41d342752d0c809cb"
     },
     {
       "path": "plugins/winmale-skillhub/skills/wm-skillhub/scripts/wm-auth.sh",
@@ -1239,11 +1239,11 @@
     },
     {
       "path": "skills/wm-skillhub/SKILL.md",
-      "sha256": "1752bf3b06cfe4d9cb327a4ebedd33550710cbb58b73da6c9814eb95737a490b"
+      "sha256": "6e2d72df0fc66d209848d94c703b9b762acf071ea602f21fdfa76a26574170ef"
     },
     {
       "path": "skills/wm-skillhub/_skillhub_meta.json",
-      "sha256": "486ad3a540a25ad471aff2b660be56e8d9e2c6a5cf01033b3a6bcbf0c1347ed5"
+      "sha256": "356a3297bb7059819b6af6ece48e460a95d7bfa7979efa184f1b8933ca53efb9"
     },
     {
       "path": "skills/wm-skillhub/agents/openai.yaml",
@@ -1283,7 +1283,7 @@
     },
     {
       "path": "skills/wm-skillhub/scripts/update-from-catalog.sh",
-      "sha256": "7bee058dee19dd94ec593b2b1d94b3e6ad68a4164b8085bbccbe3beb206954cf"
+      "sha256": "30f4b91dd0b6c84089fc142b8d2989efdadb66d9a2b7e4c41d342752d0c809cb"
     },
     {
       "path": "skills/wm-skillhub/scripts/wm-auth.sh",

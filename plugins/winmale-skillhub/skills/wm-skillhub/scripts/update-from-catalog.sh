@@ -365,7 +365,10 @@ for e, action, local, remote in targets_sorted:
         if not skill.is_file() or not skill.read_text(encoding="utf-8").startswith("---"):
             fail_pack(eid, action, bak, "SKILL.md frontmatter missing", applied)
             continue
-        if not sidecar.is_file():
+        # Require the Chinese-name sidecar only when the pack itself ships one
+        # (wm-product and other host-only packs legitimately have none).
+        staged_sidecar = Path(stage) / eid / "_skillhub_meta.json"
+        if staged_sidecar.is_file() and not sidecar.is_file():
             fail_pack(eid, action, bak, "missing _skillhub_meta.json", applied)
             continue
         skill_text = skill.read_text(encoding="utf-8")
@@ -402,3 +405,9 @@ else
 fi
 
 echo "done"
+echo ""
+echo "下一步（在你的 AI 助手里直接说即可）："
+echo "  · 首问试试：「帮我摸底一下贵州茅台 600519」（首次命中场景会按需装对应技能，属正常）"
+echo "  · 找能力/问入口：「赢麻了有哪些技能」「估值分位怎么查」「赢麻了是什么」"
+echo "  · 新版本可能要新开会话 / 刷新技能列表才会生效"
+echo "  · 建议把接入卡加入客户端 Rules（可让助手代加）：${OPEN_BASE:-https://open.winmale.com}/install/rules.md"
