@@ -1,6 +1,57 @@
 # WinMale Agent Skills
 
-赢麻了（WinMale）官方 [Agent Skills](https://agentskills.io) 公开仓。
+**赢麻了（WinMale）官方股市投研技能包 —— 14+ 投研skill 装进你的 AI 编程助手，问一句话就出结论。**
+
+> **Official WinMale Agent Skills for A-share / HK equity research.**
+> Install into WorkBuddy · CodeBuddy · TRAE · Lingma · OpenClaw · Cursor · Claude Code · Codex.
+> Skills ship instructions only — all data comes from the WinMale OpenAPI. **No API keys in this repo.**
+
+![skills](https://img.shields.io/badge/skills-14-blue) ![plugins](https://img.shields.io/badge/plugins-5-blue) ![license](https://img.shields.io/badge/license-MIT-green) ![clients](https://img.shields.io/badge/clients-8%2B-purple) ![key](https://img.shields.io/badge/4%20skills-no%20API%20Key-brightgreen) ![topics](https://img.shields.io/badge/topics-claude--skills%20%7C%20openclaw-orange)
+
+`A股` `港股` `财报PDF提取` `估值分位` `公告减持` `红利收息` `条件选股` `策略回测` `自选与提醒`
+
+> 「用赢麻了帮我看看贵州茅台贵不贵」→ 助手自动取行情、估值、财务，给出 PE 历史分位与结论。
+
+[这是什么](#这是什么) · [能做什么](#能做什么) · [30 秒上手](#30-秒上手) · [快速安装](#快速安装国内客户端优先) · [插件市场](#插件市场可选) · [仓库结构](#仓库结构)
+
+## 这是什么
+
+| | |
+|---|---|
+| 给谁用 | WorkBuddy / CodeBuddy / TRAE / 通义灵码 / OpenClaw / Cursor / Claude Code / Codex 等 |
+| 装的是什么 | 每个技能 = 一个标准 [`SKILL.md`](https://agentskills.io)（触发词 + 调用方式 + 输出口径），本地零数据 |
+| 覆盖市场 | **A 股 · 港股**（美股数据未接入，公告 / 财报库暂不支持） |
+| 不做什么 | 不构成投资建议、不做模拟炒股、不在本地存行情 |
+| 数据从哪来 | 全部走 [open.winmale.com](https://open.winmale.com) OpenAPI（登录即建免费默认应用，可取 Key）；部分技能可先免 Key 试 |
+
+**插件 vs 技能**：插件 = 按场景打包（一次装一组），技能 = 单个可安装单元（也可单独装）。
+
+## 能做什么
+
+| 典型提问 | 技能 | 它做什么 | API Key |
+|---|---|---|---|
+| 「赢麻了能查什么？」 | `wm-discover` | 自然语言定位证券 / 指标 / 策略 / 投研能力 | 免 |
+| 「帮我摸底贵州茅台」 | `wm-company-card` | 行情·估值·成长·质量·股东一页纸，可裁剪可批量 | 需 |
+| 「营收利润增速怎样，行业什么位置」 | `wm-revenue-profit` | 营收利润水平 / 增速 / 行业位置 | 需 |
+| 「现金流撑得住利润吗」 | `wm-cashflow-quality` | 经营现金流 vs 利润，看现金质量 | 需 |
+| 「负债安不安全」 | `wm-debt-safety` | 负债与偿债压力，对照行业 | 需 |
+| 「股息高不高、分红靠谱吗」 | `wm-dividend-quality` | 股息率与分红持续性初筛 | 需 |
+| 「最近有减持 / 回购吗」 | `wm-notice-radar` | 公告与大事线索，抓披露要点 | 需 |
+| 「现在哪些指数低估？按分位排名」 | `wm-screen-index` | 条件选股批量筛选（列出 / 保存我的策略需登录） | 免 |
+| 「把这个策略回测一下」 | `wm-backtest` | 策略 / 股票池回测，出绩效 | 需 |
+| 「我的自选现在什么情况」 | `wm-watchlist` | 关注列表、分组、买卖点备注 | 需 |
+| 「财报前提醒我」 | `wm-reminder` | 研究提醒，到点叫你 | 需 |
+| 「红利 / 收息怎么挑」 | `wm-income` | 股息排行·单票诊断·分红日历·收益拆解 | 需 |
+| 「把这份财报 PDF 抽成结构化数据」 | `wm-report-extract` | Docling 双轨提取 + 零幻觉溯源 | 免（`--pdf-url`） |
+| 「凭证怎么配、官方还有哪些技能」 | `wm-skillhub` | 管家：凭证保存、目录浏览、升级 | 免（配置用） |
+
+## 30 秒上手
+
+```bash
+npx skills add open-winmale/agent-skills --skill wm-skillhub -g        # ① 先装管家
+npx skills add open-winmale/agent-skills --skill wm-company-card -g    # ② 再装场景技能
+bash ~/.workbuddy/skills/wm-skillhub/scripts/wm-hub.sh doctor          # ③ 自检（路径按客户端换）
+```
 
 面向国内常用 AI 编程助手（**WorkBuddy / CodeBuddy / TRAE / 通义灵码 / OpenClaw** 等）及 Cursor、Claude Code、Codex，提供可安装的投研技能包。  
 **数据与执行在 WinMale OpenAPI**（[open.winmale.com](https://open.winmale.com)）。本仓只分发技能说明与安装清单，**不含 API Key**。
