@@ -1,5 +1,5 @@
 {
-  "hub_version": "1.3.8",
+  "hub_version": "1.3.9",
   "files": [
     {
       "path": ".agents/plugins/marketplace.json",
@@ -7,15 +7,15 @@
     },
     {
       "path": ".claude-plugin/marketplace.json",
-      "sha256": "84a2280d2c094c213b3990bbd9c5e9ba04f9d641c4057f984434d96ffccc1793"
+      "sha256": "466e2c3f2ce7bd4b861d848fa02adf40f5b1d03d0bfbbcf0e8295311526ffec9"
     },
     {
       "path": ".codebuddy-plugin/marketplace.json",
-      "sha256": "249d24c8683cf842536fe8a4d5f106d0c413d282fba1bd3d098963c8e0fb479f"
+      "sha256": "15ddf50d8fc5f07acc4005cc7cf37ea326e625b527175314f353150cc5cea12f"
     },
     {
       "path": ".cursor-plugin/marketplace.json",
-      "sha256": "d98881cf79dc5721ea1744ffccc1289e3ccd990d5c2ab99700eafa463024d0f9"
+      "sha256": "cad7c6d110cefcda5b5b18fe30682f007fd61c3c8cff3bd01437093b4ce92c4c"
     },
     {
       "path": ".gitignore",
@@ -27,7 +27,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "8f96b8c3c75e452c964894905769fd615bc6f78899d47a24cdd46e760e679231"
+      "sha256": "65978d2655c4d7b3c60880b78355b975909a02553445d33ac18c909241ae25bd"
     },
     {
       "path": "SECURITY.md",
@@ -63,7 +63,7 @@
     },
     {
       "path": "plugins/winmale-income/skills/wm-income/_skillhub_meta.json",
-      "sha256": "bc5f9d7c0a850875c4d2a3297ac9208dfd555290b6fd55291875ad7212fb7003"
+      "sha256": "d94c2c73ba8250d36b7634197ae37139924bf65ead1ac48c2f32d3db306eceb4"
     },
     {
       "path": "plugins/winmale-income/skills/wm-income/agents/openai.yaml",
@@ -95,7 +95,7 @@
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-backtest/_skillhub_meta.json",
-      "sha256": "3c11a37cddcc21bb043cae20970238acf3b815a0244f30ef430bc20afd118982"
+      "sha256": "9c21098d5e9b32b4ca7d98541cd9f335451deee5b8b92926e0348df26cef5c6e"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-backtest/agents/openai.yaml",
@@ -235,7 +235,7 @@
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-reminder/_skillhub_meta.json",
-      "sha256": "ae0f780dd2604a02a5c38725b6e6331458bb3d6c93d9832a4dd36b8dc97e160b"
+      "sha256": "3966e5e3a86611825551084284492f4a45f1cdc91f027d1fbfe34837d2f96088"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-reminder/agents/openai.yaml",
@@ -263,7 +263,7 @@
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-screen-index/_skillhub_meta.json",
-      "sha256": "cf6077610be3fab09bc64b9f0d18fed9363d0e269bf5966e44235fecf9729c3a"
+      "sha256": "8d808f017b261381eaaf828292caa1cb614dbc297111a1e3fd6074fc97b5c5ae"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-screen-index/agents/openai.yaml",
@@ -351,7 +351,7 @@
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-watchlist/_skillhub_meta.json",
-      "sha256": "21de3715bc3ff9f77cb8265305b0f0bf25b852e6e5ffbe95fa79b33418c25635"
+      "sha256": "df9cd9df6fc6f5a421902bfed7dd0ac380cabe3995b9b3eaa0b7985dafcf5d50"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-watchlist/agents/openai.yaml",
@@ -499,27 +499,27 @@
     },
     {
       "path": "plugins/winmale-skillhub/.claude-plugin/plugin.json",
-      "sha256": "2bc5c00d842edcb9381f3b072b3b74c9fad3db0353838baa260afd718cb63429"
+      "sha256": "657cc15879b4132af3a228fa239784b1687b483c68627d716c72eb1cef2bc7bc"
     },
     {
       "path": "plugins/winmale-skillhub/.codebuddy-plugin/plugin.json",
-      "sha256": "2e744bf3bbf62b8953155434e9988162543d5828d35d759b819806805f2577e6"
+      "sha256": "36bbf5b3029b12c9a6ed35edb474e1f954cd6e1d9793a9553e65a5644a3e7c2c"
     },
     {
       "path": "plugins/winmale-skillhub/.codex-plugin/plugin.json",
-      "sha256": "c9ae3fb9f45fc8ee1a8d0ff3ae683464c84c4a35e777eaa26c097b4df1308d56"
+      "sha256": "f7c76c8a4c2903a09e1276450da2dfa2bce96918bc6c3ed05f26b1a1b5eef260"
     },
     {
       "path": "plugins/winmale-skillhub/.cursor-plugin/plugin.json",
-      "sha256": "cf365e4100054a973c962fed848ea5f2965b2828a4f104172c2dc0346821cc09"
+      "sha256": "c169d41cf47afb007d354954010d0cc95b1000db5428dffb2b1999fb3b4fa3d3"
     },
     {
       "path": "plugins/winmale-skillhub/skills/wm-skillhub/SKILL.md",
-      "sha256": "895bd8d4cdbb0b6ae5830166154534412020a60c8c2a514ca79ff52d3b5e8972"
+      "sha256": "7e3ef6d041250f5c187efaf69b7888c34ef65d3196f15c38621ae8a85faefbaa"
     },
     {
       "path": "plugins/winmale-skillhub/skills/wm-skillhub/_skillhub_meta.json",
-      "sha256": "c98ef17c749cf69d6d295f5cd8517679fbd51afc75921c94934a160e53dc4cb2"
+      "sha256": "6ec2d1dc5767054dd2a981ee0e6063dd1d74c57d8f3cc9f156aad6fb98332c08"
     },
     {
       "path": "plugins/winmale-skillhub/skills/wm-skillhub/agents/openai.yaml",
@@ -558,8 +558,12 @@
       "sha256": "b1737d074da91968075010fd0814b10cb569a80daf41767d0c3719dbf1abd512"
     },
     {
+      "path": "plugins/winmale-skillhub/skills/wm-skillhub/scripts/test_wm_skill_run_precheck.py",
+      "sha256": "0884554b1927f2bbacda9f4fd213c11b048ece8c7f49c3033a16a71e258314c5"
+    },
+    {
       "path": "plugins/winmale-skillhub/skills/wm-skillhub/scripts/update-from-catalog.sh",
-      "sha256": "75f0e613397d9ac7008f2156e3db6a892451d232d6697bdd52c4570ea5480964"
+      "sha256": "ffc7adf3c5f6e00fdac69a738982900429afdb89b18d1a3857ba708fae947cd2"
     },
     {
       "path": "plugins/winmale-skillhub/skills/wm-skillhub/scripts/wm-auth.sh",
@@ -615,11 +619,11 @@
     },
     {
       "path": "plugins/winmale-skillhub/skills/wm-skillhub/scripts/wm_hub.py",
-      "sha256": "a48f29b8e2aeb101fb468e2c770caea2aea99f6e41639dd652e4a2fe9b8f4130"
+      "sha256": "c768fe030c64fde7e73a9f4332c4d4ca82e16e4ca42220d831128a82433bdbbe"
     },
     {
       "path": "plugins/winmale-skillhub/skills/wm-skillhub/scripts/wm_skill_run.py",
-      "sha256": "cc09b79fe5196a3de21479d67c7a4a12f353dd6e362e9ec2d5142f60469daa66"
+      "sha256": "6089a05e70895ccf403bdaab9c48e6c96fd74228d108388c5f24e354d3ae201a"
     },
     {
       "path": "plugins/winmale-skillhub/skills/wm-skillhub/scripts/wm_workspace.py",
@@ -651,7 +655,7 @@
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-cashflow-quality/_skillhub_meta.json",
-      "sha256": "0a76cf41ab1cbf6a4f57699b0eaf44f81a9e98f9fe60322edbe35c73ace0b380"
+      "sha256": "c1c1fb77b94c65f472ceb868eae781822bcdd7821cfee6b9902e7f22c92e6f8e"
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-cashflow-quality/agents/openai.yaml",
@@ -663,7 +667,7 @@
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-company-card/_skillhub_meta.json",
-      "sha256": "33cafb6fe789490ae7ab9bf247be7ca22026a8f5c3c4a65f2ac6c7f763f70451"
+      "sha256": "08965708802cc3faa6b1c2fd2e5237469de5b427895c27b2cfb468afd22d577b"
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-company-card/agents/openai.yaml",
@@ -683,7 +687,7 @@
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-debt-safety/_skillhub_meta.json",
-      "sha256": "0b68084790222ede72f7de2a401062d987bab2d847d3d7a0d8039343ed975ded"
+      "sha256": "a0e263e8086246e4ff1943564c575c685a69d5c7370748ecfe51167e7799fb78"
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-debt-safety/agents/openai.yaml",
@@ -695,7 +699,7 @@
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-discover/_skillhub_meta.json",
-      "sha256": "5fd484b26f7f9d23c68f37e7d53769e8dcde728a62a4c2291050bfd17cab67f3"
+      "sha256": "1c5080d092ace2bd3c1296b161b84b45b9efc31b74eb7a8f7a00c82a0dc16f04"
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-discover/agents/openai.yaml",
@@ -707,7 +711,7 @@
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-dividend-quality/_skillhub_meta.json",
-      "sha256": "b5cf0efef9143ea4a9077f3792b359313fcf57ea0471af6f179609881f025934"
+      "sha256": "2bd5f7a17beeb6cbaf5f1020a64ae61363d771c4154a868bd18707b824080a6f"
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-dividend-quality/agents/openai.yaml",
@@ -727,7 +731,7 @@
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-notice-radar/_skillhub_meta.json",
-      "sha256": "7b1349f342ba91f6984bbcbe2067b523812001d23bb223e590c260e5363b4a17"
+      "sha256": "38cac87ee9536ce112da0d65c2c0b8e286f0d3812a37c24d17628b0f27683f20"
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-notice-radar/agents/openai.yaml",
@@ -747,7 +751,7 @@
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-revenue-profit/_skillhub_meta.json",
-      "sha256": "595141adb4063e40b1a5fd73b5e0a7b36964ff7396ccfffd5ec2cdcad07a656c"
+      "sha256": "16de03733b795397b6dbe0bdd4289f3663556016ab2374cd3c4c13df789e440a"
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-revenue-profit/agents/openai.yaml",
@@ -759,7 +763,7 @@
     },
     {
       "path": "skills/wm-backtest/_skillhub_meta.json",
-      "sha256": "3c11a37cddcc21bb043cae20970238acf3b815a0244f30ef430bc20afd118982"
+      "sha256": "9c21098d5e9b32b4ca7d98541cd9f335451deee5b8b92926e0348df26cef5c6e"
     },
     {
       "path": "skills/wm-backtest/agents/openai.yaml",
@@ -899,7 +903,7 @@
     },
     {
       "path": "skills/wm-cashflow-quality/_skillhub_meta.json",
-      "sha256": "0a76cf41ab1cbf6a4f57699b0eaf44f81a9e98f9fe60322edbe35c73ace0b380"
+      "sha256": "c1c1fb77b94c65f472ceb868eae781822bcdd7821cfee6b9902e7f22c92e6f8e"
     },
     {
       "path": "skills/wm-cashflow-quality/agents/openai.yaml",
@@ -911,7 +915,7 @@
     },
     {
       "path": "skills/wm-company-card/_skillhub_meta.json",
-      "sha256": "33cafb6fe789490ae7ab9bf247be7ca22026a8f5c3c4a65f2ac6c7f763f70451"
+      "sha256": "08965708802cc3faa6b1c2fd2e5237469de5b427895c27b2cfb468afd22d577b"
     },
     {
       "path": "skills/wm-company-card/agents/openai.yaml",
@@ -931,7 +935,7 @@
     },
     {
       "path": "skills/wm-debt-safety/_skillhub_meta.json",
-      "sha256": "0b68084790222ede72f7de2a401062d987bab2d847d3d7a0d8039343ed975ded"
+      "sha256": "a0e263e8086246e4ff1943564c575c685a69d5c7370748ecfe51167e7799fb78"
     },
     {
       "path": "skills/wm-debt-safety/agents/openai.yaml",
@@ -943,7 +947,7 @@
     },
     {
       "path": "skills/wm-discover/_skillhub_meta.json",
-      "sha256": "5fd484b26f7f9d23c68f37e7d53769e8dcde728a62a4c2291050bfd17cab67f3"
+      "sha256": "1c5080d092ace2bd3c1296b161b84b45b9efc31b74eb7a8f7a00c82a0dc16f04"
     },
     {
       "path": "skills/wm-discover/agents/openai.yaml",
@@ -955,7 +959,7 @@
     },
     {
       "path": "skills/wm-dividend-quality/_skillhub_meta.json",
-      "sha256": "b5cf0efef9143ea4a9077f3792b359313fcf57ea0471af6f179609881f025934"
+      "sha256": "2bd5f7a17beeb6cbaf5f1020a64ae61363d771c4154a868bd18707b824080a6f"
     },
     {
       "path": "skills/wm-dividend-quality/agents/openai.yaml",
@@ -975,7 +979,7 @@
     },
     {
       "path": "skills/wm-income/_skillhub_meta.json",
-      "sha256": "bc5f9d7c0a850875c4d2a3297ac9208dfd555290b6fd55291875ad7212fb7003"
+      "sha256": "d94c2c73ba8250d36b7634197ae37139924bf65ead1ac48c2f32d3db306eceb4"
     },
     {
       "path": "skills/wm-income/agents/openai.yaml",
@@ -991,7 +995,7 @@
     },
     {
       "path": "skills/wm-notice-radar/_skillhub_meta.json",
-      "sha256": "7b1349f342ba91f6984bbcbe2067b523812001d23bb223e590c260e5363b4a17"
+      "sha256": "38cac87ee9536ce112da0d65c2c0b8e286f0d3812a37c24d17628b0f27683f20"
     },
     {
       "path": "skills/wm-notice-radar/agents/openai.yaml",
@@ -1011,7 +1015,7 @@
     },
     {
       "path": "skills/wm-reminder/_skillhub_meta.json",
-      "sha256": "ae0f780dd2604a02a5c38725b6e6331458bb3d6c93d9832a4dd36b8dc97e160b"
+      "sha256": "3966e5e3a86611825551084284492f4a45f1cdc91f027d1fbfe34837d2f96088"
     },
     {
       "path": "skills/wm-reminder/agents/openai.yaml",
@@ -1143,7 +1147,7 @@
     },
     {
       "path": "skills/wm-revenue-profit/_skillhub_meta.json",
-      "sha256": "595141adb4063e40b1a5fd73b5e0a7b36964ff7396ccfffd5ec2cdcad07a656c"
+      "sha256": "16de03733b795397b6dbe0bdd4289f3663556016ab2374cd3c4c13df789e440a"
     },
     {
       "path": "skills/wm-revenue-profit/agents/openai.yaml",
@@ -1155,7 +1159,7 @@
     },
     {
       "path": "skills/wm-screen-index/_skillhub_meta.json",
-      "sha256": "cf6077610be3fab09bc64b9f0d18fed9363d0e269bf5966e44235fecf9729c3a"
+      "sha256": "8d808f017b261381eaaf828292caa1cb614dbc297111a1e3fd6074fc97b5c5ae"
     },
     {
       "path": "skills/wm-screen-index/agents/openai.yaml",
@@ -1239,11 +1243,11 @@
     },
     {
       "path": "skills/wm-skillhub/SKILL.md",
-      "sha256": "895bd8d4cdbb0b6ae5830166154534412020a60c8c2a514ca79ff52d3b5e8972"
+      "sha256": "7e3ef6d041250f5c187efaf69b7888c34ef65d3196f15c38621ae8a85faefbaa"
     },
     {
       "path": "skills/wm-skillhub/_skillhub_meta.json",
-      "sha256": "c98ef17c749cf69d6d295f5cd8517679fbd51afc75921c94934a160e53dc4cb2"
+      "sha256": "6ec2d1dc5767054dd2a981ee0e6063dd1d74c57d8f3cc9f156aad6fb98332c08"
     },
     {
       "path": "skills/wm-skillhub/agents/openai.yaml",
@@ -1282,8 +1286,12 @@
       "sha256": "b1737d074da91968075010fd0814b10cb569a80daf41767d0c3719dbf1abd512"
     },
     {
+      "path": "skills/wm-skillhub/scripts/test_wm_skill_run_precheck.py",
+      "sha256": "0884554b1927f2bbacda9f4fd213c11b048ece8c7f49c3033a16a71e258314c5"
+    },
+    {
       "path": "skills/wm-skillhub/scripts/update-from-catalog.sh",
-      "sha256": "75f0e613397d9ac7008f2156e3db6a892451d232d6697bdd52c4570ea5480964"
+      "sha256": "ffc7adf3c5f6e00fdac69a738982900429afdb89b18d1a3857ba708fae947cd2"
     },
     {
       "path": "skills/wm-skillhub/scripts/wm-auth.sh",
@@ -1339,11 +1347,11 @@
     },
     {
       "path": "skills/wm-skillhub/scripts/wm_hub.py",
-      "sha256": "a48f29b8e2aeb101fb468e2c770caea2aea99f6e41639dd652e4a2fe9b8f4130"
+      "sha256": "c768fe030c64fde7e73a9f4332c4d4ca82e16e4ca42220d831128a82433bdbbe"
     },
     {
       "path": "skills/wm-skillhub/scripts/wm_skill_run.py",
-      "sha256": "cc09b79fe5196a3de21479d67c7a4a12f353dd6e362e9ec2d5142f60469daa66"
+      "sha256": "6089a05e70895ccf403bdaab9c48e6c96fd74228d108388c5f24e354d3ae201a"
     },
     {
       "path": "skills/wm-skillhub/scripts/wm_workspace.py",
@@ -1359,7 +1367,7 @@
     },
     {
       "path": "skills/wm-watchlist/_skillhub_meta.json",
-      "sha256": "21de3715bc3ff9f77cb8265305b0f0bf25b852e6e5ffbe95fa79b33418c25635"
+      "sha256": "df9cd9df6fc6f5a421902bfed7dd0ac380cabe3995b9b3eaa0b7985dafcf5d50"
     },
     {
       "path": "skills/wm-watchlist/agents/openai.yaml",

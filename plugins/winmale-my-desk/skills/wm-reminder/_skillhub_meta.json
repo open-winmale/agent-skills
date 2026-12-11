@@ -3,5 +3,8 @@
   "source": "skillhub",
   "version": "0.3.2",
   "slug": "wm-reminder",
-  "description_zh": "订阅提醒总入口。公告、可转债、套利股、抄作业、两地折价、阶梯选股、除权、自选买卖点、深解三块新帖，以及个股、选股、榜单和自定义 XS。"
+  "description_zh": "订阅提醒总入口。公告、可转债、套利股、抄作业、两地折价、阶梯选股、除权、自选买卖点、深解三块新帖，以及个股、选股、榜单和自定义 XS。",
+  "runtime": {
+    "mode": "skill_run"
+  }
 }

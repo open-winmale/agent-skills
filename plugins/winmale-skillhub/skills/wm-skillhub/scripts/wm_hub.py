@@ -252,19 +252,23 @@ def cmd_install(root: Path, pack_id: str) -> None:
 
     with zipfile.ZipFile(zip_path, "r") as zf:
         zf.extractall(root)
+    # 机器可读执行面：skills/run 仅 skill_run 可用（rules.md 规则 C）
+    rt_mode = ""
+    try:
+        man = json.loads((root / pack_id / "manifest.json").read_text(encoding="utf-8-sig"))
+        rt = man.get("runtime") if isinstance(man.get("runtime"), dict) else {}
+        rt_mode = str(rt.get("mode") or "").strip()
+    except Exception:
+        rt_mode = ""
+    meta_payload = {
+        "id": pack_id,
+        "version": read_local_version(root, pack_id),
+        "installed_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    if rt_mode:
+        meta_payload["runtime_mode"] = rt_mode
     meta = root / pack_id / ".wm-skill-meta.json"
-    meta.write_text(
-        json.dumps(
-            {
-                "id": pack_id,
-                "version": read_local_version(root, pack_id),
-                "installed_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            },
-            indent=2,
-        )
-        + "\n",
-        encoding="utf-8",
-    )
+    meta.write_text(json.dumps(meta_payload, indent=2) + "\n", encoding="utf-8")
     print(f"installed {pack_id} → {root / pack_id}")
 
 

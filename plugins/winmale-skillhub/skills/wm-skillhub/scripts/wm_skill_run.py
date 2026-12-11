@@ -49,6 +49,46 @@ def load_args(spec: str, *, skills_root: Path, cwd: Path) -> tuple[dict, str, st
     return body, symbol, market
 
 
+# 非 L1 pack 的本地重定向表：与 manifest runtime.mode 白名单（validate.sh）一一对应。
+# 服务端对这类 pack 会回 SKILL_NOT_RUNNABLE（details.runtime 给执行面）；本地预检
+# 让 agent 不烧一次远程失败就能拿到正确入口。
+SKILL_RUN_REDIRECT = {
+    "discover": "bash wm.sh discover '{\"q\":\"...\",\"domains\":[\"symbol\"]}'   # POST /v1/analysis/xs/discover",
+    "xs_eval": "bash wm.sh xs-eval @script.xs 600519 --result   # POST /v1/analysis/xs/eval (mode=call)",
+    "xs_eval_overlay": "bash wm.sh xs-eval @script.xs 600519 --result   # POST /v1/analysis/xs/eval (overlay)",
+    "hub": "open https://open.winmale.com/install/skillhub.md   # 首装合同；本 Pack 只管安装/升级",
+    "router": "先读该 Pack SKILL.md 的路由表（编排型 Pack，不直接执行）",
+    "reference": "先读该 Pack SKILL.md（参考/指导型 Pack，不直接执行）",
+}
+
+
+def load_runtime_mode(pack: Path) -> str:
+    """Installed pack manifest 的 runtime.mode；manifest 缺失/不可读时返回空串（预检尽力而为，不阻塞）。"""
+    man = pack / "manifest.json"
+    try:
+        data = json.loads(man.read_text(encoding="utf-8-sig"))
+    except Exception:
+        return ""
+    rt = data.get("runtime") if isinstance(data, dict) else None
+    if isinstance(rt, dict):
+        return str(rt.get("mode") or "").strip()
+    return ""
+
+
+def precheck_runnable(pack: Path, skill_id: str) -> None:
+    """本地预检：runtime.mode 存在且 ≠ skill_run 时直接失败并给出正确入口（exit 2）。"""
+    mode = load_runtime_mode(pack)
+    if not mode or mode == "skill_run":
+        return
+    redirect = SKILL_RUN_REDIRECT.get(mode, "先读该 Pack SKILL.md 确认执行面")
+    print(
+        f"SKILL_NOT_RUNNABLE: {skill_id} 是 runtime.mode={mode} 的引导/查询型 Pack，"
+        f"不开放 skills/run。改用其执行面：\n  {redirect}",
+        file=sys.stderr,
+    )
+    raise SystemExit(2)
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description="Run wm-* skill via Open API")
     p.add_argument("skill_id")
@@ -63,6 +103,7 @@ def main() -> None:
     scripts_dir = Path(__file__).resolve().parent
     skill_dir = scripts_dir.parent
     skills_root = resolve_skills_root(scripts_dir)
+    precheck_runnable(skills_root / args.skill_id, args.skill_id)
     cwd = Path.cwd()
     body_args, file_symbol, file_market = load_args(args.args, skills_root=skills_root, cwd=cwd)
     payload: dict = {"args": body_args}

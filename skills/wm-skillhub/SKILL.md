@@ -1,7 +1,7 @@
 ---
 name: wm-skillhub
 display_name: "WinMale SkillHub 管家"
-version: 1.3.8
+version: 1.3.9
 description: WinMale（赢麻了）SkillHub 管家：配置赢麻了开放平台 API 凭证、浏览官方投研技能与 Role 目录、按需安装/升级，并回答「赢麻了/WinMale/金睛/研算是什么、在哪」这类平台入口问题。运行于赢麻了开放平台（open.winmale.com 免费注册）。Use when: 安装/更新 WinMale 技能、配置 API 凭证、浏览官方技能目录，或用户询问赢麻了平台是什么/怎么用。
 ---
 
@@ -27,7 +27,7 @@ description: WinMale（赢麻了）SkillHub 管家：配置赢麻了开放平台
 3. 追问一句具体要做什么（查股票 / 选股 / 读年报 / 设提醒），再按四 Role 或场景技能路由；
 4. **禁止**以“请确认指代”结束；品牌名不是技能名，不需要用户在技能市场里再找一遍。
 
-第三方客户端若没有自动路由，可建议用户把 [接入卡](https://open.winmale.com/install/rules.md) 的两条规则加入客户端 Rules / 记忆（规则只影响优先级，不替代安装）。
+第三方客户端若没有自动路由，可建议用户把 [接入卡](https://open.winmale.com/install/rules.md) 的三条规则加入客户端 Rules / 记忆（规则只影响优先级，不替代安装）。
 
 对用户给出的关键数字与结论，遵守 [output-hygiene.md](references/output-hygiene.md)（来源 / 校验入口 / 指标中英代号）。
 
@@ -315,10 +315,10 @@ mkdir -p "<skills_root>"
 unzip -o /tmp/wm-skillhub.zip -d "<skills_root>"
 ```
 
-写入 `{skills_root}/wm-skillhub/.wm-skill-meta.json`：
+写入 `{skills_root}/wm-skillhub/.wm-skill-meta.json`（`runtime_mode` 取包内 `manifest.json` 的 `runtime.mode`）：
 
 ```json
-{ "id": "wm-skillhub", "version": "1.0.14", "installed_at": "<ISO8601>" }
+{ "id": "wm-skillhub", "version": "1.3.9", "runtime_mode": "hub", "installed_at": "<ISO8601>" }
 ```
 
 确认 pack 内已有 `_skillhub_meta.json` 与 `agents/openai.yaml`。
@@ -337,7 +337,7 @@ unzip -o /tmp/wm-skillhub.zip -d "<skills_root>"
 
 ### 安装某个技能
 
-**路径 A（推荐）：** catalog `pack_url` → `unzip -o` 到 skills 根 → 确认 `_skillhub_meta.json` + `agents/openai.yaml` → 写 `.wm-skill-meta.json` → 验收。  
+**路径 A（推荐）：** catalog `pack_url` → `unzip -o` 到 skills 根 → 确认 `_skillhub_meta.json` + `agents/openai.yaml` → 写 `.wm-skill-meta.json`（含 `runtime_mode`，取包内 `manifest.runtime.mode`；skills/run 仅 `skill_run` 可用，引导包按 `rules.md` 规则 C 路由）→ 验收。  
 含 `references/` 的包 **必须**走路径 A。**Windows：** 下载/解压用 `curl.exe` + `Expand-Archive`（PS 5.1 的 `curl` 是 `Invoke-WebRequest` 别名）；写 meta **禁止** `Set-Content -Encoding UTF8` / `Out-File`（PS 5.1 带 BOM，bash 版验收会误判缺包，见 fb_18daa60e11279d16），用无 BOM 写出：`[System.IO.File]::WriteAllText($p, $json, (New-Object System.Text.UTF8Encoding($false)))`。
 
 **路径 B（无 shell）：**
