@@ -1,5 +1,5 @@
 {
-  "hub_version": "1.3.6",
+  "hub_version": "1.3.7",
   "files": [
     {
       "path": ".agents/plugins/marketplace.json",
@@ -11,7 +11,7 @@
     },
     {
       "path": ".codebuddy-plugin/marketplace.json",
-      "sha256": "03457d49076245dbfdf40ccdc6df09bd589a586bbbda153743784f900a734ce9"
+      "sha256": "ebf93a9e314c09c74475b0cd70d722afb18ddb00370a359e63a92c5936bf11a0"
     },
     {
       "path": ".cursor-plugin/marketplace.json",
@@ -27,7 +27,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "3b94e3c4b6186b31f2a6e9605b25711883ee0407bbb5841dda3a596f6627e547"
+      "sha256": "8f96b8c3c75e452c964894905769fd615bc6f78899d47a24cdd46e760e679231"
     },
     {
       "path": "SECURITY.md",
@@ -39,7 +39,7 @@
     },
     {
       "path": "plugins.json",
-      "sha256": "a625647a3c934590804daa5aaac6955dd1f52a0521ed166cae6c36b66dd12774"
+      "sha256": "4015686d3ea1ade7370c209ad0b30a1a2729044bdfb6875ed7d6a9dd19041f98"
     },
     {
       "path": "plugins/winmale-income/.claude-plugin/plugin.json",
@@ -47,7 +47,7 @@
     },
     {
       "path": "plugins/winmale-income/.codebuddy-plugin/plugin.json",
-      "sha256": "f62c958a441e5ca5ca766c98696f3ade968433eb4950f7a4962e57fedf38b2bb"
+      "sha256": "38dc098d479b3778907f7ab0ea91939c1060e051e89e5fa45c7c5329be0cf018"
     },
     {
       "path": "plugins/winmale-income/.codex-plugin/plugin.json",
@@ -55,7 +55,7 @@
     },
     {
       "path": "plugins/winmale-income/.cursor-plugin/plugin.json",
-      "sha256": "5cc7ce26d158f82bd907c8e46b4570ae1ff139f65c27971a7068627e3d6c01ca"
+      "sha256": "b824d1bee14b5d3c25f07400381946457ee25acbd8d7b97789c01cd9150b9671"
     },
     {
       "path": "plugins/winmale-income/skills/wm-income/SKILL.md",
@@ -79,7 +79,7 @@
     },
     {
       "path": "plugins/winmale-my-desk/.codebuddy-plugin/plugin.json",
-      "sha256": "84630ee446f6ad7fedeedf4d9677654792c8689154ee4fbfcfd075b87f52a2db"
+      "sha256": "dbeab5d80802e0ed1915d020e8372209c9a1ff9895e1be6e1e0b117e0241a12d"
     },
     {
       "path": "plugins/winmale-my-desk/.codex-plugin/plugin.json",
@@ -87,7 +87,7 @@
     },
     {
       "path": "plugins/winmale-my-desk/.cursor-plugin/plugin.json",
-      "sha256": "a2cf0d816f72abee0b48227eade770d19c08db9c0eeeec19f241d76f6a4214bc"
+      "sha256": "3593934a1d3d3bb9452f5259405d7c258e81eaec90a68063ed0ef96c94969316"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-backtest/SKILL.md",
@@ -383,7 +383,7 @@
     },
     {
       "path": "plugins/winmale-report-extract/.codebuddy-plugin/plugin.json",
-      "sha256": "cb54e82dbf350c073e3fb7eafd9b711b013b3dd799afc1a59303849f56b85f4f"
+      "sha256": "aac5e769a05e27e56cdb9ebf39bf4c4c511ad309cd47641cf60d50c1767b226f"
     },
     {
       "path": "plugins/winmale-report-extract/.codex-plugin/plugin.json",
@@ -391,7 +391,7 @@
     },
     {
       "path": "plugins/winmale-report-extract/.cursor-plugin/plugin.json",
-      "sha256": "60be39de286956ac73d3b147af5254011c9656ab2527f8428cd9460794ea6189"
+      "sha256": "76122a9f2f2c3856099283c3a502fe1ef255e6284405a10576b352ecb51b4a8d"
     },
     {
       "path": "plugins/winmale-report-extract/skills/wm-report-extract/SKILL.md",
@@ -503,7 +503,7 @@
     },
     {
       "path": "plugins/winmale-skillhub/.codebuddy-plugin/plugin.json",
-      "sha256": "855c263d0183273698dc19cab32174107aafc89218074f54e9338232b2e66ba8"
+      "sha256": "724d707b9b818691657f3762646312dcac7f6bae77161835d6a005a6909fae44"
     },
     {
       "path": "plugins/winmale-skillhub/.codex-plugin/plugin.json",
@@ -511,7 +511,7 @@
     },
     {
       "path": "plugins/winmale-skillhub/.cursor-plugin/plugin.json",
-      "sha256": "d28197c77791bce8a27b352c1e1fc66c52864fe50fac2f6a46e3e056a92efde1"
+      "sha256": "9be538d5232a9ebb15f04f5261856faaef9ea208205884668df5c658ab78b218"
     },
     {
       "path": "plugins/winmale-skillhub/skills/wm-skillhub/SKILL.md",
@@ -635,7 +635,7 @@
     },
     {
       "path": "plugins/winmale-stock-check/.codebuddy-plugin/plugin.json",
-      "sha256": "a54f28d47278815ab3fd43a58dc36cf27e0d35dcee99142350ccd5ddee56b847"
+      "sha256": "969b2a7b2525001600b017069e90d7949c097c40e3584ecc9b8b57227527b428"
     },
     {
       "path": "plugins/winmale-stock-check/.codex-plugin/plugin.json",
@@ -643,7 +643,7 @@
     },
     {
       "path": "plugins/winmale-stock-check/.cursor-plugin/plugin.json",
-      "sha256": "18bba4e068e9ef3ae1d9497fb44e6c0e5de5094ba211990c85f2c80ec61c039e"
+      "sha256": "a3773b876d31a97585a894ff9ab91b45946d9f86031ef3d49f80a39fcd7fcf8d"
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-cashflow-quality/SKILL.md",

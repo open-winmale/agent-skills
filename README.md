@@ -48,8 +48,8 @@
 ## 30 秒上手
 
 ```bash
-npx skills add open-winmale/agent-skills --skill wm-skillhub -g        # ① 先装管家
-npx skills add open-winmale/agent-skills --skill wm-company-card -g    # ② 再装场景技能
+npx skills add open-winmale/wmshare-skill --skill wm-skillhub -g        # ① 先装管家
+npx skills add open-winmale/wmshare-skill --skill wm-company-card -g    # ② 再装场景技能
 bash ~/.workbuddy/skills/wm-skillhub/scripts/wm-hub.sh doctor          # ③ 自检（路径按客户端换）
 ```
 
@@ -58,7 +58,7 @@ bash ~/.workbuddy/skills/wm-skillhub/scripts/wm-hub.sh doctor          # ③ 自
 
 | | |
 |---|---|
-| 公开仓库 | https://github.com/open-winmale/agent-skills |
+| 公开仓库 | https://github.com/open-winmale/wmshare-skill |
 | 开放平台 / 申请 Key | https://open.winmale.com |
 
 ## 快速安装（国内客户端优先）
@@ -83,22 +83,22 @@ bash ~/.workbuddy/skills/wm-skillhub/scripts/wm-hub.sh doctor          # ③ 自
 
 ```bash
 # 先装管家（推荐）
-npx skills add open-winmale/agent-skills --skill wm-skillhub -g
+npx skills add open-winmale/wmshare-skill --skill wm-skillhub -g
 
 # 指定客户端目录示例（WorkBuddy）
-npx skills add open-winmale/agent-skills --skill wm-skillhub -g -a workbuddy
+npx skills add open-winmale/wmshare-skill --skill wm-skillhub -g -a workbuddy
 
 # 个股核对示例
-npx skills add open-winmale/agent-skills --skill wm-company-card -g
+npx skills add open-winmale/wmshare-skill --skill wm-company-card -g
 
 # 统一发现（找代码/指标/技能）
-npx skills add open-winmale/agent-skills --skill wm-discover -g
+npx skills add open-winmale/wmshare-skill --skill wm-discover -g
 
 # 财报提取示例（本地双轨流水线：--pdf-url 无需 API Key；转换依赖 pip install docling pymupdf）
-npx skills add open-winmale/agent-skills --skill wm-report-extract -g
+npx skills add open-winmale/wmshare-skill --skill wm-report-extract -g
 
 # 本仓第一批全部技能
-npx skills add open-winmale/agent-skills --all -g
+npx skills add open-winmale/wmshare-skill --all -g
 ```
 
 亦可用开放平台 pack（不依赖 Git）：
@@ -113,27 +113,27 @@ unzip -o /tmp/wm-skillhub.zip -d ~/.workbuddy/skills
 
 ```text
 # WorkBuddy / CodeBuddy（国内优先）
-/plugin marketplace add open-winmale/agent-skills
+/plugin marketplace add open-winmale/wmshare-skill
 /plugin install winmale-skillhub@open-winmale
 /plugin install winmale-stock-check@open-winmale
 /plugin install winmale-my-desk@open-winmale
 /plugin install winmale-report-extract@open-winmale
 
 # Claude Code
-/plugin marketplace add open-winmale/agent-skills
+/plugin marketplace add open-winmale/wmshare-skill
 /plugin install winmale-skillhub@open-winmale
 
 # Codex
-codex plugin marketplace add open-winmale/agent-skills
+codex plugin marketplace add open-winmale/wmshare-skill
 ```
 
-Cursor Team：Dashboard → Plugins → Import `https://github.com/open-winmale/agent-skills`
+Cursor Team：Dashboard → Plugins → Import `https://github.com/open-winmale/wmshare-skill`
 
 ### 开放发现目录
 
 | 渠道 | 说明 |
 |------|------|
-| [skills.sh](https://skills.sh) | `npx skills add open-winmale/agent-skills`（安装遥测上榜） |
+| [skills.sh](https://skills.sh) | `npx skills add open-winmale/wmshare-skill`（安装遥测上榜） |
 | [SkillsMP](https://skillsmp.com) | 索引公开 GitHub `SKILL.md` |
 | [ClawHub](https://clawhub.ai) | OpenClaw 注册中心；`winmale-report-extract` 已发布 |
 
