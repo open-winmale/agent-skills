@@ -5,7 +5,7 @@
 ## 合同
 
 ```text
-return MAP{
+return {
   "v": 1,
   "notify": true|false,   // 必填键：false=记 run 不推；true=推送
   "title": "...",         // 可选
@@ -28,9 +28,9 @@ return MAP{
 
 ```xs
 # 条件满足才推
-SETXS(drop, ...)  # 自行计算
+drop := ...  # 自行计算
 if drop >= 0.05 {
-  return MAP{"v":1,"notify":true,"title":"跌幅≥5%","body":"..."}
+  return {"v":1,"notify":true,"title":"跌幅≥5%","body":"..."}
 }
-return MAP{"v":1,"notify":false,"title":"巡检正常"}
+return {"v":1,"notify":false,"title":"巡检正常"}
 ```

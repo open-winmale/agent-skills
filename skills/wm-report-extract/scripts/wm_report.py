@@ -2664,7 +2664,7 @@ def cmd_extract_query(argv: list[str]) -> None:
         "needs": args.needs,
         "items": items,
         "slices": slice_files,
-        "note": "status=found 的 quote 须为该页原文；Web/东财数字不得写入本文件",
+        "note": "status=found 的 quote 须为该页原文；Web/外部来源数字不得写入本文件",
     }
     out_path = Path(args.out).expanduser() if args.out else out_dir / "adhoc.json"
     write_json(out_path, payload)

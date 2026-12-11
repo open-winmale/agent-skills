@@ -1,7 +1,7 @@
 ---
 name: wm-notice-radar
 display_name: "WinMale 公告雷达"
-version: 1.3.3
+version: 1.3.4
 description: 查 A 股/港股公司公告与大事线索（减持、回购、业绩预告等），快速抓住披露要点，支持多票一次查询。数据源为交易所公开披露。Use when: 「这家公司最近有什么公告」「有没有减持/回购」「业绩预告出了吗」。
 ---
 
@@ -36,7 +36,7 @@ description: 查 A 股/港股公司公告与大事线索（减持、回购、业
 
 - 域库：`sys/notice.*`（本技能最熟练；无独立 host selector）
 - 速查：[references/lib.md](references/lib.md)
-- 技能 mode：`list` / `category` / `signal` / `digest`；更细查询用 notice.query_* / store.find
+- 技能 mode：`list` / `category` / `signal` / `digest`；更细查询用 notice.query_*
 
 ### digest vs list（易空）
 

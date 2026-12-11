@@ -1,7 +1,7 @@
 ---
 name: wm-reminder
 display_name: "WinMale 提醒"
-version: 0.3.1
+version: 0.3.2
 description: 创建与管理投研提醒：价格/涨跌幅提醒、公告与订阅提醒等，到点推送。需要赢麻了开放平台凭证（登录态能力）。Use when: 「跌破某价提醒我」「出公告提醒」「管理我的提醒」。
 ---
 
@@ -75,7 +75,7 @@ description: 创建与管理投研提醒：价格/涨跌幅提醒、公告与订
 
 ## 公告提醒
 
-对**已经在自选里的股票**打开或关闭一条公告订阅。字段与产品默认一致：名称「公告」，catalog `notice-daily`，脚本 `web_echo/notice_daily/watch.xs`，`scope=watchlist`，重要类型，`push_time=notice_live`。已有水位 `seen` 和已绑推送渠道保留。
+对**已经在自选里的股票**打开或关闭一条公告订阅。字段与产品默认一致：名称「公告」，catalog `notice-daily`，脚本为平台预置公告探针，`scope=watchlist`，重要类型，`push_time=notice_live`。已有水位 `seen` 和已绑推送渠道保留。
 
 ```json
 { "args": { "action": "notice_enable" } }
@@ -123,7 +123,7 @@ bash .cursor/skills/wm-skillhub/scripts/wm.sh run wm-reminder \
 ```
 
 ```json
-{"args": {"action": "create", "create": {"name": "PCB 跌 5%", "type": "xs", "script_content": "return MAP{\"v\":1,\"notify\":true,\"title\":\"跌幅触发\",\"body\":\"…\"}"}}}
+{"args": {"action": "create", "create": {"name": "PCB 跌 5%", "type": "xs", "script_content": "return {\"v\":1,\"notify\":true,\"title\":\"跌幅触发\",\"body\":\"…\"}"}}}
 ```
 
 ## 禁止

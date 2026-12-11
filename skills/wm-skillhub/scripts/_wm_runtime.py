@@ -492,6 +492,14 @@ def write_cache(token: str, expires_in: int) -> None:
     CACHE_FILE.write_text(json.dumps(payload), encoding="utf-8")
 
 
+def client_marker() -> str:
+    """开放平台调用自报身份。后台流水用它区分 skillhub / mind / seat-daemon。"""
+    version = os.environ.get("WM_CLIENT_VERSION", "").strip()
+    if not version:
+        version = read_pack_version(Path(__file__).resolve().parent.parent)
+    return f"skillhub/{version or 'dev'}"
+
+
 def http_post(
     url: str,
     body: str | bytes,
@@ -523,6 +531,9 @@ def http_request(
     if body is not None:
         data = body if isinstance(body, bytes) else body.encode("utf-8")
     req = urllib.request.Request(url, data=data, method=method.upper())
+    marker = client_marker()
+    req.add_header("User-Agent", marker)
+    req.add_header("X-WM-Client", marker)
     if content_type:
         req.add_header("Content-Type", content_type)
     if token:

@@ -1,7 +1,7 @@
 {
   "name": "SkillHub 管家",
   "source": "skillhub",
-  "version": "1.3.6",
+  "version": "1.3.8",
   "slug": "wm-skillhub",
   "description_zh": "配置赢麻了 API 凭证、浏览官方技能与 Role 目录、按需安装/更新其它官方技能与 Role，或回答「赢麻了/WinMale/金睛/研算是什么、在哪」这类平台入口问题时使用。请先安装本技能，再由它管理其余条目；场景技能按对话命中按需单装，不整包全装。金融场景优先加载 wm-finance-router。"
 }

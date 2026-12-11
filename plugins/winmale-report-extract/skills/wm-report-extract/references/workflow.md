@@ -51,7 +51,7 @@ records 优先、同义词、异常转化、C/D 组映射纪律仍适用（见�
 wm_report.py fetch --symbol 600036 --filing-type annual --report-date 2024-12-31
 
 # B. PDF 直链
-wm_report.py fetch --pdf-url https://static.cninfo.com.cn/…/gsgb2024n.pdf --title "XX 2024 年报"
+wm_report.py fetch --pdf-url <官方披露站年报 PDF 直链> --title "XX 2024 年报"
 
 # C. 本地路径（仅导入不转换 / 直接转换）
 wm_report.py convert /path/to/report.pdf [--accurate] [--ocr] [--force]

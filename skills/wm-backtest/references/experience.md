@@ -108,7 +108,7 @@ backtest.events(rid, {"after_seq": 0, "limit": 50, "type": "log", "step": "risk"
 | `level` | log：`info`\|`warn`\|`error`\|`debug` |
 | `code` | log：稳定码如 `RISK_REJECT`（大小写不敏感，入库为大写） |
 
-带 `step`/`level`/`code` 且未写 `type` 时，host **强制 `type=log`**（服务端 Mongo 过滤 `payload.*`）。REST：`GET .../runs/{id}/event-log?step=&level=&code=&after=&limit=`。归因主路径仍可优先 **ledger + trace_summary/factors**。
+带 `step`/`level`/`code` 且未写 `type` 时，host **强制 `type=log`**（服务端按 `payload.*` 过滤）。REST：`GET .../runs/{id}/event-log?step=&level=&code=&after=&limit=`。归因主路径仍可优先 **ledger + trace_summary/factors**。
 
 ### 2.3 数据源怎么分工（专业复盘）
 

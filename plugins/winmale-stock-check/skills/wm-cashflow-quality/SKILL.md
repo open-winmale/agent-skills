@@ -1,11 +1,15 @@
 ---
 name: wm-cashflow-quality
-display_name: "现金流质量"
-version: 1.0.8
-description: 评估经营现金流与利润是否匹配、净现比、现金流类型诊断。用户问「现金流如何/赚的是现金还是纸面利润/利润含金量/营运资金占用」时使用。
+display_name: "WinMale 现金流质量"
+version: 1.1.0
+aliases:
+  - wm-cashflow
+description: 现金流质量评估：经营现金流与利润是否匹配、净现比与现金流类型诊断，看利润含金量。数据来自赢麻了开放平台。Use when: 「现金流如何」「赚的是现金还是纸面利润」「利润含金量」「净现比」。
 ---
 
 # 现金流质量
+
+> 兼容短名：`wm-cashflow`。
 
 ## 何时使用
 
@@ -37,6 +41,14 @@ bash .cursor/skills/wm-skillhub/scripts/wm.sh run wm-cashflow-quality \
 ```json
 {"symbol": "600519", "args": {}}
 ```
+
+批量一次查多只（**两只以上必须用 `symbols`，不要逐只调用**）：
+
+```json
+{"symbols": ["600519", "000858"], "args": {}}
+```
+
+批量返回 `{mode:"batch", count, limit, truncated, items:[...]}`；`items` 里每只一套上面的单票字段。
 
 ## 返回要点
 

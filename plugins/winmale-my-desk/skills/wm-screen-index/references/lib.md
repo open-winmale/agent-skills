@@ -24,7 +24,7 @@
 | `screener.query` / `preview_count` | 筛池 / 约数 |
 | `screener.run` / `screener.fetch` | 已存策略 |
 
-辅助：`xs/skillhub/lib` deeplink / `conditions_to_where`。
+辅助：平台库 deeplink / `conditions_to_where`。
 
 未封装：策略 update/delete/fork、`nl_to_conditions`、自定义 CONFT。超出 → SKILL「超出」。  
 eval 直调例子与 CAS → [recipes.md](recipes.md) / [pitfalls.md](pitfalls.md)。

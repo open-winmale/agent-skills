@@ -22,8 +22,8 @@ return ...   # 各阶段返回形状见 stages.md
 | 阶段 | 返回 |
 |------|------|
 | selector filter | `bool` |
-| selector_rank | `ARR{symbol...}` |
-| trading | `ARR{ ARR{sym, side, wt, price, reason}, ... }` |
+| selector_rank | `[symbol...]` |
+| trading | `[ [sym, side, wt, price, reason], ... ]` |
 | risk | 过滤后的同形 proposals（或 nil） |
 
 ## 高频语法
@@ -32,7 +32,7 @@ return ...   # 各阶段返回形状见 stages.md
 |------|------|
 | `name := expr` / `name = expr` | 赋值；优先 `:=` |
 | `func(a, b) { ... }` | 函数；阶段正文顶层通常直接算 |
-| `ARR{1, 2}` / `MAP{"k": v}` | 字面量 |
+| `[1, 2]` / `{"k": v}` | 字面量 |
 | `for i := 0; i < LEN(xs); i++ { }` | 循环 |
 | `if cond { } else { }` | 分支 |
 | `STRING(x)` / `FLOAT(x)` / `DEFAULT(x, 0)` | 转换与空值 |

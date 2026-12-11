@@ -35,19 +35,19 @@ Skill 包内可跑示例：`examples/xs/stage_harness/`（本目录）。
 ```xs
 xs.require("xs/simulation/test/harness.xs")
 
-simulation.test_fixture(MAP{
+simulation.test_fixture({
   "date": "2024-06-03",
   "cash": 200000,
   "nav": 1000000,
-  "candidates": ARR{"000858"},
-  "bars": MAP{
-    "600519": MAP{"close": 1800, "volume": 1e6},
-    "000858": MAP{"close": 150, "volume": 1e6},
+  "candidates": ["000858"],
+  "bars": {
+    "600519": {"close": 1800, "volume": 1e6},
+    "000858": {"close": 150, "volume": 1e6},
   },
-  "positions": MAP{
-    "600519": MAP{"quantity": 100, "avg_cost": 1500, "last_price": 1800},
+  "positions": {
+    "600519": {"quantity": 100, "avg_cost": 1500, "last_price": 1800},
   },
-  "params": MAP{"take_profit_pct": 0.10},
+  "params": {"take_profit_pct": 0.10},
 })
 
 # 持仓不在 candidates，仍应能取现价/成本
@@ -55,7 +55,7 @@ CHECK(simulation.bar_ok("600519", 0), "held bar")
 CHECK(simulation.position_cost("600519") == 1500, "avg_cost")
 pnl := bt.bar["600519"].close / simulation.position_cost("600519") - 1
 CHECK(pnl > 0.1, "take-profit condition")
-return MAP{"ok": true, "pnl": pnl}
+return {"ok": true, "pnl": pnl}
 ```
 
 内置一键：`simulation.test_fixture_held_out_of_pool()`。  
@@ -94,8 +94,8 @@ return MAP{"ok": true, "pnl": pnl}
 | `candidates` / `universe` | ARR | 可选 |
 | `params` | MAP | tuning |
 | `proposals` | ARR | risk |
-| `bars` | `MAP{sym: close}` 或 `MAP{sym: MAP{close,volume}}` | 行情 |
-| `positions` | `MAP{sym: qty}` 或 `MAP{sym: MAP{quantity,avg_cost,last_price}}` | 持仓 |
+| `bars` | `{sym: close}` 或 `{sym: {close,volume}}` | 行情 |
+| `positions` | `{sym: qty}` 或 `{sym: {quantity,avg_cost,last_price}}` | 持仓 |
 | `config` | MAP | 可选写入 `bt.config` |
 
 返回摘要 MAP：`date/cash/nav/candidates_n/positions_n/bars_n`。

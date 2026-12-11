@@ -1,7 +1,7 @@
 ---
 name: wm-screen-index
 display_name: "WinMale 条件选股"
-version: 2.0.10
+version: 2.0.11
 description: 条件选股引擎：用字段/指标条件（含 $PCT_* 估值历史分位等 200+ 字段）在全市场筛选股票，支持多条件组合与结果落库。数据来自赢麻了开放平台。Use when: 「PE<20 且 ROE>15 的股票」「选出低估值高股息池」「按条件筛一批股票」。
 ---
 
@@ -176,7 +176,7 @@ bash .cursor/skills/wm-skillhub/scripts/wm.sh run wm-screen-index '<args_json>' 
 ## 5. 硬约束
 
 1. 成功后必须贴返回的 `deeplinks`（禁止中文 where、禁止自造未编码 `&&` 深链）  
-2. 禁止同花顺 / 东财 / westock 等第三方选股补洞  
+2. 禁止第三方选股/指标工具补洞  
 3. **股息率** ≠ **分红率**（`$BONUS_RATE_*` vs `$BONUS_TTM_RATE_*`）  
 4. **每股现金流** `$PS_NCFO_*` ≠ 总量 `$NCFO_*`  
 5. 比率用小数或带 `%`；禁止自行猜「÷100」空转；金额用 `1e8` / `1Y` 等字面量  

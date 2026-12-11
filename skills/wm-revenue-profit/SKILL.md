@@ -1,7 +1,7 @@
 ---
 name: wm-revenue-profit
 display_name: "WinMale 收入与利润"
-version: 1.1.0
+version: 1.1.1
 description: 收入与利润结构快照：营收/毛利/净利构成与趋势核对，支持多票批量对比。数据来自赢麻了开放平台。Use when: 「收入构成是什么」「利润靠什么」「对比几家公司的盈利结构」。
 ---
 

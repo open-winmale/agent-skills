@@ -1,7 +1,7 @@
 {
   "name": "公司卡片",
   "source": "skillhub",
-  "version": "1.5.0",
+  "version": "1.6.2",
   "slug": "wm-company-card",
-  "description_zh": "公司一页纸摸底/初印象/行情+基本面全景/快看（默认全模块 insight_pack；支持多票 symbols 批量）。估值缺数时 pe_ttm 返回 null 并带 valuation_status。深度研读走 Role，选股走 wm-screen-index。"
+  "description_zh": "公司一页纸摸底/初印象/行情+基本面全景/快看（默认全模块 insight_pack；支持多票 symbols 批量）。含总股本 total_shares（股）/ total_shares_yi（亿股）。美股按 ADS 区分：total_shares_basis=ads 时 total_shares 为 ADS 数，ads_ratio 为 1 ADS 对应普通股数，ordinary_shares 为折算后的普通股。估值缺数时 pe_ttm 返回 null 并带 valuation_status。深度研读走 Role，选股走 wm-screen-index。"
 }

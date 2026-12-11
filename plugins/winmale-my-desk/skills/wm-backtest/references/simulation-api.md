@@ -19,10 +19,10 @@ Probe 时 `bt.live=true`：`simulation.pb` / `pe_ttm` / `mv` / `chg` / `rsi` / `
 | `bt.selector_refreshed` | bool | 今日是否刚跑 selector |
 | `bt.candidates` | `string[]` | 选股池（sticky；非刷新日保持上次） |
 | `bt.universe` | `string[]` | list 模式扫描宇宙 |
-| `bt.bar` | `MAP{sym → bar}` | 当日 K 线视图（见下） |
+| `bt.bar` | `{sym → bar}` | 当日 K 线视图（见下） |
 | `bt.benchmark` | MAP | 基准 close/nav |
 | `bt.corporate` | MAP | 当日公司行为 |
-| `bt.proposals` | ARR | trading 输出（risk 读）；元素为 `ARR{sym, side, weight, price, reason}` |
+| `bt.proposals` | ARR | trading 输出（risk 读）；元素为 `[sym, side, weight, price, reason]` |
 | `bt.params` | MAP | `simulation.tuning` 读这里 |
 | `bt.config` | MAP | run 级只读元数据 |
 | `bt.group_tags` / `group_limits` | MAP | 组合打标/上限 |
@@ -55,7 +55,7 @@ Probe 时 `bt.live=true`：`simulation.pb` / `pe_ttm` / `mv` / `chg` / `rsi` / `
 | `book.cash` | float | 可用现金 |
 | `book.nav` | float | 净值 |
 | `book.as_of` | string | 账本日 |
-| `book.positions` | `MAP{sym → position}` | 持仓表 |
+| `book.positions` | `{sym → position}` | 持仓表 |
 
 **禁止**改写 `book`。
 

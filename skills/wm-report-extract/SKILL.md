@@ -1,7 +1,7 @@
 ---
 name: wm-report-extract
 display_name: "财报提取 Financial Report Extractor"
-version: 0.8.1
+version: 0.8.2
 description: 财报 PDF（年报/半年报/季报，A 股 + 港股 IFRS）核心信息提取：默认全量核心包，点名则按需 resolve。程序只做可机器回验的确定性工作（双轨转换、可提取性 meta、全表 records、勾稽/数值存在性/quote 回验）；found 仅当 quote 回验成功。语义判断由 AI 以顶级投资专家身份把关。每个数值带页码与原文 quote；无 quality.json 不得给下游。Standalone——`fetch --pdf-url` 无需 API key 即可全链路运行；可选接入 WinMale 平台启用 symbol 模式。Use when the user asks to extract or locate data in a financial report PDF (annual/semi-annual/quarterly), e.g. 货币资金、前十大股东、分红方案、全量核心数据、第 N 页内容。
 ---
 
@@ -52,14 +52,17 @@ E0–E4 是全量路径的实现细节（见下表）。按需之后若改口深
 
 **默认全量**：「把年报核心数据全量提取出来」「深入解读需要的数据都拿出来」。
 
-**按需**：「从年报提取前十大股东和分红方案」「合同负债是多少（要页码+quote）」。
+**按需**：「从年报提取前十大股东和分红方案」「合同负债是多少（要页码+quote）」。人点名要原文，并且 `wm-statements` 的 `view=notes` 这一期这个科目 `found=false`，才提取这份 PDF。
 
 ## 不要用本技能
 
 | 用户说法 | 改用 |
 |----------|------|
-| 财报列表 / 最新年报 PDF 在哪 | 让用户提供 PDF 或公开直链（A 股可用巨潮资讯网 cninfo.com.cn） |
+| 财报列表 / 最新年报 PDF 在哪 | 让用户提供 PDF 或公开直链（A 股年报可在官方披露站获取） |
+| 只读已挂接经营评述 / 文档库进度 | `wm-pdf-doc` `read_markdown` / `status`（本技能负责结构化提取；成功后挂接 pdf_doc） |
 | 三表数字、关键指标（平台口径） | 用本技能全量提取；WinMale 平台用户另可用 wm-statements / wm-data |
+| 某一期某个科目的附注，库里已有 | `wm-statements` 的 `view=notes`。有这段就用这段 |
+| 附注库没有，人也没要原文 | 说明这份还没进附注库。不转 PDF |
 | 十大流通股东快照（不要年报原文） | `wm-shareholder-structure` |
 | 本地没有 PDF 且无法下载 | 让用户提供文件或公开直链 |
 
@@ -260,7 +263,7 @@ python3 …/wm_report.py resolve <cache_id> --need "合同负债" --need "存货
 
 L2 传统备选（legacy）：`extract-query` 仍可用，但它把 `value` 留空给 Agent（禁止写入 PDF 之外数字），用于需要更复杂“切片级”语义时。
 
-第三方（东财/现货网站）数字 **不得** 写入 adhoc.json——PDF 没有就是 `not_in_pdf`；研究包用 L3 Web 另记。
+第三方（外部网站）数字 **不得** 写入 adhoc.json——PDF 没有就是 `not_in_pdf`；研究包用 L3 Web 另记。
 
 ## 输出形态
 
@@ -277,7 +280,7 @@ L2 传统备选（legacy）：`extract-query` 仍可用，但它把 `value` 留�
 - 全量提取时跳过 D_mda / C_segments，或把变动原因表只抽成金额。
 - 把具体公司品牌名、口号写进 plan 或覆盖清单。
 - 编造数值/页码；quote 必须逐字（NFKC 归一化后）来自该页；有值未回验不得标 `found`。
-- 用第三方数据源（东财/同花顺等）补 PDF 里没有的数——not_found 就是 not_found；不得写入 adhoc.json。
+- 用第三方数据源（外部网站）补 PDF 里没有的数——not_found 就是 not_found；不得写入 adhoc.json。
 - macOS 上用 `--device mps`（Metal 内核崩溃）；默认 cpu。
 - 港股报告：0.6.0 起三大报表签名/章节锚/行业词已简繁适配；仍定不出的表（港式非报表版式）**不要跳过 convert / locate / resolve**，改走 L2 个性化抽取。美股/英文报告：锚点库未适配，同样走 L2。
 

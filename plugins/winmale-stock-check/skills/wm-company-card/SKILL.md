@@ -1,7 +1,7 @@
 ---
 name: wm-company-card
 display_name: "WinMale 公司一页纸"
-version: 1.5.0
+version: 1.6.2
 description: 公司一页纸画像：行情、估值（含历史分位口径见 wm-data 指标）、成长、质量、股东结构，可按模块裁剪，也支持批量多票对比。数据来自赢麻了开放平台（公开数据整理，页面和 API 同一套数）。Use when: 「帮我摸底/概览某家公司」「对比这几只股票」「只要行情和估值模块」。
 ---
 
@@ -24,7 +24,7 @@ description: 公司一页纸画像：行情、估值（含历史分位口径见 
 
 ## 何时不要用 (When NOT to use)
 
-- **全市场条件选股 / 筛选** → 使用 `wm-screen-index` 或 `westock-tool`（不要用本卡拉多票手工过滤）
+- **全市场条件选股 / 筛选** → 使用 `wm-screen-index`（不要用本卡拉多票手工过滤）
 - **深挖主营结构与基础事实** → `wm-operating-segments` / `wm-statements`
 - **行业全成分 / 同行比价** → `wm-industry-members`
 - **平台分析脚本树** → `wm-script（action=find）`
@@ -41,7 +41,23 @@ description: 公司一页纸画像：行情、估值（含历史分位口径见 
 |------|-------------------|------|
 | `industry_l1` / `l2` / `l3` | `data.card.industry_l3` | 申万行业键，如 `industry.S340501` |
 | `industry` | `data.card.industry` | 兼容字段（可能同 l3） |
+| `total_shares` / `total_shares_yi` | `data.card.total_shares` | 总股本（股 / 亿股）；回购占比、注销比例直接用 |
+| `total_shares_basis` | `data.card.total_shares_basis` | `ordinary` 普通股 / `ads` 美股 ADS / 空=无源 |
+| `ads_ratio` | `data.card.ads_ratio` | 1 ADS = N 股普通股；仅 ADS 标的有值 |
+| `ordinary_shares` / `ordinary_shares_yi` | `data.card.ordinary_shares` | 折算后的普通股数（ADS 标的 = total_shares × ads_ratio） |
 | `pe_ttm` 等 | `data.card.pe_ttm` | 估值/行情 |
+
+**单位口径（必须照此写）：**
+- `total_shares`：**股**；`total_shares_yi`：**亿股**。港股 `total_shares` 与 `mv/close` 一致。
+- **ADR/ADS**：`total_shares_basis=ads` 时，`total_shares` 是 **ADS 数**，是 `mv` 与每 ADS 指标（EPS/PE 等）的分母；`ads_ratio` 是 1 ADS 对应的普通股数，`ordinary_shares = total_shares × ads_ratio`。例：BABA `ads_ratio=8`，`total_shares≈24.88 亿 ADS`，`ordinary_shares≈199.02 亿普通股`。**不要把 `ordinary_shares` 直接当每 ADS 指标的分母**，也不要把 `total_shares` 当普通股数。
+- `AAPL` 这类没有 ADS 的美股：`total_shares_basis=ordinary`，`ads_ratio=null`，`ordinary_shares=total_shares`。
+- `mv_free`：港股/美股可能为 `0` 或 `null`（无自由流通口径）；不要拿它反推流通股本。
+- `percent`：当日涨跌幅的**小数比率**，`-0.020145` = **-2.01%**，不是 -0.02%。
+- `chg_5d` / `chg_20d` / `chg_90d`：区间涨跌幅的小数比率，`0.0652` = 6.52%。
+- `pct_pe_3y` / `pct_pb_3y`：0–1 分位，`0.663` = 66.3%。
+- `amount` / `mv`：元（港股为港元）；不要自行改成亿元而不写换算。
+
+**股本历史**：公司卡只给当前 `total_shares`。需要逐次股本变动（期权行权、回购注销、送转）用 `wm-shareholder-structure` `include=capital` + `capital_history=N`（1..1000）；`capital.series[]` 每项含 `end_date` / `total_shares_yi` / `float_shares_yi` / `change_reason`。
 
 **比同行 / 拉竞争名单时**：取 `data.card.industry_l3`（或最细一层）→ 传给 `wm-industry-members.industry_code`。
 
@@ -102,7 +118,7 @@ bash .cursor/skills/wm-skillhub/scripts/wm.sh run wm-company-card \
 
 `quote_date` 在有行情/估值时**始终**返回（不要求 `include` 含 kline）。`kline_date` 与 `quote_date` 同值（兼容旧字段）。
 
-`include` 含 `shareholder` 时另有域内日期（与 `report_sas` 不同期）：`free_holder_date`、`executive_hold_date`、`inst_report_date`、`northbound_asof_date` 等；`control_asof`=`MAX_DATE`（东财数据截至），`tags_synced_at`=equity-tags 平台同步时刻。停牌时可选 `suspend_start_date`。
+`include` 含 `shareholder` 时另有域内日期（与 `report_sas` 不同期）：`free_holder_date`、`executive_hold_date`、`inst_report_date`、`northbound_asof_date` 等；`control_asof`=`MAX_DATE`（数据截至），`tags_synced_at`=equity-tags 平台同步时刻。停牌时可选 `suspend_start_date`。
 
 ## 估值缺数
 

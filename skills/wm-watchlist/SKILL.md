@@ -1,7 +1,7 @@
 ---
 name: wm-watchlist
 display_name: "WinMale 我的关注"
-version: 0.4.0
+version: 0.4.1
 description: 管理个人自选股分组与关注列表（增删、分组、备注），并可结合公告订阅与提醒能力跟踪。需要赢麻了开放平台凭证（登录态能力）。Use when: 「把某只股票加到自选」「看我的关注列表」「整理分组」。
 ---
 
@@ -25,7 +25,7 @@ description: 管理个人自选股分组与关注列表（增删、分组、备�
 
 ## 库主人
 
-- Host：`watchlist.*`；归一化 / deeplink：`xs/skillhub/lib`
+- Host：`watchlist.*`；归一化 / deeplink 走平台库（`skhub.*`）
 - 速查：[references/lib.md](references/lib.md)
 - 用关注做回测 → `wm-backtest` `from_watchlist`（按 `backtest_market` 切片）
 

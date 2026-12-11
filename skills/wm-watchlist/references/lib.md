@@ -1,6 +1,6 @@
 # 关注列表库速查（本技能主人）
 
-宿主选择器：`watchlist.*`。归一化 / deeplink：`xs/skillhub/lib`（`skhub.norm_symbol*`、`skhub.deeplink("watchlist")`）。
+宿主选择器：`watchlist.*`。归一化 / deeplink 走平台库（`skhub.norm_symbol*`、`skhub.deeplink("watchlist")`）。
 
 ## 技能已封装
 

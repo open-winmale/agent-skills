@@ -34,15 +34,15 @@ Scopes：读 `analysis:backtest:read`；跑 `analysis:backtest:run`；`from_watc
 ## 1. catalog / units / lint
 
 ```xs
-SETXS(catalog, backtest.catalog())
-SETXS(units, backtest.units())
+catalog := backtest.catalog()
+units := backtest.units()
 # units: ARR；元素含 id / unit_id
-SETXS(uid, STRING(DEFAULT(units[0]["id"], units[0]["unit_id"])))
-SETXS(unit, backtest.unit(uid))
-SETXS(lib, backtest.lib_read("xs/simulation/lib/init.xs"))
-# lib: MAP{content, …}
-SETXS(lint, backtest.lint("return MAP{\"ok\": true}", MAP{"file_name": "selector_filter.xs", "level": "L1"}))
-return MAP{"units_n": COUNT(units), "unit_id": uid, "lint": lint}
+uid := STRING(DEFAULT(units[0]["id"], units[0]["unit_id"]))
+unit := backtest.unit(uid)
+lib := backtest.lib_read("xs/simulation/lib/init.xs")
+# lib: {content, …}
+lint := backtest.lint("return {\"ok\": true}", {"file_name": "selector_filter.xs", "level": "L1"})
+return {"units_n": COUNT(units), "unit_id": uid, "lint": lint}
 ```
 
 ## 2. 跑批列表 + 结果面
@@ -63,14 +63,14 @@ return MAP{"units_n": COUNT(units), "unit_id": uid, "lint": lint}
 深读也可 eval 直调 host（非 free 白名单时会计量/走普通 eval）：
 
 ```xs
-SETXS(runs, backtest.runs(MAP{"limit": 5, "cursor": ""}))
-SETXS(items, runs["items"])
+runs := backtest.runs({"limit": 5, "cursor": ""})
+items := runs["items"]
 if COUNT(items) == 0 {
-  return MAP{"n": 0}
+  return {"n": 0}
 }
-SETXS(rid, STRING(DEFAULT(items[0]["run_id"], items[0]["id"])))
-SETXS(opts, MAP{"limit": 50, "cursor": ""})
-return MAP{
+rid := STRING(DEFAULT(items[0]["run_id"], items[0]["id"]))
+opts := {"limit": 50, "cursor": ""}
+return {
   "run_id": rid,
   "get": backtest.run_get(rid),
   "progress": backtest.run_progress(rid),
@@ -87,8 +87,8 @@ return MAP{
 有 `analysis:backtest:event:read` 时：
 
 ```xs
-backtest.events(rid, MAP{"after_seq":0,"limit":50,"type":"log","step":"risk","level":"warn"})
-backtest.await_terminal(rid, MAP{"timeout_sec":300,"poll_sec":1})
+backtest.events(rid, {"after_seq":0,"limit":50,"type":"log","step":"risk","level":"warn"})
+backtest.await_terminal(rid, {"timeout_sec":300,"poll_sec":1})
 ```
 
 `step` / `level` / `code` 为服务端过滤（见 [experience.md](experience.md) §2.2）。
@@ -111,16 +111,16 @@ backtest.await_terminal(rid, MAP{"timeout_sec":300,"poll_sec":1})
 Host 会把 `symbols`→`universe`、`cn`→`MARKET_CN`，并剥离 `reason`；仍请 Agent 直接写对。
 
 ```xs
-SETXS(uid, "your_unit_id")
-SETXS(started, backtest.run(uid, MAP{
+uid := "your_unit_id"
+started := backtest.run(uid, {
   "market": "MARKET_CN",
-  "universe": ARR{"600519", "000001"},
+  "universe": ["600519", "000001"],
   "start": "2023-01-01",
   "end": "2024-12-31",
-}))
-# started: MAP{run_id, …}
-SETXS(new_run, STRING(DEFAULT(started["run_id"], started["id"])))
-return MAP{"run_id": new_run, "progress": backtest.run_progress(new_run)}
+})
+# started: {run_id, …}
+new_run := STRING(DEFAULT(started["run_id"], started["id"]))
+return {"run_id": new_run, "progress": backtest.run_progress(new_run)}
 ```
 
 产品侧 `from_universe` / `from_strategy` / `from_watchlist` 须用户确认，预览读 `effective_config`。  
@@ -131,14 +131,14 @@ pause/delete → L2 / 审批，默认只挂载探测。
 
 ```xs
 # project_get 对未绑定 unit 会硬失败；默认先 path
-SETXS(ppath, backtest.project_path(uid))
+ppath := backtest.project_path(uid)
 return ppath
 ```
 
 ## 5. lint + 自定义单元（代 publish）
 
 ```xs
-SETXS(lint, backtest.lint("return !$IS_ST", {"file_name": "selector_filter.xs", "level": "L2", "market": "cn"}))
+lint := backtest.lint("return !$IS_ST", {"file_name": "selector_filter.xs", "level": "L2", "market": "cn"})
 # 产品侧：action=lint|preview_custom|run_custom
 # run_custom：project_create(unit, from)；若 UNIT_EXISTS 且 overwrite（默认 true）→ 跳过 create，写各 stage → validate → publish → run
 # 默认 from=equal_weight_buy_hold；unit_id 省略则 agent_<request_id>
@@ -160,4 +160,4 @@ Override 示例见 §3；`universe_ref` 为空，显式 `universe` 直接生效�
 
 - 无 `run_id` 时不要伪造 deeplink；路径白名单 `/backtest/runs/{runId}`。  
 - fork/create template 若无 `analysis:backtest:delete` 清理能力，勿留孤儿探针。  
-- XS 容器字面量优先 `{}` / `[]`；`MAP{}` / `ARR{}` 仍兼容。不要写 Go 带类型字面量。
+- XS 容器字面量优先 `{}` / `[]`；`{}` / `[]` 仍兼容。不要写 Go 带类型字面量。

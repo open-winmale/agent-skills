@@ -9,7 +9,7 @@
 3. `_backtest_deep.xs` `page_view=audit` + `page_limit` — equity / **ledger** / holdings 首页；翻页用 `page_view=field`（L1）  
 4. `_backtest_trace.xs` `page_view=factors` — 因子页（L1）  
 
-可选 L2：`backtest.events(run_id, MAP{"after_seq":0,"limit":50,"type":"log","step":"risk","level":"warn"})`（event scope；step/level/code 服务端过滤）。  
+可选 L2：`backtest.events(run_id, {"after_seq":0,"limit":50,"type":"log","step":"risk","level":"warn"})`（event scope；step/level/code 服务端过滤）。  
 分页约定见 [experience.md](experience.md) §2.2。
 
 deeplink：`/backtest/runs/{runId}`（真实 run_id）。

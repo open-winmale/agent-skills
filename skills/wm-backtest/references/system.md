@@ -18,7 +18,7 @@
 | 来源 | 路径 | 可编辑 |
 |------|------|--------|
 | 官方 | `scripts/xs/backtest/<unit_id>/`（如 `equal_weight_buy_hold`） | 否（只读种子） |
-| 用户 | workspace `projects/backtest/<unit_id>/` + Mongo 指针 | `project_write` → `project_publish` |
+| 用户 | workspace `projects/backtest/<unit_id>/` + 服务端指针 | `project_write` → `project_publish` |
 
 绑定 workspace 后**不要**用 legacy `template_update` / `template_sync_config` 旁路改脚本。
 

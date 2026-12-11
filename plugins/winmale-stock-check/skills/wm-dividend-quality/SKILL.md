@@ -1,7 +1,7 @@
 ---
 name: wm-dividend-quality
 display_name: "WinMale 分红质量"
-version: 1.1.2
+version: 1.1.3
 description: 分红质量快照：派息率、股利支付稳定性、自由现金流覆盖度等事实核对，支持多票批量。数据来自赢麻了开放平台。Use when: 「分红可持续吗」「派息率高吗」「FCF 覆盖度如何」。
 ---
 

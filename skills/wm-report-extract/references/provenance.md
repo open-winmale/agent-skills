@@ -136,7 +136,7 @@
 3. 仍失败 → 确认该科目是否适用该公司（银行无「存货」不是缺失，是结构差异，`not_found` + `reason: "不适用/未披露"`）。
 4. 输出 `gaps: [{field, searched_pages: [..], anchors_tried: [..], reason}]`。
 
-**禁止**：编造数值/页码；用第三方数据源（东财/同花顺/wind）补数；把 derived 伪装成 found。
+**禁止**：编造数值/页码；用第三方数据源（外部网站）补数；把 derived 伪装成 found。
 
 ## 正文渲染（给人）
 

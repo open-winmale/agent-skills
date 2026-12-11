@@ -1,7 +1,7 @@
 ---
 name: wm-backtest
 display_name: "WinMale 回测"
-version: 0.3.30
+version: 0.3.31
 description: 历史回测：用自选股或策略条件在历史区间跑 day-loop 收益/回撤验证（历史模拟，非盘中实时）。数据来自赢麻了开放平台。Use when: 「回测这个策略过去三年表现」「用我的自选跑一趟历史」。
 ---
 

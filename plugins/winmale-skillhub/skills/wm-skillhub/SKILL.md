@@ -1,7 +1,7 @@
 ---
 name: wm-skillhub
 display_name: "WinMale SkillHub 管家"
-version: 1.3.6
+version: 1.3.8
 description: WinMale（赢麻了）SkillHub 管家：配置赢麻了开放平台 API 凭证、浏览官方投研技能与 Role 目录、按需安装/升级，并回答「赢麻了/WinMale/金睛/研算是什么、在哪」这类平台入口问题。运行于赢麻了开放平台（open.winmale.com 免费注册）。Use when: 安装/更新 WinMale 技能、配置 API 凭证、浏览官方技能目录，或用户询问赢麻了平台是什么/怎么用。
 ---
 
@@ -164,7 +164,7 @@ Agent **不要**手搓 oauth / `curl …/skills/…/run`。**统一一门面**�
 WM="bash .cursor/skills/wm-skillhub/scripts/wm.sh"   # 或 skills/wm-skillhub/scripts/wm.sh
 $WM discover '{"q":"贵州茅台","domains":["symbol"],"limit":5}' --result
 $WM run wm-company-card '{}' --symbol 600519 --result
-$WM xs-eval -c 'return MAP{"roe": $ROE_TTM_LAST}' 600519 --result
+$WM xs-eval -c 'return {"roe": $ROE_TTM_LAST}' 600519 --result
 $WM xs-eval @xs:scripts/demo.xs 600519 --result
 $WM workspace init
 $WM workspace push scripts
@@ -203,7 +203,7 @@ $WM hub list|rename|cleanup|doctor
 2. 业务参数进 **`args` 嵌套**。`--symbol` 给公司级 skill；市场级（宏观 / 分析目录等）用 **`--market cn|hk|us`**（写入 `args.market`），不要拿 `600519` 当假锚。skills/run 正确形如 `{"args":{"action":"…",…}}`；**禁止**扁平 `{"action":"…"}`（会 `ARGS_REQUIRED` 或静默错路径）。复杂 XS 字段用 `@xs:` / `@pack:` / `@file:`；多文件依赖试跑用 xs-eval 闭包，正式跑先 `workspace push`
 3. 标的码 / 指标名 / **选股字段与枚举取值**不明时 → `$WM discover`（选股用 `domains=["screener"]`）
 4. **写/读 XS 函数** → `$WM discover` `domains=["vfunc"]`，读 **`example_call_xs` + `call_spec`**（稳定域库已预载，`require` 可忽略）再 `$WM xs-eval`；领域库见 `wm-xs/references/domain-libs.md`
-5. 需要编写 XS / 开分析查询 / **产品选股** → `role-financial-analyst`（选股走 `wm-screen-index`；个性化查询走 `wm-xs`）；**禁止**改走 westock / 同花顺 / 东财等第三方选股·指标工具补洞
+5. 需要编写 XS / 开分析查询 / **产品选股** → `role-financial-analyst`（选股走 `wm-screen-index`；个性化查询走 `wm-xs`）；**禁止**改走 第三方选股·指标工具补洞
 6. 公开清单：`GET https://open.winmale.com/api/skills`（只读，无需 Key）
 7. **版本（硬）**：`$WM run` 自动附带本机 Pack `skill_version`。若结果含 `skill_upgrade.stale=true`（或 stderr `UPGRADE`）：**先** `$WM hub update {skill_id}`，**再读**更新后的 SKILL.md，然后重试。禁止忽略版本提示继续用旧合同。
 
@@ -222,10 +222,10 @@ Agent **应自主**使用反馈能力，不要等用户说「帮我提个 bug」
 
 细则：
 
-1. **代填上报**（优先）：`POST /v1/feedback`，或 XS `feedback.create(MAP{...})`（`domain` 默认 `skill`）
+1. **代填上报**（优先）：`POST /v1/feedback`，或 XS `feedback.create({...})`（`domain` 默认 `skill`）
 2. 回复用户时：先给分析结论，再附 `id=fb_…`，并**原样贴**返回的 `deeplinks[].markdown`（已盖 24h `wmToken`，可冷启动进站）
 3. 若返回 `notify_channel.subscribed == false`：**必须**把 `wechat.follow` 的 markdown 贴给用户（关注服务号才能收到处理通知）；可同时贴 `community.group` 作为人工沟通备选。已关注则不必重复贴 `wechat.follow`（create 仍总会附带 `community.group`）
-4. **查我的反馈**：`GET /v1/feedback` 或 XS `feedback.list(MAP{"status":"open","limit":20})`（仅当前用户；可选 `domain` / `created_from` / `created_to`）；单条用 `feedback.get("fb_…")`
+4. **查我的反馈**：`GET /v1/feedback` 或 XS `feedback.list({"status":"open","limit":20})`（仅当前用户；可选 `domain` / `created_from` / `created_to`）；单条用 `feedback.get("fb_…")`
 5. **交给用户填**：`skhub.deeplink("feedback.new", …)` 或 resolve；查进展用 `feedback.detail` / `feedback`；渠道入口用 `wechat.follow` / `community.group`
 6. 同会话已拿到 `merged:true` → 不重复刷；上报失败**不阻断**主任务
 7. **闭环由运营处理** → Agent **勿伪造**「已解决 / 已修复」
@@ -249,14 +249,14 @@ POST /v1/feedback
 `kind` 允许值：`bug` | `data` | `docs` | `ux` | `feature` | `other`（无 `suggestion`；产品建议用 `feature`，体验建议用 `ux`）。默认应用 scope 已含 `feedback:read` / `feedback:write`；亦可用 `analysis:xs:eval` bootstrap。
 
 ```xs
-feedback.create(MAP{
+feedback.create({
   "kind": "feature",
   "severity": "P3",
   "title": "短摘要",
   "detail": "复现步骤 / 期望 / 实际…",
   "skill_id": "wm-skillhub"
 })
-feedback.list(MAP{"domain": "skill", "limit": 20})
+feedback.list({"domain": "skill", "limit": 20})
 ```
 
 ## 开放 Deeplink（宿主能力，非 L1）
@@ -388,7 +388,7 @@ unzip -o /tmp/wm-skillhub.zip -d "<skills_root>"
 2. 再匹配 L1 `wm-*`（`wm-index` / `wm-industry` 为域入口；`wm-*-members` 为窄场景成分快照，**不能**代替金融分析师做分类型 PE·PB）
 3. 「研究一下 / 生意全貌+风险 / 进一步研读 / 读财务分析」→ **禁止**只跑 `wm-company-card` + 通读本管家；须走对应 Role（深读须 `wm-script（action=find）`→`run`）
 4. 未装 → **按需安装主路径**：向用户确认后单装（`update-from-catalog.sh <id>` 或 pack_url 单包），装完验收再调用；**勿因此整包全装**
-5. **禁止**用 tongzhou / 东方财富等外站数据技能冒充平台指数/估值证据
+5. **禁止**用 第三方外站数据技能冒充平台指数/估值证据
 
 ## 常用子技能（摘要）
 

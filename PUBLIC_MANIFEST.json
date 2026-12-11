@@ -1,5 +1,5 @@
 {
-  "hub_version": "1.3.7",
+  "hub_version": "1.3.8",
   "files": [
     {
       "path": ".agents/plugins/marketplace.json",
@@ -7,15 +7,15 @@
     },
     {
       "path": ".claude-plugin/marketplace.json",
-      "sha256": "c555da6490eaa496c305449056e3bedfb6ebdf354b647eade00145ff89a594cf"
+      "sha256": "84a2280d2c094c213b3990bbd9c5e9ba04f9d641c4057f984434d96ffccc1793"
     },
     {
       "path": ".codebuddy-plugin/marketplace.json",
-      "sha256": "ebf93a9e314c09c74475b0cd70d722afb18ddb00370a359e63a92c5936bf11a0"
+      "sha256": "249d24c8683cf842536fe8a4d5f106d0c413d282fba1bd3d098963c8e0fb479f"
     },
     {
       "path": ".cursor-plugin/marketplace.json",
-      "sha256": "ddd171227bb7a633ed5870d84ea60241caddeb30bbc5b5c4b978f980ff8abf5e"
+      "sha256": "d98881cf79dc5721ea1744ffccc1289e3ccd990d5c2ab99700eafa463024d0f9"
     },
     {
       "path": ".gitignore",
@@ -43,27 +43,27 @@
     },
     {
       "path": "plugins/winmale-income/.claude-plugin/plugin.json",
-      "sha256": "6a7a7bf11d70ac4cc5b62430d4963b45ce788391e7b33f5d8b04ec79ed594c4f"
+      "sha256": "09bc5a3d9a55dd11bf276d21a4d0cbfb263cb22e2cbf8e9ec862ceac236ea060"
     },
     {
       "path": "plugins/winmale-income/.codebuddy-plugin/plugin.json",
-      "sha256": "38dc098d479b3778907f7ab0ea91939c1060e051e89e5fa45c7c5329be0cf018"
+      "sha256": "2b7706d691c47f9a20840472459721fd5e7497a3904e59cb8fa3d10fdb9ac254"
     },
     {
       "path": "plugins/winmale-income/.codex-plugin/plugin.json",
-      "sha256": "7a63fc4026ef3911d019f859413ea5bf60135ff0866eca9e952a43b0c3be85dd"
+      "sha256": "ac4a89fec02ff308c2c21e4b0a49190d19d2b936fb546a661fda429964048ec2"
     },
     {
       "path": "plugins/winmale-income/.cursor-plugin/plugin.json",
-      "sha256": "b824d1bee14b5d3c25f07400381946457ee25acbd8d7b97789c01cd9150b9671"
+      "sha256": "f3251cbb6c8e989bb504b3d03449fbdf4d2ea18b8fc4ea7bc67d2e80aff8f6f8"
     },
     {
       "path": "plugins/winmale-income/skills/wm-income/SKILL.md",
-      "sha256": "ca826c978c0b52a3d3005d2ac91eebe2d79054b44fdb859ce61a916219f6286d"
+      "sha256": "b97f6f4a2a7f23f54c18b7633c5e9fe843ef205d4c0e857442b79ee47599b509"
     },
     {
       "path": "plugins/winmale-income/skills/wm-income/_skillhub_meta.json",
-      "sha256": "23f6eec53ca10bcd531ec7b1e2d964c1272c822b8f0d31150f7c8eee9971e8f5"
+      "sha256": "bc5f9d7c0a850875c4d2a3297ac9208dfd555290b6fd55291875ad7212fb7003"
     },
     {
       "path": "plugins/winmale-income/skills/wm-income/agents/openai.yaml",
@@ -75,27 +75,27 @@
     },
     {
       "path": "plugins/winmale-my-desk/.claude-plugin/plugin.json",
-      "sha256": "449616355855ff4ce85793b2b1d246596e6e8840dcc0ebe6b7b34b0eaf5f05d1"
+      "sha256": "6c088ee4e36b9a084e21a377b1963c59a2fe38e6b53fca4ca4a97d907cf3014f"
     },
     {
       "path": "plugins/winmale-my-desk/.codebuddy-plugin/plugin.json",
-      "sha256": "dbeab5d80802e0ed1915d020e8372209c9a1ff9895e1be6e1e0b117e0241a12d"
+      "sha256": "073527ef7f177806771426ce20f38afd4df0671056238b3c47ca7bc7de0417cb"
     },
     {
       "path": "plugins/winmale-my-desk/.codex-plugin/plugin.json",
-      "sha256": "765a90a8d7749b60ce94623aea4a1ae55ce72637c793a87f5fb932c93b8308fb"
+      "sha256": "bce7c4c0e226cdefb28ef3f1f5f15b35e4b4a6c61b8192bceb8283195ed767bf"
     },
     {
       "path": "plugins/winmale-my-desk/.cursor-plugin/plugin.json",
-      "sha256": "3593934a1d3d3bb9452f5259405d7c258e81eaec90a68063ed0ef96c94969316"
+      "sha256": "e56bb6b27f3fa1a9ce30a116bce2bbba35f03b71ccf83c6ca8845d3eb43c9c61"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-backtest/SKILL.md",
-      "sha256": "6be583e00c6240656093bb589a7f8b5db32c090fc7d15bf6639298de80d4a3ff"
+      "sha256": "35b153be8f3a0125e12f1765d22c03872c22f8bbfe03e87e65d690cb27092713"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-backtest/_skillhub_meta.json",
-      "sha256": "0a1fbc5bebbbfda7474c178ddf35aa3ac3ab83078cbad29e3811eb49dcaa170e"
+      "sha256": "3c11a37cddcc21bb043cae20970238acf3b815a0244f30ef430bc20afd118982"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-backtest/agents/openai.yaml",
@@ -191,7 +191,7 @@
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-backtest/references/experience.md",
-      "sha256": "95af960195444feef0bcfbbc559765963c3ab53da94d1a494e4771f3c0a1b613"
+      "sha256": "bd41c17aaf8633dea3b18a28a4c76c092db908e0533010320a47d9b4dfed7d29"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-backtest/references/lifecycle.md",
@@ -203,19 +203,19 @@
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-backtest/references/recipes.md",
-      "sha256": "c24258722429a148b39020bc64c662f42acda9268d8459890578f1f2c7f96460"
+      "sha256": "183225969fb6d7d6ce3f5fa88cc37b46ddda223ea2eb524f39f76c6497b8bb23"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-backtest/references/review.md",
-      "sha256": "d6301e714329bba14ee7bf07bd0c2ff57a665dd339e61748ff300f85d237bc81"
+      "sha256": "a26c1fbc1a49645e8cb8ed9238ec7882d1a6ae37ebc359ef9d7f730debd9e2eb"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-backtest/references/simulation-api.md",
-      "sha256": "0c2f0c1b2e682dbac62564692d3e3a1a53ad5c6f853133c0e5c1ef0feeaec2b4"
+      "sha256": "394a47afc3d72312cd66fa8da177518450e25a42492214687f6f3df8535d6505"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-backtest/references/stage-test.md",
-      "sha256": "75940fc643558826a9d6d2793890c7aea2ef8e998958a0339904ea39b9e998f3"
+      "sha256": "96a65096924b65edce3048c472bbd0bce2c4c95b357a00e184db548ac7907214"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-backtest/references/stages.md",
@@ -223,19 +223,19 @@
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-backtest/references/system.md",
-      "sha256": "c63bb3056601f468011fff302e0e6a3799e753564e6f0066298489614b00f59c"
+      "sha256": "8be0f1dbacae3bd2ccf0f07a3bb78d323856fbe0af6fa1e96af5ecd0d157487b"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-backtest/references/xs-stage-syntax.md",
-      "sha256": "4dc77107484ade2775f918cec97102125ef41a279d0f75a1f32a64c7ded6664b"
+      "sha256": "ca0ba22bbde888ea2f4fa91c2221e2e0c4794b958dd7dbc12fec425d69b45ab3"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-reminder/SKILL.md",
-      "sha256": "6ffc3b8c2cf472b3de0da52b7c57613ed13062e74189b1e149e6b05779c55aef"
+      "sha256": "c96a440b6805df6dba54076dea64b51cab00ad3a15043043fb15a3271d2bc16b"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-reminder/_skillhub_meta.json",
-      "sha256": "eff1c67df6351dfd97667d0b71f42422624e918f03aca9c264115d5466a24d05"
+      "sha256": "ae0f780dd2604a02a5c38725b6e6331458bb3d6c93d9832a4dd36b8dc97e160b"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-reminder/agents/openai.yaml",
@@ -251,19 +251,19 @@
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-reminder/references/notify-protocol.md",
-      "sha256": "443f3bc586ff4daa05cb7b14585005ec4fc7c56eee3026b233c3be23e7f35921"
+      "sha256": "83f052f55625a79598cdc5f94b04ec1c88e240500921302bcf70f60ca4523a57"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-reminder/references/recipes.md",
-      "sha256": "0289d8566289227f04faade9d45c589910f30edba4466a8f93d9885c7e3ff11c"
+      "sha256": "d9c56229c3a3a8aef2be4e4c0238c9316ac7209b068c3f0676b6bc5bfec15c46"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-screen-index/SKILL.md",
-      "sha256": "206b824d56a0b470c25abeac672619a8c5f964529361ac6142c0d896b2b2eca1"
+      "sha256": "a299a576451590befb070500b6f03af559b9e0a6d4f3e32af66d1e72e28a7193"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-screen-index/_skillhub_meta.json",
-      "sha256": "066a1813339a74508722b0fe935757b10521b197c99f9e736a3f0de485367a15"
+      "sha256": "cf6077610be3fab09bc64b9f0d18fed9363d0e269bf5966e44235fecf9729c3a"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-screen-index/agents/openai.yaml",
@@ -327,19 +327,19 @@
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-screen-index/references/lib.md",
-      "sha256": "bdbba4c63e456fcc67f9ec080eb41fdce805e7a74bf7daa41cecce83aa7d0a02"
+      "sha256": "29ff25f5710723204b4eea527ea20bec7ee995107d6529e70b363fd74d2eee6b"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-screen-index/references/pitfalls.md",
-      "sha256": "1de388c95f0f301b8881b11f3b06f2d9cd3d378c702f622900ff1174a607a898"
+      "sha256": "360d57e5cc6769b8c824f9c8a9059df5472c767424acf7279e99aa6a8449266b"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-screen-index/references/playbook.md",
-      "sha256": "211b1ef6968190aea1457ec214d4f8d5c11fa7f11fd35dda6676b76f25cfb5bb"
+      "sha256": "58460fa2c2316e1a20fd7c54989c93cf90b3b22e10022cab9d4b3a55e1d0d12e"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-screen-index/references/recipes.md",
-      "sha256": "9ae6674051a3e5f4d6c7e4ccce4332a2e5c61cda995023a23d2625d8d2d83977"
+      "sha256": "62cc538d1f4c9e86147c455373916d5c439a59a0ed0f8b85bb6294737d90f29a"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-screen-index/references/semantic-patterns.md",
@@ -347,11 +347,11 @@
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-watchlist/SKILL.md",
-      "sha256": "cd8e6074054684098a0ed4284396bae08829792158cb21e37a6740a8a29a1555"
+      "sha256": "49f094097ede34ac0867f915259f0a3ddc92be9bf6d665b9c2e8844ff9f95ea7"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-watchlist/_skillhub_meta.json",
-      "sha256": "d90131fa31c17b1425e96c1b60170ee2de180aed40d4ba30db58890f37941d34"
+      "sha256": "21de3715bc3ff9f77cb8265305b0f0bf25b852e6e5ffbe95fa79b33418c25635"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-watchlist/agents/openai.yaml",
@@ -371,31 +371,31 @@
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-watchlist/references/lib.md",
-      "sha256": "dc6616db15f9723e130f4e200e68e3a662922be43646e032e5f8e997a8cdfa4f"
+      "sha256": "84b16f087cbeafe73104b81a18259795fae2bfb4c051af0aa9ed6d9a8320a041"
     },
     {
       "path": "plugins/winmale-my-desk/skills/wm-watchlist/references/recipes.md",
-      "sha256": "5637e461752ccb615cacb4d1cb95b83ee609720211620efb472058f4fe3c23d5"
+      "sha256": "f0d6e58fbfd9f211264f12e908c60a65375066d591470608205c282fb0a308b5"
     },
     {
       "path": "plugins/winmale-report-extract/.claude-plugin/plugin.json",
-      "sha256": "5932f9c48a8256760c784cc13415c411bc3fba6765a97b7e83e2ffd607a54be3"
+      "sha256": "4d8b51d0625122a510ed80806a5d669bad18492e3955c7b74f1d20ed24851eb7"
     },
     {
       "path": "plugins/winmale-report-extract/.codebuddy-plugin/plugin.json",
-      "sha256": "aac5e769a05e27e56cdb9ebf39bf4c4c511ad309cd47641cf60d50c1767b226f"
+      "sha256": "6d5ce1ad46e697ceb59652a785abd90bf412a0c3e8e0a1665d2086d2ec6119d1"
     },
     {
       "path": "plugins/winmale-report-extract/.codex-plugin/plugin.json",
-      "sha256": "c8298c76094ad809f5ef8fdb8c8c5c03819b8ebd1911e7b1379ef0de8b814846"
+      "sha256": "e896022b671301e92aa203fce5cb41b29350c84b6bd28b31323d9e99ce319112"
     },
     {
       "path": "plugins/winmale-report-extract/.cursor-plugin/plugin.json",
-      "sha256": "76122a9f2f2c3856099283c3a502fe1ef255e6284405a10576b352ecb51b4a8d"
+      "sha256": "9e4f12416ee92c80522eb93fbe485c4bff3e2c14596b720fabb0c8a23d3b9e63"
     },
     {
       "path": "plugins/winmale-report-extract/skills/wm-report-extract/SKILL.md",
-      "sha256": "37e262982c26f821127c858b4debef50926742b68442545beaa32bd29272cbc9"
+      "sha256": "9c88a425d33b39b11236411472e37ef2483e5ff80e6f854e80aec8b3c61a22aa"
     },
     {
       "path": "plugins/winmale-report-extract/skills/wm-report-extract/examples/agent-render.md",
@@ -447,11 +447,11 @@
     },
     {
       "path": "plugins/winmale-report-extract/skills/wm-report-extract/references/provenance.md",
-      "sha256": "3bd7f10be25305b1f22d854a899aa32e3eb3bae1570170fea9d2aafd6fc22890"
+      "sha256": "7eadfd175a3162b72bacad95f690f8815b14ae6f06ebf011f1caa487a88fff10"
     },
     {
       "path": "plugins/winmale-report-extract/skills/wm-report-extract/references/workflow.md",
-      "sha256": "68334a914cd2424594fab0239515e373e8f64af7092dfd4fae4db3611f5bc38c"
+      "sha256": "2bb03a12957ca1644f2c9a250e054f1d835e139ad82e9f13ec44ddc9bf8ec404"
     },
     {
       "path": "plugins/winmale-report-extract/skills/wm-report-extract/scripts/domain/__init__.py",
@@ -495,31 +495,31 @@
     },
     {
       "path": "plugins/winmale-report-extract/skills/wm-report-extract/scripts/wm_report.py",
-      "sha256": "00dd4ce1922215d664268b0317b7cbb798350a977083c2b59706c7a36769e617"
+      "sha256": "19f99d0f36f7e8655e57fdc88fff1e146adf9ff991fa6df8a1c01bab9f9220a0"
     },
     {
       "path": "plugins/winmale-skillhub/.claude-plugin/plugin.json",
-      "sha256": "7c0dbe81a6f10093de1624341b78027e0218f60f0157962bcb07ffca3ee747ab"
+      "sha256": "2bc5c00d842edcb9381f3b072b3b74c9fad3db0353838baa260afd718cb63429"
     },
     {
       "path": "plugins/winmale-skillhub/.codebuddy-plugin/plugin.json",
-      "sha256": "724d707b9b818691657f3762646312dcac7f6bae77161835d6a005a6909fae44"
+      "sha256": "2e744bf3bbf62b8953155434e9988162543d5828d35d759b819806805f2577e6"
     },
     {
       "path": "plugins/winmale-skillhub/.codex-plugin/plugin.json",
-      "sha256": "8214fb2f3bae9349f7e49429a95372411a5c62eed5f6623e33d863d8c926f114"
+      "sha256": "c9ae3fb9f45fc8ee1a8d0ff3ae683464c84c4a35e777eaa26c097b4df1308d56"
     },
     {
       "path": "plugins/winmale-skillhub/.cursor-plugin/plugin.json",
-      "sha256": "9be538d5232a9ebb15f04f5261856faaef9ea208205884668df5c658ab78b218"
+      "sha256": "cf365e4100054a973c962fed848ea5f2965b2828a4f104172c2dc0346821cc09"
     },
     {
       "path": "plugins/winmale-skillhub/skills/wm-skillhub/SKILL.md",
-      "sha256": "68d6eb9e284dca60e415c1ead7569efcee114ab589dc192cd3e10f77390663d2"
+      "sha256": "895bd8d4cdbb0b6ae5830166154534412020a60c8c2a514ca79ff52d3b5e8972"
     },
     {
       "path": "plugins/winmale-skillhub/skills/wm-skillhub/_skillhub_meta.json",
-      "sha256": "37dd5d6d685d12cc189332a1c2f73da6d7c7bf572f25f6633ff2d46aea7d3298"
+      "sha256": "c98ef17c749cf69d6d295f5cd8517679fbd51afc75921c94934a160e53dc4cb2"
     },
     {
       "path": "plugins/winmale-skillhub/skills/wm-skillhub/agents/openai.yaml",
@@ -543,7 +543,7 @@
     },
     {
       "path": "plugins/winmale-skillhub/skills/wm-skillhub/scripts/_wm_runtime.py",
-      "sha256": "6426890b6edd117f18a994d3e579a08282fe93f85e97cc77101747c8b2fbda3a"
+      "sha256": "20ac59fe55877f73f063bc710a19313a0f49cef6b8f13e97df71b71e1d096792"
     },
     {
       "path": "plugins/winmale-skillhub/skills/wm-skillhub/scripts/pack_acceptance.py",
@@ -631,27 +631,27 @@
     },
     {
       "path": "plugins/winmale-stock-check/.claude-plugin/plugin.json",
-      "sha256": "3053c798b928dfa422f42131e013c2e7958ebd6b14f9d3d9841822d0054e2fc0"
+      "sha256": "a361839a160fdd26327a682068bbcdb4420311ed0c3b55262e50d891fd890a05"
     },
     {
       "path": "plugins/winmale-stock-check/.codebuddy-plugin/plugin.json",
-      "sha256": "969b2a7b2525001600b017069e90d7949c097c40e3584ecc9b8b57227527b428"
+      "sha256": "397ba344a33abd29dc0f519b3d36663e07eea2d1e27016b32f3584d865198dab"
     },
     {
       "path": "plugins/winmale-stock-check/.codex-plugin/plugin.json",
-      "sha256": "146c6745b97953b526b43256192af3134f25b2b02f5728880239a5960c228e62"
+      "sha256": "5368713fd224f05594650562b6ace295e6bd8957cc78e7e2a39652bfd68e8b47"
     },
     {
       "path": "plugins/winmale-stock-check/.cursor-plugin/plugin.json",
-      "sha256": "a3773b876d31a97585a894ff9ab91b45946d9f86031ef3d49f80a39fcd7fcf8d"
+      "sha256": "722bf4c382a1cf3d5a2ab85eb852a8f3e2e7aad196a602bfb6168969ee2a7275"
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-cashflow-quality/SKILL.md",
-      "sha256": "f688bb20f0c4ba33eccee5b261dd6f304e0eef715f5acf5f6bcb65fed9a6b1d5"
+      "sha256": "c7baf07153c2d3ae8fa9c741b803244657dede062c5efb7e7768cf2278f50e37"
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-cashflow-quality/_skillhub_meta.json",
-      "sha256": "6f7c127e2514ba324a7a58042c19ef1209fe544d5e0500a97f9dbfebac4f44d2"
+      "sha256": "0a76cf41ab1cbf6a4f57699b0eaf44f81a9e98f9fe60322edbe35c73ace0b380"
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-cashflow-quality/agents/openai.yaml",
@@ -659,11 +659,11 @@
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-company-card/SKILL.md",
-      "sha256": "1db705c9aa3acb158dd5d14aa9c7c89ac21f69fc0299f4998d224d291b5cf699"
+      "sha256": "7b9680c1961a5f26e2dfda7d249c93f99f28b42227bb60688f3df400d7b340fb"
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-company-card/_skillhub_meta.json",
-      "sha256": "19f7987a00e4dd647b319fc111dfa7f9ef637f2b6cc927b0e4e44a406d730eeb"
+      "sha256": "33cafb6fe789490ae7ab9bf247be7ca22026a8f5c3c4a65f2ac6c7f763f70451"
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-company-card/agents/openai.yaml",
@@ -679,11 +679,11 @@
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-debt-safety/SKILL.md",
-      "sha256": "3134c76db5bc3608f89ef017c0ee4479d897328fe3146d9dd6cad7d0bc8cabb2"
+      "sha256": "139dd619520f562e3bdec29d54a8e863e243c29f239a19ff946d4b61f04b522e"
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-debt-safety/_skillhub_meta.json",
-      "sha256": "da5fb13c06f7f4baa9623dd0012cc84a41c1244a83f81b5f9f24bb016e8d3c35"
+      "sha256": "0b68084790222ede72f7de2a401062d987bab2d847d3d7a0d8039343ed975ded"
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-debt-safety/agents/openai.yaml",
@@ -703,11 +703,11 @@
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-dividend-quality/SKILL.md",
-      "sha256": "b451508786ab89aeca4a448210265433fbad3dcd3eab4951d83fb5bb8edd21d8"
+      "sha256": "10e32ac029469c1fd3598af83f4dc58b802e5cdb2e94c2432c8fea7fecabf8e2"
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-dividend-quality/_skillhub_meta.json",
-      "sha256": "465f2b0226878902411d555126f9d9099ee3592128c1b6984583327e196ada57"
+      "sha256": "b5cf0efef9143ea4a9077f3792b359313fcf57ea0471af6f179609881f025934"
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-dividend-quality/agents/openai.yaml",
@@ -723,11 +723,11 @@
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-notice-radar/SKILL.md",
-      "sha256": "428854e20efaacd214f4a5c6467c5edf0dab7089d82ba98cac40d436d30baf24"
+      "sha256": "387f318c858dc5ce2ed12093c1f9127ae58edfa3db6bb8dd7066163b56e412c1"
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-notice-radar/_skillhub_meta.json",
-      "sha256": "c9eeb7eb811d1d32baf41fdd9b6d9b7e14347a3fe95641e0f7d59472cc39fb05"
+      "sha256": "7b1349f342ba91f6984bbcbe2067b523812001d23bb223e590c260e5363b4a17"
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-notice-radar/agents/openai.yaml",
@@ -739,15 +739,15 @@
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-notice-radar/references/lib.md",
-      "sha256": "717346b92934e03c96c0eb2805bfa820bc02bc25b07923d72bde27869bf27a59"
+      "sha256": "74f017a138826ba44221f66681898e32123c1c8a60d4dac7f086c28afb6fe567"
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-revenue-profit/SKILL.md",
-      "sha256": "b2c8f4c29a3059c1abc5846f7e99e14ec17d9d019738beb9e9d03a72a4b1811d"
+      "sha256": "80380b5d50033ce3a274340b5b96a9102a322503fec9b66cfd0becb82bfc2502"
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-revenue-profit/_skillhub_meta.json",
-      "sha256": "b57911fae548b958529b4284079a9137879e666bdc53b8df9a56202689836b94"
+      "sha256": "595141adb4063e40b1a5fd73b5e0a7b36964ff7396ccfffd5ec2cdcad07a656c"
     },
     {
       "path": "plugins/winmale-stock-check/skills/wm-revenue-profit/agents/openai.yaml",
@@ -755,11 +755,11 @@
     },
     {
       "path": "skills/wm-backtest/SKILL.md",
-      "sha256": "6be583e00c6240656093bb589a7f8b5db32c090fc7d15bf6639298de80d4a3ff"
+      "sha256": "35b153be8f3a0125e12f1765d22c03872c22f8bbfe03e87e65d690cb27092713"
     },
     {
       "path": "skills/wm-backtest/_skillhub_meta.json",
-      "sha256": "0a1fbc5bebbbfda7474c178ddf35aa3ac3ab83078cbad29e3811eb49dcaa170e"
+      "sha256": "3c11a37cddcc21bb043cae20970238acf3b815a0244f30ef430bc20afd118982"
     },
     {
       "path": "skills/wm-backtest/agents/openai.yaml",
@@ -855,7 +855,7 @@
     },
     {
       "path": "skills/wm-backtest/references/experience.md",
-      "sha256": "95af960195444feef0bcfbbc559765963c3ab53da94d1a494e4771f3c0a1b613"
+      "sha256": "bd41c17aaf8633dea3b18a28a4c76c092db908e0533010320a47d9b4dfed7d29"
     },
     {
       "path": "skills/wm-backtest/references/lifecycle.md",
@@ -867,19 +867,19 @@
     },
     {
       "path": "skills/wm-backtest/references/recipes.md",
-      "sha256": "c24258722429a148b39020bc64c662f42acda9268d8459890578f1f2c7f96460"
+      "sha256": "183225969fb6d7d6ce3f5fa88cc37b46ddda223ea2eb524f39f76c6497b8bb23"
     },
     {
       "path": "skills/wm-backtest/references/review.md",
-      "sha256": "d6301e714329bba14ee7bf07bd0c2ff57a665dd339e61748ff300f85d237bc81"
+      "sha256": "a26c1fbc1a49645e8cb8ed9238ec7882d1a6ae37ebc359ef9d7f730debd9e2eb"
     },
     {
       "path": "skills/wm-backtest/references/simulation-api.md",
-      "sha256": "0c2f0c1b2e682dbac62564692d3e3a1a53ad5c6f853133c0e5c1ef0feeaec2b4"
+      "sha256": "394a47afc3d72312cd66fa8da177518450e25a42492214687f6f3df8535d6505"
     },
     {
       "path": "skills/wm-backtest/references/stage-test.md",
-      "sha256": "75940fc643558826a9d6d2793890c7aea2ef8e998958a0339904ea39b9e998f3"
+      "sha256": "96a65096924b65edce3048c472bbd0bce2c4c95b357a00e184db548ac7907214"
     },
     {
       "path": "skills/wm-backtest/references/stages.md",
@@ -887,19 +887,19 @@
     },
     {
       "path": "skills/wm-backtest/references/system.md",
-      "sha256": "c63bb3056601f468011fff302e0e6a3799e753564e6f0066298489614b00f59c"
+      "sha256": "8be0f1dbacae3bd2ccf0f07a3bb78d323856fbe0af6fa1e96af5ecd0d157487b"
     },
     {
       "path": "skills/wm-backtest/references/xs-stage-syntax.md",
-      "sha256": "4dc77107484ade2775f918cec97102125ef41a279d0f75a1f32a64c7ded6664b"
+      "sha256": "ca0ba22bbde888ea2f4fa91c2221e2e0c4794b958dd7dbc12fec425d69b45ab3"
     },
     {
       "path": "skills/wm-cashflow-quality/SKILL.md",
-      "sha256": "f688bb20f0c4ba33eccee5b261dd6f304e0eef715f5acf5f6bcb65fed9a6b1d5"
+      "sha256": "c7baf07153c2d3ae8fa9c741b803244657dede062c5efb7e7768cf2278f50e37"
     },
     {
       "path": "skills/wm-cashflow-quality/_skillhub_meta.json",
-      "sha256": "6f7c127e2514ba324a7a58042c19ef1209fe544d5e0500a97f9dbfebac4f44d2"
+      "sha256": "0a76cf41ab1cbf6a4f57699b0eaf44f81a9e98f9fe60322edbe35c73ace0b380"
     },
     {
       "path": "skills/wm-cashflow-quality/agents/openai.yaml",
@@ -907,11 +907,11 @@
     },
     {
       "path": "skills/wm-company-card/SKILL.md",
-      "sha256": "1db705c9aa3acb158dd5d14aa9c7c89ac21f69fc0299f4998d224d291b5cf699"
+      "sha256": "7b9680c1961a5f26e2dfda7d249c93f99f28b42227bb60688f3df400d7b340fb"
     },
     {
       "path": "skills/wm-company-card/_skillhub_meta.json",
-      "sha256": "19f7987a00e4dd647b319fc111dfa7f9ef637f2b6cc927b0e4e44a406d730eeb"
+      "sha256": "33cafb6fe789490ae7ab9bf247be7ca22026a8f5c3c4a65f2ac6c7f763f70451"
     },
     {
       "path": "skills/wm-company-card/agents/openai.yaml",
@@ -927,11 +927,11 @@
     },
     {
       "path": "skills/wm-debt-safety/SKILL.md",
-      "sha256": "3134c76db5bc3608f89ef017c0ee4479d897328fe3146d9dd6cad7d0bc8cabb2"
+      "sha256": "139dd619520f562e3bdec29d54a8e863e243c29f239a19ff946d4b61f04b522e"
     },
     {
       "path": "skills/wm-debt-safety/_skillhub_meta.json",
-      "sha256": "da5fb13c06f7f4baa9623dd0012cc84a41c1244a83f81b5f9f24bb016e8d3c35"
+      "sha256": "0b68084790222ede72f7de2a401062d987bab2d847d3d7a0d8039343ed975ded"
     },
     {
       "path": "skills/wm-debt-safety/agents/openai.yaml",
@@ -951,11 +951,11 @@
     },
     {
       "path": "skills/wm-dividend-quality/SKILL.md",
-      "sha256": "b451508786ab89aeca4a448210265433fbad3dcd3eab4951d83fb5bb8edd21d8"
+      "sha256": "10e32ac029469c1fd3598af83f4dc58b802e5cdb2e94c2432c8fea7fecabf8e2"
     },
     {
       "path": "skills/wm-dividend-quality/_skillhub_meta.json",
-      "sha256": "465f2b0226878902411d555126f9d9099ee3592128c1b6984583327e196ada57"
+      "sha256": "b5cf0efef9143ea4a9077f3792b359313fcf57ea0471af6f179609881f025934"
     },
     {
       "path": "skills/wm-dividend-quality/agents/openai.yaml",
@@ -971,11 +971,11 @@
     },
     {
       "path": "skills/wm-income/SKILL.md",
-      "sha256": "ca826c978c0b52a3d3005d2ac91eebe2d79054b44fdb859ce61a916219f6286d"
+      "sha256": "b97f6f4a2a7f23f54c18b7633c5e9fe843ef205d4c0e857442b79ee47599b509"
     },
     {
       "path": "skills/wm-income/_skillhub_meta.json",
-      "sha256": "23f6eec53ca10bcd531ec7b1e2d964c1272c822b8f0d31150f7c8eee9971e8f5"
+      "sha256": "bc5f9d7c0a850875c4d2a3297ac9208dfd555290b6fd55291875ad7212fb7003"
     },
     {
       "path": "skills/wm-income/agents/openai.yaml",
@@ -987,11 +987,11 @@
     },
     {
       "path": "skills/wm-notice-radar/SKILL.md",
-      "sha256": "428854e20efaacd214f4a5c6467c5edf0dab7089d82ba98cac40d436d30baf24"
+      "sha256": "387f318c858dc5ce2ed12093c1f9127ae58edfa3db6bb8dd7066163b56e412c1"
     },
     {
       "path": "skills/wm-notice-radar/_skillhub_meta.json",
-      "sha256": "c9eeb7eb811d1d32baf41fdd9b6d9b7e14347a3fe95641e0f7d59472cc39fb05"
+      "sha256": "7b1349f342ba91f6984bbcbe2067b523812001d23bb223e590c260e5363b4a17"
     },
     {
       "path": "skills/wm-notice-radar/agents/openai.yaml",
@@ -1003,15 +1003,15 @@
     },
     {
       "path": "skills/wm-notice-radar/references/lib.md",
-      "sha256": "717346b92934e03c96c0eb2805bfa820bc02bc25b07923d72bde27869bf27a59"
+      "sha256": "74f017a138826ba44221f66681898e32123c1c8a60d4dac7f086c28afb6fe567"
     },
     {
       "path": "skills/wm-reminder/SKILL.md",
-      "sha256": "6ffc3b8c2cf472b3de0da52b7c57613ed13062e74189b1e149e6b05779c55aef"
+      "sha256": "c96a440b6805df6dba54076dea64b51cab00ad3a15043043fb15a3271d2bc16b"
     },
     {
       "path": "skills/wm-reminder/_skillhub_meta.json",
-      "sha256": "eff1c67df6351dfd97667d0b71f42422624e918f03aca9c264115d5466a24d05"
+      "sha256": "ae0f780dd2604a02a5c38725b6e6331458bb3d6c93d9832a4dd36b8dc97e160b"
     },
     {
       "path": "skills/wm-reminder/agents/openai.yaml",
@@ -1027,15 +1027,15 @@
     },
     {
       "path": "skills/wm-reminder/references/notify-protocol.md",
-      "sha256": "443f3bc586ff4daa05cb7b14585005ec4fc7c56eee3026b233c3be23e7f35921"
+      "sha256": "83f052f55625a79598cdc5f94b04ec1c88e240500921302bcf70f60ca4523a57"
     },
     {
       "path": "skills/wm-reminder/references/recipes.md",
-      "sha256": "0289d8566289227f04faade9d45c589910f30edba4466a8f93d9885c7e3ff11c"
+      "sha256": "d9c56229c3a3a8aef2be4e4c0238c9316ac7209b068c3f0676b6bc5bfec15c46"
     },
     {
       "path": "skills/wm-report-extract/SKILL.md",
-      "sha256": "37e262982c26f821127c858b4debef50926742b68442545beaa32bd29272cbc9"
+      "sha256": "9c88a425d33b39b11236411472e37ef2483e5ff80e6f854e80aec8b3c61a22aa"
     },
     {
       "path": "skills/wm-report-extract/examples/agent-render.md",
@@ -1087,11 +1087,11 @@
     },
     {
       "path": "skills/wm-report-extract/references/provenance.md",
-      "sha256": "3bd7f10be25305b1f22d854a899aa32e3eb3bae1570170fea9d2aafd6fc22890"
+      "sha256": "7eadfd175a3162b72bacad95f690f8815b14ae6f06ebf011f1caa487a88fff10"
     },
     {
       "path": "skills/wm-report-extract/references/workflow.md",
-      "sha256": "68334a914cd2424594fab0239515e373e8f64af7092dfd4fae4db3611f5bc38c"
+      "sha256": "2bb03a12957ca1644f2c9a250e054f1d835e139ad82e9f13ec44ddc9bf8ec404"
     },
     {
       "path": "skills/wm-report-extract/scripts/domain/__init__.py",
@@ -1135,15 +1135,15 @@
     },
     {
       "path": "skills/wm-report-extract/scripts/wm_report.py",
-      "sha256": "00dd4ce1922215d664268b0317b7cbb798350a977083c2b59706c7a36769e617"
+      "sha256": "19f99d0f36f7e8655e57fdc88fff1e146adf9ff991fa6df8a1c01bab9f9220a0"
     },
     {
       "path": "skills/wm-revenue-profit/SKILL.md",
-      "sha256": "b2c8f4c29a3059c1abc5846f7e99e14ec17d9d019738beb9e9d03a72a4b1811d"
+      "sha256": "80380b5d50033ce3a274340b5b96a9102a322503fec9b66cfd0becb82bfc2502"
     },
     {
       "path": "skills/wm-revenue-profit/_skillhub_meta.json",
-      "sha256": "b57911fae548b958529b4284079a9137879e666bdc53b8df9a56202689836b94"
+      "sha256": "595141adb4063e40b1a5fd73b5e0a7b36964ff7396ccfffd5ec2cdcad07a656c"
     },
     {
       "path": "skills/wm-revenue-profit/agents/openai.yaml",
@@ -1151,11 +1151,11 @@
     },
     {
       "path": "skills/wm-screen-index/SKILL.md",
-      "sha256": "206b824d56a0b470c25abeac672619a8c5f964529361ac6142c0d896b2b2eca1"
+      "sha256": "a299a576451590befb070500b6f03af559b9e0a6d4f3e32af66d1e72e28a7193"
     },
     {
       "path": "skills/wm-screen-index/_skillhub_meta.json",
-      "sha256": "066a1813339a74508722b0fe935757b10521b197c99f9e736a3f0de485367a15"
+      "sha256": "cf6077610be3fab09bc64b9f0d18fed9363d0e269bf5966e44235fecf9729c3a"
     },
     {
       "path": "skills/wm-screen-index/agents/openai.yaml",
@@ -1219,19 +1219,19 @@
     },
     {
       "path": "skills/wm-screen-index/references/lib.md",
-      "sha256": "bdbba4c63e456fcc67f9ec080eb41fdce805e7a74bf7daa41cecce83aa7d0a02"
+      "sha256": "29ff25f5710723204b4eea527ea20bec7ee995107d6529e70b363fd74d2eee6b"
     },
     {
       "path": "skills/wm-screen-index/references/pitfalls.md",
-      "sha256": "1de388c95f0f301b8881b11f3b06f2d9cd3d378c702f622900ff1174a607a898"
+      "sha256": "360d57e5cc6769b8c824f9c8a9059df5472c767424acf7279e99aa6a8449266b"
     },
     {
       "path": "skills/wm-screen-index/references/playbook.md",
-      "sha256": "211b1ef6968190aea1457ec214d4f8d5c11fa7f11fd35dda6676b76f25cfb5bb"
+      "sha256": "58460fa2c2316e1a20fd7c54989c93cf90b3b22e10022cab9d4b3a55e1d0d12e"
     },
     {
       "path": "skills/wm-screen-index/references/recipes.md",
-      "sha256": "9ae6674051a3e5f4d6c7e4ccce4332a2e5c61cda995023a23d2625d8d2d83977"
+      "sha256": "62cc538d1f4c9e86147c455373916d5c439a59a0ed0f8b85bb6294737d90f29a"
     },
     {
       "path": "skills/wm-screen-index/references/semantic-patterns.md",
@@ -1239,11 +1239,11 @@
     },
     {
       "path": "skills/wm-skillhub/SKILL.md",
-      "sha256": "68d6eb9e284dca60e415c1ead7569efcee114ab589dc192cd3e10f77390663d2"
+      "sha256": "895bd8d4cdbb0b6ae5830166154534412020a60c8c2a514ca79ff52d3b5e8972"
     },
     {
       "path": "skills/wm-skillhub/_skillhub_meta.json",
-      "sha256": "37dd5d6d685d12cc189332a1c2f73da6d7c7bf572f25f6633ff2d46aea7d3298"
+      "sha256": "c98ef17c749cf69d6d295f5cd8517679fbd51afc75921c94934a160e53dc4cb2"
     },
     {
       "path": "skills/wm-skillhub/agents/openai.yaml",
@@ -1267,7 +1267,7 @@
     },
     {
       "path": "skills/wm-skillhub/scripts/_wm_runtime.py",
-      "sha256": "6426890b6edd117f18a994d3e579a08282fe93f85e97cc77101747c8b2fbda3a"
+      "sha256": "20ac59fe55877f73f063bc710a19313a0f49cef6b8f13e97df71b71e1d096792"
     },
     {
       "path": "skills/wm-skillhub/scripts/pack_acceptance.py",
@@ -1355,11 +1355,11 @@
     },
     {
       "path": "skills/wm-watchlist/SKILL.md",
-      "sha256": "cd8e6074054684098a0ed4284396bae08829792158cb21e37a6740a8a29a1555"
+      "sha256": "49f094097ede34ac0867f915259f0a3ddc92be9bf6d665b9c2e8844ff9f95ea7"
     },
     {
       "path": "skills/wm-watchlist/_skillhub_meta.json",
-      "sha256": "d90131fa31c17b1425e96c1b60170ee2de180aed40d4ba30db58890f37941d34"
+      "sha256": "21de3715bc3ff9f77cb8265305b0f0bf25b852e6e5ffbe95fa79b33418c25635"
     },
     {
       "path": "skills/wm-watchlist/agents/openai.yaml",
@@ -1379,11 +1379,11 @@
     },
     {
       "path": "skills/wm-watchlist/references/lib.md",
-      "sha256": "dc6616db15f9723e130f4e200e68e3a662922be43646e032e5f8e997a8cdfa4f"
+      "sha256": "84b16f087cbeafe73104b81a18259795fae2bfb4c051af0aa9ed6d9a8320a041"
     },
     {
       "path": "skills/wm-watchlist/references/recipes.md",
-      "sha256": "5637e461752ccb615cacb4d1cb95b83ee609720211620efb472058f4fe3c23d5"
+      "sha256": "f0d6e58fbfd9f211264f12e908c60a65375066d591470608205c282fb0a308b5"
     }
   ]
 }

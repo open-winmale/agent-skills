@@ -9,53 +9,53 @@ Scopes：读 `user:watchlist:read`；写 `user:watchlist:write`。
 ## 1. 快照 + 配额
 
 ```xs
-SETXS(wl_market, "cn")
-SETXS(snap, watchlist.snapshot(wl_market))
-# snap: MAP{owner_uid, market, revision, symbols, groups, updated_at, …}
-SETXS(quota, watchlist.quota())
-# quota: MAP{max_stocks, max_groups, max_stocks_per_group, …}
-return MAP{"rev": snap["revision"], "n": COUNT(snap["symbols"]), "quota": quota}
+wl_market := "cn"
+snap := watchlist.snapshot(wl_market)
+# snap: {owner_uid, market, revision, symbols, groups, updated_at, …}
+quota := watchlist.quota()
+# quota: {max_stocks, max_groups, max_stocks_per_group, …}
+return {"rev": snap["revision"], "n": COUNT(snap["symbols"]), "quota": quota}
 ```
 
 ## 2. 查询面
 
 ```xs
-SETXS(wl_market, "cn")
-SETXS(syms, watchlist.symbols(wl_market))
-SETXS(groups, watchlist.groups(wl_market))
+wl_market := "cn"
+syms := watchlist.symbols(wl_market)
+groups := watchlist.groups(wl_market)
 # contains / groups_for / notes / tags
 CHECK(watchlist.contains("__nope__", wl_market) == false, "missing")
 if COUNT(syms) > 0 {
-  SETXS(s0, STRING(syms[0]))
-  return MAP{
+  s0 := STRING(syms[0])
+  return {
     "in": watchlist.contains(s0, wl_market),
     "groups_for": watchlist.groups_for(s0, wl_market),
     "note": watchlist.notes(s0, wl_market),
     "tags": watchlist.tags(s0, wl_market),
   }
 }
-return MAP{"n": 0}
+return {"n": 0}
 ```
 
 ## 3. apply dry_run（整理预览，不落库）
 
 ```xs
-SETXS(wl_market, "cn")
-SETXS(rev, INT(watchlist.snapshot(wl_market)["revision"]))
-SETXS(preview, watchlist.apply(
-  MAP{
-    "symbols": ARR{MAP{"symbol": "600519", "note": "preview", "tags": ARR{"x"}}},
-    "groups": ARR{},
+wl_market := "cn"
+rev := INT(watchlist.snapshot(wl_market)["revision"])
+preview := watchlist.apply(
+  {
+    "symbols": [{"symbol": "600519", "note": "preview", "tags": ["x"]}],
+    "groups": [],
   },
-  MAP{
+  {
     "market": wl_market,
     "dry_run": true,
     "expected_revision": rev,
     "reason": "preview",
     "idempotency_key": "wl-dry-" + STRING(runtime.request_id()),
   },
-))
-# preview: MAP{dry_run: true, diff, head{revision, …}, …}
+)
+# preview: {dry_run: true, diff, head{revision, …}, …}
 # dry_run 后 revision 不变
 return preview
 ```
@@ -63,14 +63,14 @@ return preview
 ## 4. 增量写（每步刷新 revision）
 
 ```xs
-SETXS(wl_market, "cn")
-SETXS(rid, STRING(runtime.request_id()))
-SETXS(rev, INT(watchlist.snapshot(wl_market)["revision"]))
-SETXS(r, watchlist.add("688001", MAP{
-  "market": wl_market, "note": "tmp", "tags": ARR{"cap"},
+wl_market := "cn"
+rid := STRING(runtime.request_id())
+rev := INT(watchlist.snapshot(wl_market)["revision"])
+r := watchlist.add("688001", {
+  "market": wl_market, "note": "tmp", "tags": ["cap"],
   "expected_revision": rev,
   "reason": "add", "idempotency_key": "wl-add-" + rid,
-}))
+})
 # 写返回常含 head（新 revision / symbols / groups）
 # 后续 set_note / set_annotation / set_tags / batch_add / group_* / remove 同理：先 snapshot 取 rev
 return r
@@ -79,12 +79,12 @@ return r
 ## 6. 买卖点 + 备注 + 分组提醒绑定
 
 ```xs
-SETXS(wl_market, "cn")
-SETXS(rev, INT(watchlist.snapshot(wl_market)["revision"]))
-SETXS(ann, watchlist.set_annotation("600519", MAP{
+wl_market := "cn"
+rev := INT(watchlist.snapshot(wl_market)["revision"])
+ann := watchlist.set_annotation("600519", {
   "note": "等回调", "buy_price": 1380, "sell_price": 1600,
   "market": wl_market, "expected_revision": rev,
-}))
+})
 # 分组提醒：skill 层 alert_enable 会 create pr_stock 再 group_set_alert
 # 解绑（不删订阅）：watchlist.group_set_alert(gid, "")
 return ann
@@ -95,15 +95,15 @@ return ann
 写探针前保存 `baseline = snapshot`；结束后：
 
 ```xs
-SETXS(rev, INT(watchlist.snapshot(wl_market)["revision"]))
-SETXS(restore, watchlist.apply(
-  MAP{"symbols": baseline["symbols"], "groups": baseline["groups"]},
-  MAP{
+rev := INT(watchlist.snapshot(wl_market)["revision"])
+restore := watchlist.apply(
+  {"symbols": baseline["symbols"], "groups": baseline["groups"]},
+  {
     "market": wl_market, "dry_run": false,
     "expected_revision": rev,
     "reason": "restore", "idempotency_key": "wl-restore-" + rid,
   },
-))
+)
 return restore
 ```
 
@@ -119,8 +119,8 @@ return restore
 公告与 `wm-reminder` 的 `notice_enable` 同一实现。板块 id 为 `board-{symbol}-{module}`。
 
 ```xs
-SETXS(notice, skhub.notice_enable())
-SETXS(board, skhub.board_keep("600519", "money", true))
-SETXS(kept, skhub.board_kept("600519", "money"))
-return MAP{"notice": notice, "board": board, "kept": kept}
+notice := skhub.notice_enable()
+board := skhub.board_keep("600519", "money", true)
+kept := skhub.board_kept("600519", "money")
+return {"notice": notice, "board": board, "kept": kept}
 ```

@@ -1,11 +1,15 @@
 ---
 name: wm-debt-safety
-display_name: "负债安全"
-version: 1.0.6
-description: 检视资产负债率、有息负债与偿债比率。用户问杠杆、偿债能力、债务风险或会不会爆雷时使用。
+display_name: "WinMale 负债安全"
+version: 1.1.0
+aliases:
+  - wm-debt
+description: 负债安全检视：资产负债率、有息负债与偿债比率，杠杆与债务风险一目了然。数据来自赢麻了开放平台。Use when: 「负债高吗」「有息负债占比」「短期偿债能力」「会不会爆雷」。
 ---
 
 # 负债安全
+
+> 兼容短名：`wm-debt`。
 
 ## 何时使用
 
@@ -32,6 +36,14 @@ bash .cursor/skills/wm-skillhub/scripts/wm.sh run wm-debt-safety \
 ```json
 {"symbol": "600519", "args": {}}
 ```
+
+批量一次查多只（**两只以上必须用 `symbols`，不要逐只调用**）：
+
+```json
+{"symbols": ["600519", "000858"], "args": {}}
+```
+
+批量返回 `{mode:"batch", count, limit, truncated, items:[...]}`；`items` 里每只一套上面的单票字段。
 
 Scope：`analysis:skills:run`。
 

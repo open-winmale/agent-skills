@@ -2,7 +2,7 @@
 
 域库：`sys/notice/*`（`xs.require` 链路由技能脚本加载）。**无**独立 host selector。
 
-**数据源**：`raw__eastmoney_com.cn_all_stock_notice`（A 股）+ `hk_all_stock_notice`（港股）。美股表空 → `UNSUPPORTED_MARKET`。
+**数据源**：平台公告库（A 股 + 港股公告索引；物理存储为内部实现）。美股未收录 → `UNSUPPORTED_MARKET`。
 
 ## 技能已封装
 
@@ -37,4 +37,4 @@
 
 ## 超出时
 
-自由标题检索、多票批量、未登记类别、PDF 全文 → 带已查范围上下文交 `wm-xs`，用 `notice.query_*` / `store.find`；**禁止**外搜新闻冒充公告。
+自由标题检索、多票批量、未登记类别、PDF 全文 → 带已查范围上下文交 `wm-xs`，用 `notice.query_*`；**禁止**外搜新闻冒充公告。
